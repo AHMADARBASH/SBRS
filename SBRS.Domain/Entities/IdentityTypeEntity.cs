@@ -49,6 +49,14 @@ public class IdentityTypeEntity : BaseEntity
 
     public void Update(string arName, string enName, string code) => Set(arName, enName, code);
 
+    public void SetDisplayIndex(int displayIndex)
+    {
+        if (displayIndex < 0)
+            throw new DomainException("The display index cannot be negative.");
+
+        DisplayIndex = displayIndex;
+    }
+
     private void Set(string arName, string enName, string code)
     {
         if (string.IsNullOrWhiteSpace(arName) || string.IsNullOrWhiteSpace(enName) || string.IsNullOrWhiteSpace(code))

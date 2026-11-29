@@ -13,32 +13,40 @@ public class IdentityTypeSeeder(AppDbContext db, ILogger<IdentityTypeSeeder> log
 {
     public async Task SeedAsync(CancellationToken ct = default)
     {
-        var existing = (await db.IdentityTypes.Select(i => i.Code).ToListAsync(ct))
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var existing = (await db.IdentityTypes.ToListAsync(ct))
+            .ToDictionary(i => i.Code, StringComparer.OrdinalIgnoreCase);
 
         var inserted = 0;
+        var updated = 0;
         foreach (var row in IdentityTypeSeed.Rows)
         {
-            if (existing.Contains(row.Code))
+            if (!existing.TryGetValue(row.Code, out var entity))
+            {
+                entity = new IdentityTypeEntity(
+                    row.ArName.Trim(), row.EnName.Trim(), row.Code.Trim(),
+                    row.ValueRegex.Trim(), row.DisplayIndex)
+                {
+                    Id = Guid.Parse(row.Id)
+                };
+
+                db.IdentityTypes.Add(entity);
+                existing.Add(row.Code, entity);
+                inserted++;
+                continue;
+            }
+
+            if (entity.DisplayIndex == row.DisplayIndex)
                 continue;
 
-            var entity = new IdentityTypeEntity(
-                row.ArName.Trim(), row.EnName.Trim(), row.Code.Trim(),
-                row.ValueRegex.Trim(), row.DisplayIndex)
-            {
-                Id = Guid.Parse(row.Id)
-            };
-
-            db.IdentityTypes.Add(entity);
-            existing.Add(row.Code);
-            inserted++;
+            entity.SetDisplayIndex(row.DisplayIndex);
+            updated++;
         }
 
-        if (inserted > 0)
+        if (inserted > 0 || updated > 0)
             await db.SaveChangesAsync(ct);
 
-        logger.LogInformation("Reference data {Entity}: {Inserted} inserted of {Total} defined rows.",
-            nameof(IdentityTypeEntity), inserted, IdentityTypeSeed.Rows.Count);
+        logger.LogInformation("Reference data {Entity}: {Inserted} inserted, {Updated} updated of {Total} defined rows.",
+            nameof(IdentityTypeEntity), inserted, updated, IdentityTypeSeed.Rows.Count);
     }
 }
 
