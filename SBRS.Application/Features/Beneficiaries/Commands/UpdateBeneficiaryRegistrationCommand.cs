@@ -25,7 +25,7 @@ public sealed record UpdateBeneficiaryRegistrationCommand(
     bool? Gender,
     Guid AreaId,
     Guid NationalityId,
-    Guid IdentityTypeId,
+    Guid? IdentityTypeId,
     string? IdentityValue) : IRequest<RegisterBeneficiaryResultDto>;
 
 public sealed class UpdateBeneficiaryRegistrationCommandValidator
@@ -49,8 +49,13 @@ public sealed class UpdateBeneficiaryRegistrationCommandValidator
         RuleFor(x => x.AreaId).NotEmpty();
         RuleFor(x => x.NationalityId).NotEmpty();
 
-        RuleFor(x => x.IdentityTypeId).NotEmpty();
+        RuleFor(x => x.IdentityTypeId).NotEmpty().When(x => x.IdentityTypeId.HasValue);
         RuleFor(x => x.IdentityValue).MaximumLength(30);   // the regex of the type does the real validation
+
+        // Both keys are optional together; sending only one of them is an error.
+        RuleFor(x => x)
+            .Must(x => x.IdentityTypeId.HasValue == (x.IdentityValue is not null))
+            .WithMessage("Identity type and identity value must be sent together.");
     }
 }
 
@@ -90,23 +95,30 @@ public sealed class UpdateBeneficiaryRegistrationCommandHandler(
         _ = await nationalities.GetByIdAsync(request.NationalityId, cancellationToken)
             ?? throw new DomainException("The selected nationality does not exist.");
 
-        var identityType = await identityTypes.GetByIdAsync(request.IdentityTypeId, cancellationToken)
-            ?? throw new DomainException("The selected identity type does not exist.");
+        // The identity pair is optional on update: when it is omitted the existing identities stay
+        // untouched (nothing is inserted, rewritten or deleted).
+        IdentityTypeEntity? identityType = null;
+        string? identityValue = null;
+        if (request.IdentityTypeId is { } identityTypeId)
+        {
+            identityType = await identityTypes.GetByIdAsync(identityTypeId, cancellationToken)
+                ?? throw new DomainException("The selected identity type does not exist.");
 
-        // Identity values are normalized (trim + digit conversion) and never logged.
-        var identityValue = IdentityValueNormalizer.Normalize(request.IdentityValue);
-        if (identityType.Code == IdentityTypeCodes.Unregistered)
-        {
-            if (identityValue.Length > 0)
-                throw new DomainException("The identity value must be empty for the unregistered identity type.");
-        }
-        else if (identityValue.Length == 0)
-        {
-            throw new DomainException("The identity value is required for this identity type.");
-        }
-        else if (!identityType.IsValidValue(identityValue))
-        {
-            throw new DomainException($"The identity value is not valid for the identity type {identityType.Code}.");
+            // Identity values are normalized (trim + digit conversion) and never logged.
+            identityValue = IdentityValueNormalizer.Normalize(request.IdentityValue);
+            if (identityType.Code == IdentityTypeCodes.Unregistered)
+            {
+                if (identityValue.Length > 0)
+                    throw new DomainException("The identity value must be empty for the unregistered identity type.");
+            }
+            else if (identityValue.Length == 0)
+            {
+                throw new DomainException("The identity value is required for this identity type.");
+            }
+            else if (!identityType.IsValidValue(identityValue))
+            {
+                throw new DomainException($"The identity value is not valid for the identity type {identityType.Code}.");
+            }
         }
 
         var gender = request.Gender ?? throw new DomainException("Gender is required.");
@@ -130,7 +142,8 @@ public sealed class UpdateBeneficiaryRegistrationCommandHandler(
         {
             // Same mechanism as registration: document match, exact key, then probable candidates.
             var match = await matchService.FindAsync(key, request.IsBirthDateEstimated, beneficiary.Id,
-                cancellationToken, new[] { (identityType.Id, identityValue) });
+                cancellationToken,
+                identityType is null ? null : new[] { (identityType.Id, identityValue!) });
 
             reviewStatus = match.Status == BeneficiaryMatchStatus.NotFound
                 ? BeneficiaryMatchReviewStatus.NoMatchFound
@@ -146,14 +159,17 @@ public sealed class UpdateBeneficiaryRegistrationCommandHandler(
         if (reviewStatus is { } status)
             beneficiary.SetMatchReview(status, disambiguator);
 
-        // The primary identity (the oldest row) is rewritten in place; a beneficiary without any
-        // identity row gets one. One identity per type per beneficiary is kept by construction.
-        var primaryIdentity = await identities.GetPrimaryForUpdateAsync(beneficiary.Id, cancellationToken);
-        if (primaryIdentity is null)
-            await identities.AddAsync(
-                new BeneficiaryIdentityEntity(beneficiary.Id, identityType, identityValue), cancellationToken);
-        else
-            primaryIdentity.Update(identityType, identityValue);
+        // Only a supplied identity pair touches the identity rows: the primary identity (the oldest
+        // row) is rewritten in place, and a beneficiary without any identity row gets one.
+        if (identityType is not null)
+        {
+            var primaryIdentity = await identities.GetPrimaryForUpdateAsync(beneficiary.Id, cancellationToken);
+            if (primaryIdentity is null)
+                await identities.AddAsync(
+                    new BeneficiaryIdentityEntity(beneficiary.Id, identityType, identityValue), cancellationToken);
+            else
+                primaryIdentity.Update(identityType, identityValue);
+        }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 

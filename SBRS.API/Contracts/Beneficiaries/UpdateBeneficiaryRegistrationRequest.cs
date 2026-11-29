@@ -12,5 +12,5 @@ public sealed record UpdateBeneficiaryRegistrationRequest(
     bool? Gender,
     Guid AreaId,
     Guid NationalityId,
-    Guid IdentityTypeId,
+    Guid? IdentityTypeId,
     string? IdentityValue);
