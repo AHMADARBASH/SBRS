@@ -10,8 +10,11 @@ public class NationalityRepository(AppDbContext db) : INationalityRepository
         db.Nationalities.FirstOrDefaultAsync(n => n.Id == id, ct);
 
     public async Task<IReadOnlyList<NationalityEntity>> GetAllAsync(CancellationToken ct) =>
+        // index 0 means "not ordered yet" (rows added by hand), so seeded explicit indexes come first.
         await db.Nationalities.AsNoTracking()
-            .OrderBy(n => n.EnName)
+            .OrderBy(n => n.DisplayIndex == 0 ? 1 : 0)
+            .ThenBy(n => n.DisplayIndex)
+            .ThenBy(n => n.EnName)
             .ToListAsync(ct);
 
     public Task<bool> EnNameExistsAsync(string enName, Guid? excludeId, CancellationToken ct) =>

@@ -11,6 +11,4 @@ public sealed record UpdateBeneficiaryRegistrationRequest(
     // true (1) = Male, false (0) = Female; must be sent explicitly.
     bool? Gender,
     Guid AreaId,
-    Guid NationalityId,
-    Guid? IdentityTypeId,
-    string? IdentityValue);
+    Guid NationalityId);

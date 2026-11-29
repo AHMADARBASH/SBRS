@@ -61,8 +61,7 @@ public class BeneficiariesController(ISender sender, ICurrentUser currentUser) :
         Guid id, [FromBody] UpdateBeneficiaryRegistrationRequest request, CancellationToken ct) =>
         Ok(await sender.Send(new UpdateBeneficiaryRegistrationCommand(id, request.FirstName,
             request.FatherName, request.LastName, request.MotherName, request.BirthDate,
-            request.IsBirthDateEstimated, request.Gender, request.AreaId, request.NationalityId,
-            request.IdentityTypeId, request.IdentityValue), ct));
+            request.IsBirthDateEstimated, request.Gender, request.AreaId, request.NationalityId), ct));
 
     [HttpGet("GetRegistration/{id:guid}")]
     [Authorize(Policy = Policies.ViewFacilityBeneficiaries)]

@@ -112,9 +112,8 @@ public class UpdateBeneficiaryRegistrationCommandHandlerTests
         public UpdateBeneficiaryRegistrationCommandHandler CreateHandler() =>
             new(Beneficiaries, Enrollments,
                 new FakeGeographyRepository(Area),
-                new FakeIdentityTypeRepository(IdentityType),
                 new FakeNationalityRepository(Nationality),
-                Identities, Match, CurrentUser, UnitOfWork);
+                Match, CurrentUser, UnitOfWork);
 
         public void Enroll(BeneficiaryEntity beneficiary)
         {
@@ -125,9 +124,9 @@ public class UpdateBeneficiaryRegistrationCommandHandlerTests
     }
 
     private static UpdateBeneficiaryRegistrationCommand Command(Harness harness, BeneficiaryEntity beneficiary,
-        string lastName = "Karam", string identityValue = "123456789") =>
+        string lastName = "Karam") =>
         new(beneficiary.Id, "Ali", "Hassan", lastName, "Nour", new DateOnly(1990, 5, 4), false, true,
-            harness.Area.Id, harness.Nationality.Id, harness.IdentityType.Id, identityValue);
+            harness.Area.Id, harness.Nationality.Id);
 
     private static BeneficiaryEntity Create(string lastName = "Karam",
         BeneficiaryMatchReviewStatus status = BeneficiaryMatchReviewStatus.NoMatchFound) =>
@@ -216,18 +215,4 @@ public class UpdateBeneficiaryRegistrationCommandHandlerTests
         Assert.Equal(0, harness.UnitOfWork.Saves);
     }
 
-    [Fact]
-    public async Task InvalidIdentityValue_IsRejectedAsBusinessRuleViolation()
-    {
-        var harness = new Harness();
-        var beneficiary = Create();
-        harness.Enroll(beneficiary);
-
-        // DomainException maps to HTTP 400 in GlobalExceptionHandler.
-        await Assert.ThrowsAsync<DomainException>(() =>
-            harness.CreateHandler().Handle(Command(harness, beneficiary, identityValue: "12AB"), default));
-
-        Assert.Equal(0, harness.Match.Calls);
-        Assert.Equal(0, harness.UnitOfWork.Saves);
-    }
 }

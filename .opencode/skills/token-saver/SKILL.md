@@ -32,3 +32,4 @@ Map lives in `.opencode/project-map/`: `index.txt` (layers, feature index, point
 
 ## 5. After changing files
 - Added, removed or moved files: run the map refresh command from section 2 before finishing.
+

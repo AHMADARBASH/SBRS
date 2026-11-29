@@ -99,6 +99,7 @@ services.AddScoped<IFacilityCategoryRepository, FacilityCategoryRepository>();
         services.AddScoped<IAddressTypeRepository, AddressTypeRepository>();
         services.AddScoped<IWorkingAddressRepository, WorkingAddressRepository>();
         services.AddScoped<ClinicTypeSeeder>();
+        services.AddScoped<NationalitySeeder>();
 
         return services;
     }

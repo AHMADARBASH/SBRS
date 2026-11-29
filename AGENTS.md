@@ -20,3 +20,8 @@ This project follows a **Clean Architecture** (Onion Architecture) pattern:
 - **DI:** Dependency Injection is handled via `Microsoft.Extensions.DependencyInjection`. Check `SBRS` or `SBRS.Infrastructure` for dependency registration (usually via extension methods).
 - **MediatR:** Used for command/query pattern within the `Application` layer.
 - **CORS:** Configured in `Program.cs`. Ensure any new origins are added to the `Cors:AllowedOrigins` configuration section.
+
+## Mandatory first step
+Before doing ANY task, including small tasks and follow-up prompts, load the
+`token-saver` skill using the skill tool and follow its rules.
+Do not start reading files, searching, or writing code before loading it.

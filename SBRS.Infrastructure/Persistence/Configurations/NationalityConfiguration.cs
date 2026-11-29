@@ -12,6 +12,7 @@ public class NationalityConfiguration : IEntityTypeConfiguration<NationalityEnti
 
         builder.Property(n => n.ArName).IsRequired().HasMaxLength(100);
         builder.Property(n => n.EnName).IsRequired().HasMaxLength(100);
+        builder.Property(n => n.DisplayIndex).IsRequired();
         builder.HasIndex(n => n.EnName).IsUnique();
     }
 }
