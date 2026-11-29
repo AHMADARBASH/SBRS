@@ -18,4 +18,5 @@ public sealed record BeneficiaryRegistrationDto(
     Guid RegistrationFacilityId,
     Guid? IdentityTypeId,
     string? IdentityTypeCode,
-    string? IdentityValue);
+    string? IdentityValue,
+    IReadOnlyList<BeneficiaryIdentityDto> Identities);

@@ -31,8 +31,8 @@ public sealed class GetBeneficiaryRegistrationQueryHandler(
         if (beneficiary is null || !isInScope)
             throw new NotFoundException(nameof(BeneficiaryEntity), request.BeneficiaryId);
 
-        // GetByBeneficiaryIdAsync returns all rows oldest first; the primary identity is the first.
+        // GetByBeneficiaryIdAsync returns all rows oldest first; the first one is the primary identity.
         var records = await identities.GetByBeneficiaryIdAsync(beneficiary.Id, cancellationToken);
-        return beneficiary.ToRegistrationDto(records.FirstOrDefault());
+        return beneficiary.ToRegistrationDto(records);
     }
 }

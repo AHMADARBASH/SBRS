@@ -20,12 +20,16 @@ public static class BeneficiaryMappings
             : throw new DomainException($"Beneficiary {beneficiary.FullCode} has no identity record.");
 
     public static BeneficiaryRegistrationDto ToRegistrationDto(this BeneficiaryEntity b,
-        BeneficiaryIdentityEntity? identity) =>
-        new(b.Id, b.Code, b.FullCode,
+        IReadOnlyList<BeneficiaryIdentityEntity> identities)
+    {
+        var primary = identities.FirstOrDefault();
+        return new(b.Id, b.Code, b.FullCode,
             b.FirstName, b.FatherName, b.LastName, b.MotherName,
             b.BirthDate, b.IsBirthDateEstimated, b.Gender, b.EnrollmentDate,
             b.AreaId, b.NationalityId, b.RegistrationFacilityId,
-            identity?.IdentityTypeId, identity?.IdentityType.Code, identity?.Value);
+            primary?.IdentityTypeId, primary?.IdentityType.Code, primary?.Value,
+            identities.Select(i => i.ToDto()).ToList());
+    }
 
     public static BeneficiaryMatchDto ToDto(this BeneficiaryMatch m, BeneficiaryIdentityEntity identity) =>
         new(m.Beneficiary.Id,
