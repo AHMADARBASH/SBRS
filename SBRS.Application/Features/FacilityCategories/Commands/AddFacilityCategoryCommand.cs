@@ -32,8 +32,6 @@ public sealed class AddFacilityCategoryCommandHandler(
             throw new ConflictException($"Facility category '{enName}' already exists.");
 
         var code = c.Code.Trim();
-        if (await categories.CodeExistsAsync(code, null, ct))
-            throw new ConflictException($"Facility category code '{code}' already exists.");
 
         var category = new FacilityCategoryEntity(c.ArName, enName, code);
         await categories.AddAsync(category, ct);

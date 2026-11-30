@@ -36,8 +36,6 @@ public sealed class UpdateFacilityCategoryCommandHandler(
             throw new ConflictException($"Facility category '{enName}' already exists.");
 
         var code = c.Code.Trim();
-        if (await categories.CodeExistsAsync(code, c.Id, ct))
-            throw new ConflictException($"Facility category code '{code}' already exists.");
 
         category.Update(c.ArName, enName, code);
         await uow.SaveChangesAsync(ct);

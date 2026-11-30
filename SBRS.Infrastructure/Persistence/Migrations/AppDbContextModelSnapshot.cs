@@ -1968,7 +1968,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasName("pk_facility_categories");
 
                     b.HasIndex("Code")
-                        .IsUnique()
                         .HasDatabaseName("ix_facility_categories_code");
 
                     b.HasIndex("EnName")

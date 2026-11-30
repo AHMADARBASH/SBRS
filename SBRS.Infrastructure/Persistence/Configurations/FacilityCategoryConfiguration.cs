@@ -14,6 +14,6 @@ public class FacilityCategoryConfiguration : IEntityTypeConfiguration<FacilityCa
         builder.Property(c => c.EnName).IsRequired().HasMaxLength(100);
         builder.Property(c => c.Code).IsRequired().HasMaxLength(50);
         builder.HasIndex(c => c.EnName).IsUnique();
-        builder.HasIndex(c => c.Code).IsUnique();
+        builder.HasIndex(c => c.Code);
     }
 }
