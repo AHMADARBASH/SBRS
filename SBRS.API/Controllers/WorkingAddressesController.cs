@@ -50,8 +50,9 @@ public class WorkingAddressesController(ISender sender, ICurrentUser currentUser
     [Authorize(Policy = Policies.ViewWorkingAddresses)]
     [HttpGet("GetAll")]
     public async Task<ActionResult<PagedResult<WorkingAddressDto>>> GetAll(
-        [FromQuery] int page = 1, CancellationToken ct = default) =>
-        Ok(await sender.Send(new GetWorkingAddressesQuery(FacilityId, page), ct));
+        [FromQuery] int page = 1, [FromQuery] DateOnly? workingDate = null,
+        CancellationToken ct = default) =>
+        Ok(await sender.Send(new GetWorkingAddressesQuery(FacilityId, page, workingDate), ct));
 
     [Authorize(Policy = Policies.ViewWorkingAddresses)]
     [HttpGet("GetById/{id:guid}")]

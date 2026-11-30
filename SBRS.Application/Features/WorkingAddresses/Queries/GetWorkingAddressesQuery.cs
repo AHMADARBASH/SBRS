@@ -7,7 +7,7 @@ using SBRS.Domain.Interfaces;
 
 namespace SBRS.Application.Features.WorkingAddresses.Queries;
 
-public sealed record GetWorkingAddressesQuery(Guid FacilityId, int Page)
+public sealed record GetWorkingAddressesQuery(Guid FacilityId, int Page, DateOnly? WorkingDate = null)
     : IRequest<PagedResult<WorkingAddressDto>>;
 
 public sealed class GetWorkingAddressesQueryValidator : AbstractValidator<GetWorkingAddressesQuery>
@@ -27,7 +27,7 @@ public sealed class GetWorkingAddressesQueryHandler(IWorkingAddressRepository wo
     public async Task<PagedResult<WorkingAddressDto>> Handle(GetWorkingAddressesQuery q, CancellationToken ct)
     {
         var (items, totalCount) = await workingAddresses.GetPagedAsync(
-            q.FacilityId, q.Page, PageSize, ct);
+            q.FacilityId, q.Page, PageSize, q.WorkingDate, ct);
 
         return new PagedResult<WorkingAddressDto>(
             items.Select(r => r.ToDto()).ToList(), q.Page, PageSize, totalCount);

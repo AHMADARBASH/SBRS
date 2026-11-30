@@ -9,7 +9,8 @@ public class WorkingAddressRepository(AppDbContext db) : IWorkingAddressReposito
     // One query walks the whole chain with joins; no per-row lookups.
     // Filtering and ordering happen on the entity columns, before the projection:
     // EF Core cannot translate member access on the projected record.
-    private IQueryable<WorkingAddressRow> Rows(Guid facilityId, Guid? id = null) =>
+    private IQueryable<WorkingAddressRow> Rows(Guid facilityId, Guid? id = null,
+        DateOnly? workingDate = null) =>
         from wa in db.WorkingAddresses.AsNoTracking()
         join type in db.AddressTypes on wa.TypeId equals type.Id
         join address in db.Addresses on wa.AddressId equals address.Id
@@ -18,7 +19,9 @@ public class WorkingAddressRepository(AppDbContext db) : IWorkingAddressReposito
         join region in db.Regions on district.RegionId equals region.Id
         join city in db.Cities on area.CityId equals city.Id
         join country in db.Countries on city.CountryId equals country.Id
-        where wa.FacilityId == facilityId && wa.IsActive && (!id.HasValue || wa.Id == id.Value)
+        where wa.FacilityId == facilityId && wa.IsActive
+              && (!id.HasValue || wa.Id == id.Value)
+              && (!workingDate.HasValue || wa.WorkingDate == workingDate.Value)
         orderby wa.WorkingDate descending, wa.CreatedAt descending
         select new WorkingAddressRow(
             wa.Id, wa.FacilityId, wa.WorkingDate, wa.IsActive, wa.CreatedAt,
@@ -38,9 +41,9 @@ public class WorkingAddressRepository(AppDbContext db) : IWorkingAddressReposito
         Rows(facilityId, id).FirstOrDefaultAsync(ct);
 
     public async Task<(IReadOnlyList<WorkingAddressRow> Items, int TotalCount)> GetPagedAsync(
-        Guid facilityId, int page, int pageSize, CancellationToken ct)
+        Guid facilityId, int page, int pageSize, DateOnly? workingDate, CancellationToken ct)
     {
-        var query = Rows(facilityId);
+        var query = Rows(facilityId, null, workingDate);
 
         var totalCount = await query.CountAsync(ct);
 

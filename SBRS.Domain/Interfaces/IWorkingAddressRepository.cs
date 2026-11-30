@@ -11,7 +11,7 @@ public interface IWorkingAddressRepository
     Task<WorkingAddressRow?> GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct);
 
     Task<(IReadOnlyList<WorkingAddressRow> Items, int TotalCount)> GetPagedAsync(Guid facilityId,
-        int page, int pageSize, CancellationToken ct);
+        int page, int pageSize, DateOnly? workingDate, CancellationToken ct);
 
     Task<bool> DuplicateActiveAsync(Guid facilityId, Guid addressId, DateOnly workingDate,
         Guid? excludeId, CancellationToken ct);
