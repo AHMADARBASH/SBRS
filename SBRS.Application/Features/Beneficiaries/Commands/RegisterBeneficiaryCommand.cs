@@ -6,7 +6,6 @@ using SBRS.Application.Common.Validation;
 using SBRS.Application.Features.Beneficiaries.DTOs;
 using SBRS.Application.Features.Beneficiaries.Services;
 using SBRS.Domain.Common;
-using SBRS.Domain.Constants;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Enums;
 using SBRS.Domain.Exceptions;
@@ -91,14 +90,10 @@ public sealed class RegisterBeneficiaryCommandHandler(
             ?? throw new DomainException("The selected identity type does not exist.");
 
         var identityValue = IdentityValueNormalizer.Normalize(request.IdentityValue);
-        if (identityType.Code == IdentityTypeCodes.Unregistered)
+        if (identityType.IsValidValue(string.Empty))
         {
             if (identityValue.Length > 0)
-                throw new DomainException("The identity value must be empty for the unregistered identity type.");
-        }
-        else if (identityValue.Length == 0)
-        {
-            throw new DomainException("The identity value is required for this identity type.");
+                throw new DomainException($"The identity value must be empty for the identity type {identityType.Code}.");
         }
         else if (!identityType.IsValidValue(identityValue))
         {
