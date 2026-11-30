@@ -13,37 +13,51 @@ public class BeneficiaryMatchService(IBeneficiaryRepository repository) : IBenef
         bool isBirthDateEstimated, Guid? excludeBeneficiaryId, CancellationToken cancellationToken,
         IReadOnlyCollection<(Guid IdentityTypeId, string Value)>? identities = null)
     {
-        // Merged duplicates are not real persons any more; the excluded id is the record being reviewed.
-        bool IsComparable(BeneficiaryEntity b) =>
-            b.MatchReviewStatus != BeneficiaryMatchReviewStatus.MergedIntoExisting &&
-            b.Id != excludeBeneficiaryId;
+        var documentRows = identities is { Count: > 0 }
+            ? await repository.GetByExactIdentityAsync(identities, excludeBeneficiaryId, cancellationToken)
+            : Array.Empty<BeneficiaryEntity>();
+        var documentIds = documentRows.Select(b => b.Id).ToHashSet();
 
-        // 1) Identity document matches first: the same type + document number is a 100% case,
-        //    even when the five-field key differs (names may be misspelled or dates estimated).
+        var byKey = await repository.GetByMatchKeyAsync(key.MatchKey, cancellationToken);
+        var probableCandidates = await repository.GetProbableCandidatesAsync(key, cancellationToken);
+
+        var rows = new List<BeneficiaryEntity>();
         var seen = new HashSet<Guid>();
-        var byDocument = (await repository.GetByExactIdentityAsync(
-                identities ?? Array.Empty<(Guid, string)>(), excludeBeneficiaryId, cancellationToken))
-            .Where(b => IsComparable(b) && seen.Add(b.Id))
-            .Select(BeneficiaryMatchScorer.EvaluateSameIdentity)
-            .ToList();
+        foreach (var row in documentRows.Concat(byKey).Concat(probableCandidates))
+            if (seen.Add(row.Id)) rows.Add(row);
 
-        // 2) Exact key matches: all five normalized fields equal.
-        var sameKey = (await repository.GetByMatchKeyAsync(key.MatchKey, cancellationToken))
-            .Where(b => IsComparable(b) && seen.Add(b.Id))
-            .Select(b => BeneficiaryMatchScorer.Evaluate(key, isBirthDateEstimated, b))
-            .ToList();
-
-        if (byDocument.Count > 0 || sameKey.Count > 0)
+        var candidates = new List<BeneficiaryEntity>();
+        var documentMatches = new HashSet<Guid>();
+        var resolvedIds = new HashSet<Guid>();
+        foreach (var row in rows)
         {
-            var matches = byDocument.Concat(sameKey).ToList();
-            return new BeneficiaryMatchSearchResult(BeneficiaryMatchStatus.Exact, matches);
+            var candidate = row;
+            if (candidate.MatchReviewStatus == BeneficiaryMatchReviewStatus.MergedIntoExisting)
+            {
+                if (candidate.MergedIntoBeneficiaryId is not { } survivorId) continue;
+                var survivor = await repository.GetByIdAsync(survivorId, cancellationToken);
+                if (survivor is null || survivor.MatchReviewStatus == BeneficiaryMatchReviewStatus.MergedIntoExisting)
+                    continue;
+                candidate = survivor;
+            }
+
+            if (candidate.Id == excludeBeneficiaryId || !resolvedIds.Add(candidate.Id)) continue;
+
+            candidates.Add(candidate);
+            if (documentIds.Contains(row.Id)) documentMatches.Add(candidate.Id);
         }
 
-        // 3) Probable candidates: scored, threshold filtered, best first.
-        var candidates = await repository.GetProbableCandidatesAsync(key, cancellationToken);
-        var probable = candidates
-            .Where(b => IsComparable(b))
-            .Select(b => BeneficiaryMatchScorer.Evaluate(key, isBirthDateEstimated, b))
+        var matches = candidates
+            .Select(c => documentMatches.Contains(c.Id)
+                ? BeneficiaryMatchScorer.EvaluateSameIdentity(c)
+                : BeneficiaryMatchScorer.Evaluate(key, isBirthDateEstimated, c))
+            .ToList();
+
+        var exact = matches.Where(m => m.Status == BeneficiaryMatchStatus.Exact).ToList();
+        if (exact.Count > 0)
+            return new BeneficiaryMatchSearchResult(BeneficiaryMatchStatus.Exact, exact);
+
+        var probable = matches
             .Where(m => m.Status == BeneficiaryMatchStatus.Probable)
             .OrderByDescending(m => m.Score)
             .Take(MaxProbableMatches)
