@@ -1,6 +1,8 @@
 using SBRS.Application.Features.Beneficiaries.DTOs;
 using SBRS.Application.Features.Beneficiaries.Services;
+using SBRS.Application.Features.Facilities.Mappings;
 using SBRS.Application.Features.Geography.Mappings;
+using SBRS.Application.Features.Nationalities.Mappings;
 using SBRS.Domain.Common;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Exceptions;
@@ -20,13 +22,16 @@ public static class BeneficiaryMappings
             : throw new DomainException($"Beneficiary {beneficiary.FullCode} has no identity record.");
 
     public static BeneficiaryRegistrationDto ToRegistrationDto(this BeneficiaryEntity b,
-        IReadOnlyList<BeneficiaryIdentityEntity> identities)
+        IReadOnlyList<BeneficiaryIdentityEntity> identities, AreaChainRow? area,
+        NationalityEntity? nationality, FacilityEntity? registrationFacility)
     {
         var primary = identities.FirstOrDefault();
         return new(b.Id, b.Code, b.FullCode,
             b.FirstName, b.FatherName, b.LastName, b.MotherName,
             b.BirthDate, b.IsBirthDateEstimated, b.Gender, b.EnrollmentDate,
-            b.AreaId, b.NationalityId, b.RegistrationFacilityId,
+            b.AreaId, area.ToBeneficiaryAreaDto(),
+            b.NationalityId, nationality?.ToDto(),
+            b.RegistrationFacilityId, registrationFacility?.ToDto(),
             primary?.IdentityTypeId, primary?.IdentityType.Code, primary?.Value,
             identities.Select(i => i.ToDto()).ToList());
     }

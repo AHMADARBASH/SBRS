@@ -16,6 +16,9 @@ public sealed class GetBeneficiaryRegistrationQueryHandler(
     IBeneficiaryRepository beneficiaries,
     IBeneficiaryIdentityRepository identities,
     IFacilityBeneficiaryRepository enrollments,
+    IGeographyRepository geography,
+    INationalityRepository nationalities,
+    IFacilityRepository facilities,
     ICurrentUser currentUser) : IRequestHandler<GetBeneficiaryRegistrationQuery, BeneficiaryRegistrationDto>
 {
     public async Task<BeneficiaryRegistrationDto> Handle(GetBeneficiaryRegistrationQuery request,
@@ -33,6 +36,15 @@ public sealed class GetBeneficiaryRegistrationQueryHandler(
 
         // GetByBeneficiaryIdAsync returns all rows oldest first; the first one is the primary identity.
         var records = await identities.GetByBeneficiaryIdAsync(beneficiary.Id, cancellationToken);
-        return beneficiary.ToRegistrationDto(records);
+
+        // The references are embedded like the facility list: full area chain, nationality and facility.
+        var areas = await geography.GetAreaChainsAsync([beneficiary.AreaId], cancellationToken);
+        var nationality = await nationalities.GetByIdAsync(beneficiary.NationalityId, cancellationToken);
+        var registrationFacility = await facilities.GetByIdWithDetailsAsync(
+            beneficiary.RegistrationFacilityId, cancellationToken);
+
+        return beneficiary.ToRegistrationDto(records,
+            areas.TryGetValue(beneficiary.AreaId, out var area) ? area : null,
+            nationality, registrationFacility);
     }
 }
