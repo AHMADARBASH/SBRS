@@ -58,6 +58,8 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<BeneficiaryConsultationDetailEntity> BeneficiaryConsultationDetails => Set<BeneficiaryConsultationDetailEntity>();
         public DbSet<AddressTypeEntity> AddressTypes => Set<AddressTypeEntity>();
         public DbSet<WorkingAddressEntity> WorkingAddresses => Set<WorkingAddressEntity>();
+        public DbSet<SectorEntity> Sectors => Set<SectorEntity>();
+        public DbSet<ActivityCategoryEntity> ActivityCategories => Set<ActivityCategoryEntity>();
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

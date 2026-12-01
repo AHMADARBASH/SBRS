@@ -518,6 +518,76 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("accommodation_types", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityCategoryEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("en_name");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_deleted");
+
+                    b.Property<bool>("IsOneDay")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_one_day");
+
+                    b.Property<Guid>("SectorId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sector_id");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activity_categories");
+
+                    b.HasIndex("SectorId")
+                        .HasDatabaseName("ix_activity_categories_sector_id");
+
+                    b.HasIndex("SectorId", "ArName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activity_categories_sector_id_ar_name")
+                        .HasFilter("is_deleted = false");
+
+                    b.HasIndex("SectorId", "EnName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activity_categories_sector_id_en_name")
+                        .HasFilter("is_deleted = false");
+
+                    b.ToTable("activity_categories", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.AddressEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2452,6 +2522,73 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("partners", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.SectorEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("en_name");
+
+                    b.Property<Guid>("FacilityCategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("facility_category_id");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_deleted");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_sectors");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_sectors_code")
+                        .HasFilter("is_deleted = false");
+
+                    b.HasIndex("FacilityCategoryId")
+                        .HasDatabaseName("ix_sectors_facility_category_id");
+
+                    b.ToTable("sectors", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.VisitEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2870,6 +3007,18 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_regions_cities_city_id");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityCategoryEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.SectorEntity", "Sector")
+                        .WithMany()
+                        .HasForeignKey("SectorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_categories_sectors_sector_id");
+
+                    b.Navigation("Sector");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.AddressEntity", b =>
                 {
                     b.HasOne("AreaEntity", null)
@@ -3223,6 +3372,18 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("Facility");
 
                     b.Navigation("Partner");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.SectorEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.FacilityCategoryEntity", "FacilityCategory")
+                        .WithMany()
+                        .HasForeignKey("FacilityCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_sectors_facility_categories_facility_category_id");
+
+                    b.Navigation("FacilityCategory");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.VisitEntity", b =>
