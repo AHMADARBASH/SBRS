@@ -14,8 +14,8 @@ public class SectorRepository(AppDbContext db) : ISectorRepository
     public Task<SectorEntity?> GetByIdTrackedAsync(Guid id, CancellationToken ct) =>
         db.Sectors.FirstOrDefaultAsync(s => s.Id == id && !s.IsDeleted, ct);
 
-    public async Task<(IReadOnlyList<SectorEntity> Items, int TotalCount)> GetPagedAsync(
-        Guid? facilityCategoryId, bool? isActive, string? search, int page, int pageSize, CancellationToken ct)
+    public async Task<IReadOnlyList<SectorEntity>> GetAllAsync(
+        Guid? facilityCategoryId, bool? isActive, string? search, CancellationToken ct)
     {
         var query = db.Sectors.AsNoTracking()
             .Include(s => s.FacilityCategory)
@@ -34,16 +34,10 @@ public class SectorRepository(AppDbContext db) : ISectorRepository
                 s.ArName.StartsWith(term) || s.EnName.StartsWith(term) || s.Code.StartsWith(term));
         }
 
-        var totalCount = await query.CountAsync(ct);
-
-        var items = await query
+        return await query
             .OrderBy(s => s.EnName)
             .ThenBy(s => s.ArName)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
             .ToListAsync(ct);
-
-        return (items, totalCount);
     }
 
     public Task<bool> CodeExistsAsync(string code, Guid? excludeId, CancellationToken ct) =>

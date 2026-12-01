@@ -1,7 +1,6 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SBRS.Application.Common.Models;
 using SBRS.Application.Features.Sectors.Commands;
 using SBRS.Application.Features.Sectors.DTOs;
 using SBRS.Application.Features.Sectors.Queries;
@@ -16,10 +15,10 @@ public class SectorsController(ISender sender) : ControllerBase
 {
     [Authorize]
     [HttpGet("GetAll")]
-    public async Task<ActionResult<PagedResult<SectorDto>>> GetAll(
+    public async Task<ActionResult<IReadOnlyList<SectorDto>>> GetAll(
         [FromQuery] Guid? facilityCategoryId = null, [FromQuery] bool? isActive = null,
-        [FromQuery] string? search = null, [FromQuery] int page = 1, CancellationToken ct = default) =>
-        Ok(await sender.Send(new GetSectorsQuery(facilityCategoryId, isActive, search, page), ct));
+        [FromQuery] string? search = null, CancellationToken ct = default) =>
+        Ok(await sender.Send(new GetSectorsQuery(facilityCategoryId, isActive, search), ct));
 
     [Authorize]
     [HttpGet("GetById/{id:guid}")]

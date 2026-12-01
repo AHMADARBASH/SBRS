@@ -1,3 +1,5 @@
+using SBRS.Application.Features.FacilityCategories.DTOs;
+
 namespace SBRS.Application.Features.Sectors.DTOs;
 
 public sealed record SectorDto(
@@ -6,6 +8,4 @@ public sealed record SectorDto(
     string EnName,
     string Code,
     bool IsActive,
-    Guid FacilityCategoryId,
-    string FacilityCategoryArName,
-    string FacilityCategoryEnName);
+    FacilityCategoryDto FacilityCategory);
