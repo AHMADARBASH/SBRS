@@ -11,8 +11,8 @@ public class FacilityEntity : BaseEntity
     public AreaEntity Area { get; private set; } = default!;
     public Guid TypeId { get; private set; }
     public FacilityTypeEntity FacilityType { get; private set; } = default!;
-    public Guid SectorId { get; private set; }
-    public SectorEntity Sector { get; private set; } = default!;
+    public Guid FacilityCategoryId { get; private set; }
+    public FacilityCategoryEntity FacilityCategory { get; private set; } = default!;
     public Guid PartnerId { get; private set; }
     public PartnerEntity Partner { get; private set; } = default!;
     public string ArName { get; private set; } = default!;
@@ -22,14 +22,14 @@ public class FacilityEntity : BaseEntity
 
     private FacilityEntity() { }   // EF Core
 
-    public FacilityEntity(Guid branchId, Guid areaId, Guid typeId, Guid partnerId, Guid sectorId,
+    public FacilityEntity(Guid branchId, Guid areaId, Guid typeId, Guid partnerId, Guid facilityCategoryId,
         string arName, string enName, string code)
     {
         if (branchId == Guid.Empty) throw new DomainException("Branch is required.");
         if (areaId == Guid.Empty) throw new DomainException("Area is required.");
         if (typeId == Guid.Empty) throw new DomainException("Facility type is required.");
         if (partnerId == Guid.Empty) throw new DomainException("Partner is required.");
-        if (sectorId == Guid.Empty) throw new DomainException("Sector is required.");
+        if (facilityCategoryId == Guid.Empty) throw new DomainException("Facility category is required.");
         if (string.IsNullOrWhiteSpace(code)) throw new DomainException("Facility code is required.");
 
         BranchId = branchId;
@@ -39,13 +39,13 @@ public class FacilityEntity : BaseEntity
         Code = code.Trim();
         TypeId = typeId;
         PartnerId = partnerId;
-        SectorId = sectorId;
+        FacilityCategoryId = facilityCategoryId;
     }
 
     /// <summary>
     /// The code is generated at creation and is immutable: it is never recomputed
     /// when the facility is edited, even if its type, area or city changes,
-    /// because beneficiary FullCodes are built from it. The sector is also fixed at creation.
+    /// because beneficiary FullCodes are built from it. The facility category is also fixed at creation.
     /// </summary>
     public void Update(string arName, string enName, Guid areaId, Guid typeId)
     {

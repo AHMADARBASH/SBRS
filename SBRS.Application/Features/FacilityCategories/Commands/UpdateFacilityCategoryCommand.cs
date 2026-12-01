@@ -4,11 +4,13 @@ using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Features.FacilityCategories.DTOs;
 using SBRS.Application.Features.FacilityCategories.Mappings;
 using SBRS.Domain.Entities;
+using SBRS.Domain.Exceptions;
 using SBRS.Domain.Interfaces;
 
 namespace SBRS.Application.Features.FacilityCategories.Commands;
 
-public sealed record UpdateFacilityCategoryCommand(Guid Id, string ArName, string EnName, string Code)
+public sealed record UpdateFacilityCategoryCommand(
+    Guid Id, string ArName, string EnName, string Code, Guid SectorId, bool IsActive)
     : IRequest<FacilityCategoryDto>;
 
 public sealed class UpdateFacilityCategoryCommandValidator : AbstractValidator<UpdateFacilityCategoryCommand>
@@ -16,30 +18,40 @@ public sealed class UpdateFacilityCategoryCommandValidator : AbstractValidator<U
     public UpdateFacilityCategoryCommandValidator()
     {
         RuleFor(x => x.Id).NotEmpty();
-        RuleFor(x => x.ArName).NotEmpty().MaximumLength(100);
-        RuleFor(x => x.EnName).NotEmpty().MaximumLength(100);
+        RuleFor(x => x.ArName).NotEmpty().MaximumLength(200);
+        RuleFor(x => x.EnName).NotEmpty().MaximumLength(200);
         RuleFor(x => x.Code).NotEmpty().MaximumLength(50);
+        RuleFor(x => x.SectorId).NotEmpty();
     }
 }
 
 public sealed class UpdateFacilityCategoryCommandHandler(
-    IFacilityCategoryRepository categories, IUnitOfWork uow)
+    IFacilityCategoryRepository facilityCategories, IUnitOfWork uow)
     : IRequestHandler<UpdateFacilityCategoryCommand, FacilityCategoryDto>
 {
     public async Task<FacilityCategoryDto> Handle(UpdateFacilityCategoryCommand c, CancellationToken ct)
     {
-        var category = await categories.GetByIdAsync(c.Id, ct)
-                       ?? throw new NotFoundException(nameof(FacilityCategoryEntity), c.Id);
+        var facilityCategory = await facilityCategories.GetByIdTrackedAsync(c.Id, ct)
+                               ?? throw new NotFoundException(nameof(FacilityCategoryEntity), c.Id);
 
-        var enName = c.EnName.Trim();
-        if (await categories.EnNameExistsAsync(enName, c.Id, ct))
-            throw new ConflictException($"Facility category '{enName}' already exists.");
+        if (!await facilityCategories.SectorExistsAsync(c.SectorId, ct))
+            throw new DomainException("The selected sector does not exist.");
+
+        if (c.SectorId != facilityCategory.SectorId &&
+            await facilityCategories.HasFacilitiesAsync(facilityCategory.Id, ct))
+            throw new DomainException(
+                "The sector of a facility category that has facilities cannot be changed.");
 
         var code = c.Code.Trim();
+        if (await facilityCategories.CodeExistsAsync(code, c.Id, ct))
+            throw new ConflictException($"Facility category code '{code}' already exists.");
 
-        category.Update(c.ArName, enName, code);
+        facilityCategory.Update(c.SectorId, c.ArName, c.EnName, code, c.IsActive);
         await uow.SaveChangesAsync(ct);
 
-        return category.ToDto();
+        var updated = await facilityCategories.GetByIdAsync(facilityCategory.Id, ct)
+                      ?? throw new NotFoundException(nameof(FacilityCategoryEntity), facilityCategory.Id);
+
+        return updated.ToDto();
     }
 }

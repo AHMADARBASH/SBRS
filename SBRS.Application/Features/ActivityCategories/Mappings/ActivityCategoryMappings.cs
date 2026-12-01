@@ -7,5 +7,5 @@ public static class ActivityCategoryMappings
 {
     public static ActivityCategoryDto ToDto(this ActivityCategoryEntity a) =>
         new(a.Id, a.ArName, a.EnName, a.IsActive, a.IsOneDay,
-            a.SectorId, a.Sector.ArName, a.Sector.EnName);
+            a.FacilityCategoryId, a.FacilityCategory.ArName, a.FacilityCategory.EnName);
 }

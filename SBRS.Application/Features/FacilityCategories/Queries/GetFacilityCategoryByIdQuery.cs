@@ -9,12 +9,12 @@ namespace SBRS.Application.Features.FacilityCategories.Queries;
 
 public sealed record GetFacilityCategoryByIdQuery(Guid Id) : IRequest<FacilityCategoryDto>;
 
-public sealed class GetFacilityCategoryByIdQueryHandler(IFacilityCategoryRepository categories)
+public sealed class GetFacilityCategoryByIdQueryHandler(IFacilityCategoryRepository facilityCategories)
     : IRequestHandler<GetFacilityCategoryByIdQuery, FacilityCategoryDto>
 {
     public async Task<FacilityCategoryDto> Handle(GetFacilityCategoryByIdQuery q, CancellationToken ct)
     {
-        var entity = await categories.GetByIdAsync(q.Id, ct)
+        var entity = await facilityCategories.GetByIdAsync(q.Id, ct)
                      ?? throw new NotFoundException(nameof(FacilityCategoryEntity), q.Id);
 
         return entity.ToDto();

@@ -8,7 +8,7 @@ using SBRS.Domain.Interfaces;
 namespace SBRS.Application.Features.ActivityCategories.Queries;
 
 public sealed record GetActivityCategoriesQuery(
-    Guid? SectorId, bool? IsActive, bool? IsOneDay, string? Search, int Page)
+    Guid? FacilityCategoryId, bool? IsActive, bool? IsOneDay, string? Search, int Page)
     : IRequest<PagedResult<ActivityCategoryDto>>;
 
 public sealed class GetActivityCategoriesQueryValidator : AbstractValidator<GetActivityCategoriesQuery>
@@ -28,7 +28,7 @@ public sealed class GetActivityCategoriesQueryHandler(IActivityCategoryRepositor
     public async Task<PagedResult<ActivityCategoryDto>> Handle(GetActivityCategoriesQuery q, CancellationToken ct)
     {
         var (items, totalCount) = await activityCategories.GetPagedAsync(
-            q.SectorId, q.IsActive, q.IsOneDay, q.Search, q.Page, PageSize, ct);
+            q.FacilityCategoryId, q.IsActive, q.IsOneDay, q.Search, q.Page, PageSize, ct);
 
         return new PagedResult<ActivityCategoryDto>(
             items.Select(a => a.ToDto()).ToList(), q.Page, PageSize, totalCount);

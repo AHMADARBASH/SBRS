@@ -6,6 +6,6 @@ public sealed record ActivityCategoryDto(
     string EnName,
     bool IsActive,
     bool IsOneDay,
-    Guid SectorId,
-    string SectorArName,
-    string SectorEnName);
+    Guid FacilityCategoryId,
+    string FacilityCategoryArName,
+    string FacilityCategoryEnName);

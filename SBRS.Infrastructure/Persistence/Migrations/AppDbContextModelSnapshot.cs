@@ -545,6 +545,10 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("en_name");
 
+                    b.Property<Guid>("FacilityCategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("facility_category_id");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
@@ -557,10 +561,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_one_day");
 
-                    b.Property<Guid>("SectorId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("sector_id");
-
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -572,17 +572,17 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_activity_categories");
 
-                    b.HasIndex("SectorId")
-                        .HasDatabaseName("ix_activity_categories_sector_id");
+                    b.HasIndex("FacilityCategoryId")
+                        .HasDatabaseName("ix_activity_categories_facility_category_id");
 
-                    b.HasIndex("SectorId", "ArName")
+                    b.HasIndex("FacilityCategoryId", "ArName")
                         .IsUnique()
-                        .HasDatabaseName("ix_activity_categories_sector_id_ar_name")
+                        .HasDatabaseName("ix_activity_categories_facility_category_id_ar_name")
                         .HasFilter("is_deleted = false");
 
-                    b.HasIndex("SectorId", "EnName")
+                    b.HasIndex("FacilityCategoryId", "EnName")
                         .IsUnique()
-                        .HasDatabaseName("ix_activity_categories_sector_id_en_name")
+                        .HasDatabaseName("ix_activity_categories_facility_category_id_en_name")
                         .HasFilter("is_deleted = false");
 
                     b.ToTable("activity_categories", (string)null);
@@ -2002,8 +2002,8 @@ namespace SBRS.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("ArName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
                         .HasColumnName("ar_name");
 
                     b.Property<string>("Code")
@@ -2022,9 +2022,21 @@ namespace SBRS.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("EnName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
                         .HasColumnName("en_name");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_deleted");
+
+                    b.Property<Guid>("SectorId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sector_id");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -2038,11 +2050,12 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasName("pk_facility_categories");
 
                     b.HasIndex("Code")
-                        .HasDatabaseName("ix_facility_categories_code");
-
-                    b.HasIndex("EnName")
                         .IsUnique()
-                        .HasDatabaseName("ix_facility_categories_en_name");
+                        .HasDatabaseName("ix_facility_categories_code")
+                        .HasFilter("is_deleted = false");
+
+                    b.HasIndex("SectorId")
+                        .HasDatabaseName("ix_facility_categories_sector_id");
 
                     b.ToTable("facility_categories", (string)null);
                 });
@@ -2088,6 +2101,10 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("en_name");
 
+                    b.Property<Guid>("FacilityCategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("facility_category_id");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
@@ -2095,10 +2112,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("PartnerId")
                         .HasColumnType("uuid")
                         .HasColumnName("partner_id");
-
-                    b.Property<Guid>("SectorId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("sector_id");
 
                     b.Property<Guid>("TypeId")
                         .HasColumnType("uuid")
@@ -2125,11 +2138,11 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_facilities_code");
 
+                    b.HasIndex("FacilityCategoryId")
+                        .HasDatabaseName("ix_facilities_facility_category_id");
+
                     b.HasIndex("PartnerId")
                         .HasDatabaseName("ix_facilities_partner_id");
-
-                    b.HasIndex("SectorId")
-                        .HasDatabaseName("ix_facilities_sector_id");
 
                     b.HasIndex("TypeId")
                         .HasDatabaseName("ix_facilities_type_id");
@@ -2531,8 +2544,8 @@ namespace SBRS.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("ArName")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("ar_name");
 
                     b.Property<string>("Code")
@@ -2551,21 +2564,9 @@ namespace SBRS.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("EnName")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("en_name");
-
-                    b.Property<Guid>("FacilityCategoryId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("facility_category_id");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_deleted");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -2579,12 +2580,11 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasName("pk_sectors");
 
                     b.HasIndex("Code")
-                        .IsUnique()
-                        .HasDatabaseName("ix_sectors_code")
-                        .HasFilter("is_deleted = false");
+                        .HasDatabaseName("ix_sectors_code");
 
-                    b.HasIndex("FacilityCategoryId")
-                        .HasDatabaseName("ix_sectors_facility_category_id");
+                    b.HasIndex("EnName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_sectors_en_name");
 
                     b.ToTable("sectors", (string)null);
                 });
@@ -3009,14 +3009,14 @@ namespace SBRS.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("SBRS.Domain.Entities.ActivityCategoryEntity", b =>
                 {
-                    b.HasOne("SBRS.Domain.Entities.SectorEntity", "Sector")
+                    b.HasOne("SBRS.Domain.Entities.FacilityCategoryEntity", "FacilityCategory")
                         .WithMany()
-                        .HasForeignKey("SectorId")
+                        .HasForeignKey("FacilityCategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_activity_categories_sectors_sector_id");
+                        .HasConstraintName("fk_activity_categories_facility_categories_facility_category_id");
 
-                    b.Navigation("Sector");
+                    b.Navigation("FacilityCategory");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.AddressEntity", b =>
@@ -3306,6 +3306,18 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_facility_beneficiaries_facilities_facility_id");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.FacilityCategoryEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.SectorEntity", "Sector")
+                        .WithMany()
+                        .HasForeignKey("SectorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_facility_categories_sectors_sector_id");
+
+                    b.Navigation("Sector");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.FacilityEntity", b =>
                 {
                     b.HasOne("AreaEntity", "Area")
@@ -3322,19 +3334,19 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_facilities_branches_branch_id");
 
+                    b.HasOne("SBRS.Domain.Entities.FacilityCategoryEntity", "FacilityCategory")
+                        .WithMany()
+                        .HasForeignKey("FacilityCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_facilities_facility_categories_facility_category_id");
+
                     b.HasOne("SBRS.Domain.Entities.PartnerEntity", "Partner")
                         .WithMany()
                         .HasForeignKey("PartnerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_facilities_partners_partner_id");
-
-                    b.HasOne("SBRS.Domain.Entities.SectorEntity", "Sector")
-                        .WithMany()
-                        .HasForeignKey("SectorId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_facilities_sectors_sector_id");
 
                     b.HasOne("SBRS.Domain.Entities.FacilityTypeEntity", "FacilityType")
                         .WithMany()
@@ -3347,11 +3359,11 @@ namespace SBRS.Infrastructure.Persistence.Migrations
 
                     b.Navigation("Branch");
 
+                    b.Navigation("FacilityCategory");
+
                     b.Navigation("FacilityType");
 
                     b.Navigation("Partner");
-
-                    b.Navigation("Sector");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.FacilityPartnerEntity", b =>
@@ -3373,18 +3385,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("Facility");
 
                     b.Navigation("Partner");
-                });
-
-            modelBuilder.Entity("SBRS.Domain.Entities.SectorEntity", b =>
-                {
-                    b.HasOne("SBRS.Domain.Entities.FacilityCategoryEntity", "FacilityCategory")
-                        .WithMany()
-                        .HasForeignKey("FacilityCategoryId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_sectors_facility_categories_facility_category_id");
-
-                    b.Navigation("FacilityCategory");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.VisitEntity", b =>

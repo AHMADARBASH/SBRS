@@ -14,7 +14,7 @@ public class FacilityConfiguration : IEntityTypeConfiguration<FacilityEntity>
         builder.Property(x => x.EnName).IsRequired().HasMaxLength(100);
         builder.Property(x => x.Code).IsRequired().HasMaxLength(50).HasColumnType("citext");
         builder.Property(x => x.AreaId).IsRequired();
-        builder.Property(x => x.SectorId).IsRequired();
+        builder.Property(x => x.FacilityCategoryId).IsRequired();
         builder.Property(x => x.IsActive).IsRequired();
         builder.Property(f => f.TypeId).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
@@ -40,9 +40,9 @@ public class FacilityConfiguration : IEntityTypeConfiguration<FacilityEntity>
                 .HasForeignKey(x => x.PartnerId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(x => x.Sector)
+        builder.HasOne(x => x.FacilityCategory)
                 .WithMany()
-                .HasForeignKey(x => x.SectorId)
+                .HasForeignKey(x => x.FacilityCategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasIndex(x => x.Code).IsUnique();
@@ -50,6 +50,6 @@ public class FacilityConfiguration : IEntityTypeConfiguration<FacilityEntity>
         builder.HasIndex(x => x.AreaId);
         builder.HasIndex(f => f.TypeId);
         builder.HasIndex(x => x.PartnerId);
-        builder.HasIndex(x => x.SectorId);
+        builder.HasIndex(x => x.FacilityCategoryId);
     }
 }

@@ -32,7 +32,8 @@ public class FacilitiesController(ISender sender) : ControllerBase
     public async Task<ActionResult<FacilityDto>> Add(AddFacilityRequest body, CancellationToken ct)
     {
         var dto = await sender.Send(new AddFacilityCommand(body.branchId, body.areaId, body.typeId,
-            body.partnerId, body.sectorId, body.ProjectCode, body.StartDate, body.ArName, body.EnName), ct);
+            body.partnerId, body.facilityCategoryId, body.ProjectCode, body.StartDate,
+            body.ArName, body.EnName), ct);
         return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 

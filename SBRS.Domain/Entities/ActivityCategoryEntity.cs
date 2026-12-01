@@ -7,9 +7,9 @@ public class ActivityCategoryEntity : BaseEntity
 {
     private ActivityCategoryEntity() { }   // EF
 
-    public ActivityCategoryEntity(Guid sectorId, string arName, string enName, bool isOneDay)
+    public ActivityCategoryEntity(Guid facilityCategoryId, string arName, string enName, bool isOneDay)
     {
-        SetSector(sectorId);
+        SetFacilityCategory(facilityCategoryId);
         Set(arName, enName);
         IsOneDay = isOneDay;
     }
@@ -19,15 +19,15 @@ public class ActivityCategoryEntity : BaseEntity
     public bool IsActive { get; private set; } = true;
     public bool IsDeleted { get; private set; }
     public bool IsOneDay { get; private set; }
-    public Guid SectorId { get; private set; }
-    public SectorEntity Sector { get; private set; } = default!;
+    public Guid FacilityCategoryId { get; private set; }
+    public FacilityCategoryEntity FacilityCategory { get; private set; } = default!;
 
-    public void Update(Guid sectorId, string arName, string enName, bool isOneDay, bool isActive)
+    public void Update(Guid facilityCategoryId, string arName, string enName, bool isOneDay, bool isActive)
     {
         if (IsDeleted)
             throw new DomainException("The activity category is deleted and cannot be updated.");
 
-        SetSector(sectorId);
+        SetFacilityCategory(facilityCategoryId);
         Set(arName, enName);
         IsOneDay = isOneDay;
         IsActive = isActive;
@@ -42,12 +42,12 @@ public class ActivityCategoryEntity : BaseEntity
         IsActive = false;
     }
 
-    private void SetSector(Guid sectorId)
+    private void SetFacilityCategory(Guid facilityCategoryId)
     {
-        if (sectorId == Guid.Empty)
-            throw new DomainException("Sector is required.");
+        if (facilityCategoryId == Guid.Empty)
+            throw new DomainException("Facility category is required.");
 
-        SectorId = sectorId;
+        FacilityCategoryId = facilityCategoryId;
     }
 
     private void Set(string arName, string enName)

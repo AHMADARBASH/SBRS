@@ -15,16 +15,16 @@ public class ActivityCategoryConfiguration : IEntityTypeConfiguration<ActivityCa
         builder.Property(x => x.IsActive).IsRequired();
         builder.Property(x => x.IsDeleted).IsRequired();
         builder.Property(x => x.IsOneDay).IsRequired();
-        builder.Property(x => x.SectorId).IsRequired();
+        builder.Property(x => x.FacilityCategoryId).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
 
-        builder.HasOne(x => x.Sector)
+        builder.HasOne(x => x.FacilityCategory)
                .WithMany()
-               .HasForeignKey(x => x.SectorId)
+               .HasForeignKey(x => x.FacilityCategoryId)
                .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => x.SectorId);
-        builder.HasIndex(x => new { x.SectorId, x.ArName }).IsUnique().HasFilter("is_deleted = false");
-        builder.HasIndex(x => new { x.SectorId, x.EnName }).IsUnique().HasFilter("is_deleted = false");
+        builder.HasIndex(x => x.FacilityCategoryId);
+        builder.HasIndex(x => new { x.FacilityCategoryId, x.ArName }).IsUnique().HasFilter("is_deleted = false");
+        builder.HasIndex(x => new { x.FacilityCategoryId, x.EnName }).IsUnique().HasFilter("is_deleted = false");
     }
 }

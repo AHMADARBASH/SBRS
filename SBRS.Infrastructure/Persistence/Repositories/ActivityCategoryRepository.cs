@@ -8,21 +8,21 @@ public class ActivityCategoryRepository(AppDbContext db) : IActivityCategoryRepo
 {
     public Task<ActivityCategoryEntity?> GetByIdAsync(Guid id, CancellationToken ct) =>
         db.ActivityCategories.AsNoTracking()
-            .Include(a => a.Sector)
+            .Include(a => a.FacilityCategory)
             .FirstOrDefaultAsync(a => a.Id == id && !a.IsDeleted, ct);
 
     public Task<ActivityCategoryEntity?> GetByIdTrackedAsync(Guid id, CancellationToken ct) =>
         db.ActivityCategories.FirstOrDefaultAsync(a => a.Id == id && !a.IsDeleted, ct);
 
     public async Task<(IReadOnlyList<ActivityCategoryEntity> Items, int TotalCount)> GetPagedAsync(
-        Guid? sectorId, bool? isActive, bool? isOneDay, string? search, int page, int pageSize, CancellationToken ct)
+        Guid? facilityCategoryId, bool? isActive, bool? isOneDay, string? search, int page, int pageSize, CancellationToken ct)
     {
         var query = db.ActivityCategories.AsNoTracking()
-            .Include(a => a.Sector)
+            .Include(a => a.FacilityCategory)
             .Where(a => !a.IsDeleted);
 
-        if (sectorId is { } sector)
-            query = query.Where(a => a.SectorId == sector);
+        if (facilityCategoryId is { } facilityCategory)
+            query = query.Where(a => a.FacilityCategoryId == facilityCategory);
 
         if (isActive is { } active)
             query = query.Where(a => a.IsActive == active);
@@ -48,18 +48,18 @@ public class ActivityCategoryRepository(AppDbContext db) : IActivityCategoryRepo
         return (items, totalCount);
     }
 
-    public Task<bool> ArNameExistsAsync(Guid sectorId, string arName, Guid? excludeId, CancellationToken ct) =>
+    public Task<bool> ArNameExistsAsync(Guid facilityCategoryId, string arName, Guid? excludeId, CancellationToken ct) =>
         db.ActivityCategories.AnyAsync(
-            a => a.SectorId == sectorId && a.ArName == arName && !a.IsDeleted &&
+            a => a.FacilityCategoryId == facilityCategoryId && a.ArName == arName && !a.IsDeleted &&
                  (excludeId == null || a.Id != excludeId), ct);
 
-    public Task<bool> EnNameExistsAsync(Guid sectorId, string enName, Guid? excludeId, CancellationToken ct) =>
+    public Task<bool> EnNameExistsAsync(Guid facilityCategoryId, string enName, Guid? excludeId, CancellationToken ct) =>
         db.ActivityCategories.AnyAsync(
-            a => a.SectorId == sectorId && a.EnName == enName && !a.IsDeleted &&
+            a => a.FacilityCategoryId == facilityCategoryId && a.EnName == enName && !a.IsDeleted &&
                  (excludeId == null || a.Id != excludeId), ct);
 
-    public Task<bool> ExistsForSectorAsync(Guid sectorId, CancellationToken ct) =>
-        db.ActivityCategories.AnyAsync(a => a.SectorId == sectorId && !a.IsDeleted, ct);
+    public Task<bool> ExistsForFacilityCategoryAsync(Guid facilityCategoryId, CancellationToken ct) =>
+        db.ActivityCategories.AnyAsync(a => a.FacilityCategoryId == facilityCategoryId && !a.IsDeleted, ct);
 
     public Task AddAsync(ActivityCategoryEntity activityCategory, CancellationToken ct)
     {

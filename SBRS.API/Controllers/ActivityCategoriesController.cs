@@ -17,10 +17,11 @@ public class ActivityCategoriesController(ISender sender) : ControllerBase
     [Authorize]
     [HttpGet("GetAll")]
     public async Task<ActionResult<PagedResult<ActivityCategoryDto>>> GetAll(
-        [FromQuery] Guid? sectorId = null, [FromQuery] bool? isActive = null,
+        [FromQuery] Guid? facilityCategoryId = null, [FromQuery] bool? isActive = null,
         [FromQuery] bool? isOneDay = null, [FromQuery] string? search = null,
         [FromQuery] int page = 1, CancellationToken ct = default) =>
-        Ok(await sender.Send(new GetActivityCategoriesQuery(sectorId, isActive, isOneDay, search, page), ct));
+        Ok(await sender.Send(
+            new GetActivityCategoriesQuery(facilityCategoryId, isActive, isOneDay, search, page), ct));
 
     [Authorize]
     [HttpGet("GetById/{id:guid}")]
@@ -32,7 +33,7 @@ public class ActivityCategoriesController(ISender sender) : ControllerBase
     public async Task<ActionResult<ActivityCategoryDto>> Add(AddActivityCategoryRequest r, CancellationToken ct)
     {
         var activityCategory = await sender.Send(
-            new AddActivityCategoryCommand(r.ArName, r.EnName, r.SectorId, r.IsOneDay), ct);
+            new AddActivityCategoryCommand(r.ArName, r.EnName, r.FacilityCategoryId, r.IsOneDay), ct);
         return StatusCode(StatusCodes.Status201Created, activityCategory);
     }
 
@@ -41,7 +42,7 @@ public class ActivityCategoriesController(ISender sender) : ControllerBase
     public async Task<ActionResult<ActivityCategoryDto>> Update(
         Guid id, UpdateActivityCategoryRequest r, CancellationToken ct) =>
         Ok(await sender.Send(new UpdateActivityCategoryCommand(
-            id, r.ArName, r.EnName, r.SectorId, r.IsOneDay, r.IsActive), ct));
+            id, r.ArName, r.EnName, r.FacilityCategoryId, r.IsOneDay, r.IsActive), ct));
 
     [Authorize(Policy = Policies.SystemAdminOnly)]
     [HttpDelete("Delete/{id:guid}")]

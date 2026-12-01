@@ -9,7 +9,7 @@ using SBRS.Domain.Interfaces;
 namespace SBRS.Application.Features.Facilities.Commands;
 
 // No Code here: the generated code is immutable, it is never recomputed on edit.
-// No SectorId either: the sector is set when the facility is created and never changes.
+// No FacilityCategoryId either: the facility category is set when the facility is created and never changes.
 public record UpdateFacilityCommand(Guid Id, Guid AreaId, Guid typeId, string ArName, string EnName)
     : IRequest<FacilityDto>;
 
@@ -40,8 +40,8 @@ public class UpdateFacilityCommandHandler(
         var area = await geography.GetAreaByIdAsync(request.AreaId, ct)
                    ?? throw new NotFoundException(nameof(AreaEntity), request.AreaId);
 
-        // the code and the sector are not touched: the code is immutable because beneficiary
-        // FullCodes are built from it, and the sector is fixed at creation
+        // the code and the facility category are not touched: the code is immutable because beneficiary
+        // FullCodes are built from it, and the category is fixed at creation
         entity.Update(request.ArName, request.EnName, area.Id, request.typeId);
         await unitOfWork.SaveChangesAsync(ct);
 

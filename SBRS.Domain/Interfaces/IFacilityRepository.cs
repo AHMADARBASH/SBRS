@@ -7,8 +7,8 @@ public interface IFacilityRepository
     Task<FacilityEntity?> GetByIdAsync(Guid id, CancellationToken ct = default);
 
     /// <summary>
-    /// Same scope as <see cref="GetByIdAsync"/> but loads the branch, area, type, sector and
-    /// facility category (through the sector) navigations (read-only) so responses can embed
+    /// Same scope as <see cref="GetByIdAsync"/> but loads the branch, area, type, facility category and
+    /// sector (through the facility category) navigations (read-only) so responses can embed
     /// the full references.
     /// </summary>
     Task<FacilityEntity?> GetByIdWithDetailsAsync(Guid id, CancellationToken ct = default);
