@@ -25,6 +25,12 @@ public class SectorsController(ISender sender) : ControllerBase
     public async Task<ActionResult<SectorDto>> GetById(Guid id, CancellationToken ct) =>
         Ok(await sender.Send(new GetSectorByIdQuery(id), ct));
 
+    [Authorize]
+    [HttpGet("GetByFacilityCategoryId/{facilityCategoryId:guid}")]
+    public async Task<ActionResult<IReadOnlyList<SectorDto>>> GetByFacilityCategoryId(
+        Guid facilityCategoryId, [FromQuery] bool? isActive = null, CancellationToken ct = default) =>
+        Ok(await sender.Send(new GetSectorsByFacilityCategoryQuery(facilityCategoryId, isActive), ct));
+
     [Authorize(Policy = Policies.SystemAdminOnly)]
     [HttpPost("Add")]
     public async Task<ActionResult<SectorDto>> Add(AddSectorRequest r, CancellationToken ct)

@@ -38,9 +38,13 @@ public class FacilityRepository(AppDbContext db, ICurrentUser currentUser) : IFa
         => WithDetails(Scoped()).AsNoTracking()
                                 .FirstOrDefaultAsync(f => f.Id == id, ct);
 
-    public Task<List<FacilityEntity>> GetByBranchAsync(Guid branchId, bool includeInactive, CancellationToken ct = default)
+    public Task<List<FacilityEntity>> GetByBranchAsync(Guid branchId, bool includeInactive,
+        Guid? facilityCategoryId, Guid? sectorId, CancellationToken ct = default)
         => WithDetails(Scoped()).AsNoTracking()
                    .Where(f => f.BranchId == branchId && (includeInactive || f.IsActive))
+                   .Where(f => sectorId == null || f.SectorId == sectorId)
+                   .Where(f => facilityCategoryId == null ||
+                               f.Sector.FacilityCategoryId == facilityCategoryId)
                    .OrderBy(f => f.EnName)
                    .ToListAsync(ct);
 
@@ -49,7 +53,8 @@ public class FacilityRepository(AppDbContext db, ICurrentUser currentUser) : IFa
         => query.Include(f => f.Branch)
                 .Include(f => f.Area)
                 .Include(f => f.FacilityType)
-                .Include(f => f.Category);
+                .Include(f => f.Sector)
+                    .ThenInclude(s => s.FacilityCategory);
 
     // NOT scoped on purpose: codes must be unique across the whole system
     public Task<bool> CodeExistsAsync(string code, Guid? excludeId, CancellationToken ct = default)

@@ -35,8 +35,8 @@ public class SectorRepository(AppDbContext db) : ISectorRepository
         }
 
         return await query
-            .OrderBy(s => s.EnName)
-            .ThenBy(s => s.ArName)
+            .OrderBy(s => s.ArName)
+            .ThenBy(s => s.EnName)
             .ToListAsync(ct);
     }
 
@@ -46,6 +46,9 @@ public class SectorRepository(AppDbContext db) : ISectorRepository
 
     public Task<bool> FacilityCategoryExistsAsync(Guid facilityCategoryId, CancellationToken ct) =>
         db.FacilityCategories.AnyAsync(c => c.Id == facilityCategoryId, ct);
+
+    public Task<bool> HasFacilitiesAsync(Guid sectorId, CancellationToken ct) =>
+        db.Facilities.AnyAsync(f => f.SectorId == sectorId, ct);
 
     public Task AddAsync(SectorEntity sector, CancellationToken ct)
     {

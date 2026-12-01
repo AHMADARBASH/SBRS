@@ -2068,10 +2068,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("branch_id");
 
-                    b.Property<Guid?>("CategoryId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("category_id");
-
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -2100,6 +2096,10 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("partner_id");
 
+                    b.Property<Guid>("SectorId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sector_id");
+
                     b.Property<Guid>("TypeId")
                         .HasColumnType("uuid")
                         .HasColumnName("type_id");
@@ -2121,15 +2121,15 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.HasIndex("BranchId")
                         .HasDatabaseName("ix_facilities_branch_id");
 
-                    b.HasIndex("CategoryId")
-                        .HasDatabaseName("ix_facilities_category_id");
-
                     b.HasIndex("Code")
                         .IsUnique()
                         .HasDatabaseName("ix_facilities_code");
 
                     b.HasIndex("PartnerId")
                         .HasDatabaseName("ix_facilities_partner_id");
+
+                    b.HasIndex("SectorId")
+                        .HasDatabaseName("ix_facilities_sector_id");
 
                     b.HasIndex("TypeId")
                         .HasDatabaseName("ix_facilities_type_id");
@@ -3322,18 +3322,19 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_facilities_branches_branch_id");
 
-                    b.HasOne("SBRS.Domain.Entities.FacilityCategoryEntity", "Category")
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_facilities_facility_categories_category_id");
-
                     b.HasOne("SBRS.Domain.Entities.PartnerEntity", "Partner")
                         .WithMany()
                         .HasForeignKey("PartnerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_facilities_partners_partner_id");
+
+                    b.HasOne("SBRS.Domain.Entities.SectorEntity", "Sector")
+                        .WithMany()
+                        .HasForeignKey("SectorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_facilities_sectors_sector_id");
 
                     b.HasOne("SBRS.Domain.Entities.FacilityTypeEntity", "FacilityType")
                         .WithMany()
@@ -3346,11 +3347,11 @@ namespace SBRS.Infrastructure.Persistence.Migrations
 
                     b.Navigation("Branch");
 
-                    b.Navigation("Category");
-
                     b.Navigation("FacilityType");
 
                     b.Navigation("Partner");
+
+                    b.Navigation("Sector");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.FacilityPartnerEntity", b =>

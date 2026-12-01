@@ -36,6 +36,11 @@ public sealed class UpdateSectorCommandHandler(ISectorRepository sectors, IUnitO
         if (!await sectors.FacilityCategoryExistsAsync(c.FacilityCategoryId, ct))
             throw new DomainException("The selected facility category does not exist.");
 
+        if (c.FacilityCategoryId != sector.FacilityCategoryId &&
+            await sectors.HasFacilitiesAsync(sector.Id, ct))
+            throw new DomainException(
+                "The facility category of a sector that has facilities cannot be changed.");
+
         var code = c.Code.Trim();
         if (await sectors.CodeExistsAsync(code, c.Id, ct))
             throw new ConflictException($"Sector code '{code}' already exists.");

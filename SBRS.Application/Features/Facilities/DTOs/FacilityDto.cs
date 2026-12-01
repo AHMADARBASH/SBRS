@@ -11,10 +11,12 @@ public record FacilityDto(
     string Code,
     bool IsActive,
     Guid TypeId,
-    Guid? CategoryId,
+    Guid SectorId,
+    Guid FacilityCategoryId,
     DateTime CreatedAt,
     DateTime? UpdatedAt,
     BranchSummaryDto Branch,
     AreaSummaryDto Area,
     FacilityTypeSummaryDto Type,
-    FacilityCategorySummaryDto? Category);
+    SectorSummaryDto Sector,
+    FacilityCategorySummaryDto FacilityCategory);

@@ -26,6 +26,10 @@ public sealed class DeleteSectorCommandHandler(
         var sector = await sectors.GetByIdTrackedAsync(c.Id, ct)
                      ?? throw new NotFoundException(nameof(SectorEntity), c.Id);
 
+        if (await sectors.HasFacilitiesAsync(c.Id, ct))
+            throw new DomainException(
+                "The sector cannot be deleted while it still has facilities.");
+
         if (await activityCategories.ExistsForSectorAsync(c.Id, ct))
             throw new DomainException(
                 "The sector cannot be deleted while it still has activity categories.");

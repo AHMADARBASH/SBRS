@@ -16,14 +16,18 @@ public static class FacilityMappings
             e.Code,
             e.IsActive,
             e.TypeId,
-            e.CategoryId,
+            e.SectorId,
+            e.Sector.FacilityCategoryId,
             e.CreatedAt,
             e.UpdatedAt,
             new BranchSummaryDto(e.Branch.Id, e.Branch.Code, e.Branch.ArName, e.Branch.EnName, e.Branch.IsActive),
             new AreaSummaryDto(e.Area.Id, e.Area.Code, e.Area.ArName, e.Area.EnName),
             new FacilityTypeSummaryDto(e.FacilityType.Id, e.FacilityType.Code, e.FacilityType.ArName, e.FacilityType.EnName),
-            e.Category is null
-                ? null
-                : new FacilityCategorySummaryDto(
-                    e.Category.Id, e.Category.Code, e.Category.ArName, e.Category.EnName));
+            new SectorSummaryDto(
+                e.Sector.Id, e.Sector.Code, e.Sector.ArName, e.Sector.EnName),
+            new FacilityCategorySummaryDto(
+                e.Sector.FacilityCategory.Id,
+                e.Sector.FacilityCategory.Code,
+                e.Sector.FacilityCategory.ArName,
+                e.Sector.FacilityCategory.EnName));
 }

@@ -11,8 +11,8 @@ public class FacilityEntity : BaseEntity
     public AreaEntity Area { get; private set; } = default!;
     public Guid TypeId { get; private set; }
     public FacilityTypeEntity FacilityType { get; private set; } = default!;
-    public Guid? CategoryId { get; private set; }
-    public FacilityCategoryEntity? Category { get; private set; }
+    public Guid SectorId { get; private set; }
+    public SectorEntity Sector { get; private set; } = default!;
     public Guid PartnerId { get; private set; }
     public PartnerEntity Partner { get; private set; } = default!;
     public string ArName { get; private set; } = default!;
@@ -22,14 +22,15 @@ public class FacilityEntity : BaseEntity
 
     private FacilityEntity() { }   // EF Core
 
-    public FacilityEntity(Guid branchId, Guid areaId, Guid typeId,Guid partnerId, string arName, string enName, string code, Guid? categoryId = null)
+    public FacilityEntity(Guid branchId, Guid areaId, Guid typeId, Guid partnerId, Guid sectorId,
+        string arName, string enName, string code)
     {
         if (branchId == Guid.Empty) throw new DomainException("Branch is required.");
         if (areaId == Guid.Empty) throw new DomainException("Area is required.");
         if (typeId == Guid.Empty) throw new DomainException("Facility type is required.");
         if (partnerId == Guid.Empty) throw new DomainException("Partner is required.");
+        if (sectorId == Guid.Empty) throw new DomainException("Sector is required.");
         if (string.IsNullOrWhiteSpace(code)) throw new DomainException("Facility code is required.");
-        if (categoryId == Guid.Empty) throw new DomainException("Facility category is invalid.");
 
         BranchId = branchId;
         AreaId = areaId;
@@ -38,26 +39,23 @@ public class FacilityEntity : BaseEntity
         Code = code.Trim();
         TypeId = typeId;
         PartnerId = partnerId;
-        CategoryId = categoryId;
+        SectorId = sectorId;
     }
 
     /// <summary>
     /// The code is generated at creation and is immutable: it is never recomputed
     /// when the facility is edited, even if its type, area or city changes,
-    /// because beneficiary FullCodes are built from it.
+    /// because beneficiary FullCodes are built from it. The sector is also fixed at creation.
     /// </summary>
-    public void Update(string arName, string enName, Guid areaId, Guid typeId, Guid? categoryId)
+    public void Update(string arName, string enName, Guid areaId, Guid typeId)
     {
         if (!IsActive)
             throw new DomainException("A deactivated facility cannot be updated.");
-        if (categoryId == Guid.Empty)
-            throw new DomainException("Facility category is invalid.");
 
         AreaId = areaId;
         ArName = arName.Trim();
         EnName = enName.Trim();
         TypeId = typeId;
-        CategoryId = categoryId;
     }
 
     public void Deactivate()

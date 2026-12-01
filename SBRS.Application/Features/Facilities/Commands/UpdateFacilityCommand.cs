@@ -9,7 +9,8 @@ using SBRS.Domain.Interfaces;
 namespace SBRS.Application.Features.Facilities.Commands;
 
 // No Code here: the generated code is immutable, it is never recomputed on edit.
-public record UpdateFacilityCommand(Guid Id, Guid AreaId, Guid typeId, string ArName, string EnName, Guid? CategoryId = null)
+// No SectorId either: the sector is set when the facility is created and never changes.
+public record UpdateFacilityCommand(Guid Id, Guid AreaId, Guid typeId, string ArName, string EnName)
     : IRequest<FacilityDto>;
 
 public class UpdateFacilityCommandValidator : AbstractValidator<UpdateFacilityCommand>
@@ -21,14 +22,12 @@ public class UpdateFacilityCommandValidator : AbstractValidator<UpdateFacilityCo
         RuleFor(x => x.ArName).NotEmpty().MaximumLength(200);
         RuleFor(x => x.EnName).NotEmpty().MaximumLength(200);
         RuleFor(x=>x.typeId).NotEmpty();
-        RuleFor(x => x.CategoryId).NotEmpty();   // optional; rejects Guid.Empty when supplied
     }
 }
 
 public class UpdateFacilityCommandHandler(
     IFacilityRepository facilities,
     IGeographyRepository geography,
-    IFacilityCategoryRepository facilityCategories,
     IUnitOfWork unitOfWork)
     : IRequestHandler<UpdateFacilityCommand, FacilityDto>
 {
@@ -41,15 +40,12 @@ public class UpdateFacilityCommandHandler(
         var area = await geography.GetAreaByIdAsync(request.AreaId, ct)
                    ?? throw new NotFoundException(nameof(AreaEntity), request.AreaId);
 
-        if (request.CategoryId is { } categoryId &&
-            await facilityCategories.GetByIdAsync(categoryId, ct) is null)
-            throw new NotFoundException(nameof(FacilityCategoryEntity), categoryId);
-
-        // the code is not touched: it is immutable because beneficiary FullCodes are built from it
-        entity.Update(request.ArName, request.EnName, area.Id, request.typeId, request.CategoryId);
+        // the code and the sector are not touched: the code is immutable because beneficiary
+        // FullCodes are built from it, and the sector is fixed at creation
+        entity.Update(request.ArName, request.EnName, area.Id, request.typeId);
         await unitOfWork.SaveChangesAsync(ct);
 
-        // The update changed the area/type/category ids, so reload with the related objects
+        // The update changed the area/type ids, so reload with the related objects
         // instead of using the stale navigations of the tracked entity.
         return (await facilities.GetByIdWithDetailsAsync(entity.Id, ct)
                 ?? throw new NotFoundException(nameof(FacilityEntity), entity.Id))

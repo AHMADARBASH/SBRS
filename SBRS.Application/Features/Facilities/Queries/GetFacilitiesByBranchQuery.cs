@@ -5,7 +5,8 @@ using SBRS.Domain.Interfaces;
 
 namespace SBRS.Application.Features.Facilities.Queries;
 
-public record GetFacilitiesByBranchQuery(Guid BranchId, bool IncludeInactive = false)
+public record GetFacilitiesByBranchQuery(
+    Guid BranchId, bool IncludeInactive = false, Guid? FacilityCategoryId = null, Guid? SectorId = null)
     : IRequest<List<FacilityDto>>;
 
 public class GetFacilitiesByBranchQueryHandler(IFacilityRepository facilities)
@@ -13,7 +14,8 @@ public class GetFacilitiesByBranchQueryHandler(IFacilityRepository facilities)
 {
     public async Task<List<FacilityDto>> Handle(GetFacilitiesByBranchQuery request, CancellationToken ct)
     {
-        var items = await facilities.GetByBranchAsync(request.BranchId, request.IncludeInactive, ct);
+        var items = await facilities.GetByBranchAsync(
+            request.BranchId, request.IncludeInactive, request.FacilityCategoryId, request.SectorId, ct);
         return items.Select(f => f.ToDto()).ToList();
     }
 }
