@@ -23,8 +23,9 @@ public sealed record CurrentUserDto(
     CurrentFacilityDto? Facility);
 
 /// <summary>
-/// The caller's facility with its type and branch nested.
-/// <c>Facility.Type.Code</c> is the stable routing key for the client (facility_types.code).
+/// The caller's facility with its type, sector (and the facility category derived through it)
+/// and branch nested. <c>Facility.Type.Code</c> is the stable routing key for the client
+/// (facility_types.code); the sector is the facility's parent and the category is read through it.
 /// </summary>
 public sealed record CurrentFacilityDto(
     Guid Id,
@@ -33,4 +34,6 @@ public sealed record CurrentFacilityDto(
     string Code,
     bool IsActive,
     FacilityTypeSummaryDto Type,
+    SectorSummaryDto Sector,
+    FacilityCategorySummaryDto FacilityCategory,
     BranchSummaryDto Branch);

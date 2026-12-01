@@ -30,6 +30,8 @@ public class UserSessionService(AppDbContext db) : IUserSessionService
         if (user.FacilityId is { } facilityId)
         {
             var facilityEntity = await db.Facilities.AsNoTracking()
+                .Include(f => f.Sector)
+                    .ThenInclude(s => s.FacilityCategory)
                 .FirstOrDefaultAsync(f => f.Id == facilityId, ct);
 
             if (facilityEntity is not null)
@@ -53,6 +55,16 @@ public class UserSessionService(AppDbContext db) : IUserSessionService
                     facilityEntity.Code,
                     facilityEntity.IsActive,
                     new FacilityTypeSummaryDto(type.Id, type.Code, type.ArName, type.EnName),
+                    new SectorSummaryDto(
+                        facilityEntity.Sector.Id,
+                        facilityEntity.Sector.Code,
+                        facilityEntity.Sector.ArName,
+                        facilityEntity.Sector.EnName),
+                    new FacilityCategorySummaryDto(
+                        facilityEntity.Sector.FacilityCategory.Id,
+                        facilityEntity.Sector.FacilityCategory.Code,
+                        facilityEntity.Sector.FacilityCategory.ArName,
+                        facilityEntity.Sector.FacilityCategory.EnName),
                     new BranchSummaryDto(branch.Id, branch.Code, branch.ArName, branch.EnName, branch.IsActive));
             }
         }
