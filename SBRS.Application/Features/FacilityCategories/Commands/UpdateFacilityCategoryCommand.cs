@@ -10,7 +10,7 @@ using SBRS.Domain.Interfaces;
 namespace SBRS.Application.Features.FacilityCategories.Commands;
 
 public sealed record UpdateFacilityCategoryCommand(
-    Guid Id, string ArName, string EnName, string Code, Guid SectorId, bool IsActive,
+    Guid Id, string ArName, string EnName, string Code, bool IsActive,
     IReadOnlyList<Guid>? CapabilityIds)
     : IRequest<FacilityCategoryDto>;
 
@@ -22,7 +22,6 @@ public sealed class UpdateFacilityCategoryCommandValidator : AbstractValidator<U
         RuleFor(x => x.ArName).NotEmpty().MaximumLength(200);
         RuleFor(x => x.EnName).NotEmpty().MaximumLength(200);
         RuleFor(x => x.Code).NotEmpty().MaximumLength(50);
-        RuleFor(x => x.SectorId).NotEmpty();
     }
 }
 
@@ -37,19 +36,11 @@ public sealed class UpdateFacilityCategoryCommandHandler(
         var facilityCategory = await facilityCategories.GetByIdTrackedAsync(c.Id, ct)
                                ?? throw new NotFoundException(nameof(FacilityCategoryEntity), c.Id);
 
-        if (!await facilityCategories.SectorExistsAsync(c.SectorId, ct))
-            throw new DomainException("The selected sector does not exist.");
-
-        if (c.SectorId != facilityCategory.SectorId &&
-            await facilityCategories.HasFacilitiesAsync(facilityCategory.Id, ct))
-            throw new DomainException(
-                "The sector of a facility category that has facilities cannot be changed.");
-
         var code = c.Code.Trim();
         if (await facilityCategories.CodeExistsAsync(code, c.Id, ct))
             throw new ConflictException($"Facility category code '{code}' already exists.");
 
-        facilityCategory.Update(c.SectorId, c.ArName, c.EnName, code, c.IsActive);
+        facilityCategory.Update(facilityCategory.SectorId, c.ArName, c.EnName, code, c.IsActive);
 
         if (c.CapabilityIds is not null)
         {

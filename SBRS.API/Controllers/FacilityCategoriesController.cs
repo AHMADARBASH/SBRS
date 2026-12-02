@@ -46,7 +46,7 @@ public class FacilityCategoriesController(ISender sender) : ControllerBase
     public async Task<ActionResult<FacilityCategoryDto>> Update(
         Guid id, UpdateFacilityCategoryRequest r, CancellationToken ct) =>
         Ok(await sender.Send(new UpdateFacilityCategoryCommand(
-            id, r.ArName, r.EnName, r.Code, r.SectorId, r.IsActive, r.CapabilityIds), ct));
+            id, r.ArName, r.EnName, r.Code, r.IsActive, r.CapabilityIds), ct));
 
     [Authorize(Policy = Policies.SystemAdminOnly)]
     [HttpDelete("Delete/{id:guid}")]
