@@ -9,6 +9,8 @@ public class FacilityCategoryRepository(AppDbContext db) : IFacilityCategoryRepo
     public Task<FacilityCategoryEntity?> GetByIdAsync(Guid id, CancellationToken ct) =>
         db.FacilityCategories.AsNoTracking()
             .Include(c => c.Sector)
+            .Include(c => c.Capabilities.Where(l => l.IsActive))
+                .ThenInclude(l => l.FacilityCapability)
             .FirstOrDefaultAsync(c => c.Id == id, ct);
 
     public Task<FacilityCategoryEntity?> GetByIdTrackedAsync(Guid id, CancellationToken ct) =>
@@ -18,7 +20,9 @@ public class FacilityCategoryRepository(AppDbContext db) : IFacilityCategoryRepo
         Guid? sectorId, bool? isActive, string? search, CancellationToken ct)
     {
         IQueryable<FacilityCategoryEntity> query = db.FacilityCategories.AsNoTracking()
-            .Include(c => c.Sector);
+            .Include(c => c.Sector)
+            .Include(c => c.Capabilities.Where(l => l.IsActive))
+                .ThenInclude(l => l.FacilityCapability);
 
         if (sectorId is { } sector)
             query = query.Where(c => c.SectorId == sector);
@@ -48,6 +52,28 @@ public class FacilityCategoryRepository(AppDbContext db) : IFacilityCategoryRepo
 
     public Task<bool> HasFacilitiesAsync(Guid facilityCategoryId, CancellationToken ct) =>
         db.Facilities.AnyAsync(f => f.FacilityCategoryId == facilityCategoryId, ct);
+
+    public async Task SetCapabilitiesAsync(
+        Guid facilityCategoryId, IReadOnlyCollection<Guid> capabilityIds, CancellationToken ct)
+    {
+        var links = await db.FacilityCategoryCapabilities
+            .Where(l => l.FacilityCategoryId == facilityCategoryId)
+            .ToListAsync(ct);
+
+        foreach (var capabilityId in capabilityIds)
+        {
+            var link = links.FirstOrDefault(l => l.FacilityCapabilityId == capabilityId);
+
+            if (link is null)
+                db.FacilityCategoryCapabilities.Add(
+                    new FacilityCategoryCapabilityEntity(facilityCategoryId, capabilityId));
+            else if (!link.IsActive)
+                link.Activate();
+        }
+
+        foreach (var link in links.Where(l => l.IsActive && !capabilityIds.Contains(l.FacilityCapabilityId)))
+            link.Deactivate();
+    }
 
     public Task AddAsync(FacilityCategoryEntity facilityCategory, CancellationToken ct)
     {

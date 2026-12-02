@@ -2056,6 +2056,103 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("facility_beneficiaries", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.FacilityCapabilityEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("en_name");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_facility_capabilities");
+
+                    b.HasIndex("ArName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_facility_capabilities_ar_name");
+
+                    b.HasIndex("EnName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_facility_capabilities_en_name");
+
+                    b.ToTable("facility_capabilities", (string)null);
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.FacilityCategoryCapabilityEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<Guid>("FacilityCapabilityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("facility_capability_id");
+
+                    b.Property<Guid>("FacilityCategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("facility_category_id");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_facility_category_capabilities");
+
+                    b.HasIndex("FacilityCapabilityId")
+                        .HasDatabaseName("ix_facility_category_capabilities_facility_capability_id");
+
+                    b.HasIndex("FacilityCategoryId", "FacilityCapabilityId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_facility_category_capabilities_facility_category_id_facilit");
+
+                    b.ToTable("facility_category_capabilities", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.FacilityCategoryEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3377,6 +3474,25 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_facility_beneficiaries_facilities_facility_id");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.FacilityCategoryCapabilityEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.FacilityCapabilityEntity", "FacilityCapability")
+                        .WithMany()
+                        .HasForeignKey("FacilityCapabilityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_facility_category_capabilities_facility_capabilities_facili");
+
+                    b.HasOne("SBRS.Domain.Entities.FacilityCategoryEntity", null)
+                        .WithMany("Capabilities")
+                        .HasForeignKey("FacilityCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_facility_category_capabilities_facility_categories_facility");
+
+                    b.Navigation("FacilityCapability");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.FacilityCategoryEntity", b =>
                 {
                     b.HasOne("SBRS.Domain.Entities.SectorEntity", "Sector")
@@ -3544,6 +3660,11 @@ namespace SBRS.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("SBRS.Domain.Entities.DoctorEntity", b =>
                 {
                     b.Navigation("ClinicDoctors");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.FacilityCategoryEntity", b =>
+                {
+                    b.Navigation("Capabilities");
                 });
 #pragma warning restore 612, 618
         }

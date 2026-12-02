@@ -19,6 +19,8 @@ public class FacilityCategoryEntity : BaseEntity
     public bool IsActive { get; private set; } = true;
     public Guid SectorId { get; private set; }
     public SectorEntity Sector { get; private set; } = default!;
+    public ICollection<FacilityCategoryCapabilityEntity> Capabilities { get; private set; }
+        = new List<FacilityCategoryCapabilityEntity>();
 
     public void Update(Guid sectorId, string arName, string enName, string code, bool isActive)
     {

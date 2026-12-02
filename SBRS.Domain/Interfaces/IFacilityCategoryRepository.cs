@@ -11,5 +11,6 @@ public interface IFacilityCategoryRepository
     Task<bool> CodeExistsAsync(string code, Guid? excludeId, CancellationToken ct);
     Task<bool> SectorExistsAsync(Guid sectorId, CancellationToken ct);
     Task<bool> HasFacilitiesAsync(Guid facilityCategoryId, CancellationToken ct);
+    Task SetCapabilitiesAsync(Guid facilityCategoryId, IReadOnlyCollection<Guid> capabilityIds, CancellationToken ct);
     Task AddAsync(FacilityCategoryEntity facilityCategory, CancellationToken ct);
 }

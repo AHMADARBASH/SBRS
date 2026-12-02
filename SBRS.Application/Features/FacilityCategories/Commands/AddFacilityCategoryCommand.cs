@@ -9,7 +9,8 @@ using SBRS.Domain.Interfaces;
 
 namespace SBRS.Application.Features.FacilityCategories.Commands;
 
-public sealed record AddFacilityCategoryCommand(string ArName, string EnName, string Code, Guid SectorId)
+public sealed record AddFacilityCategoryCommand(
+    string ArName, string EnName, string Code, Guid SectorId, IReadOnlyList<Guid>? CapabilityIds)
     : IRequest<FacilityCategoryDto>;
 
 public sealed class AddFacilityCategoryCommandValidator : AbstractValidator<AddFacilityCategoryCommand>
@@ -24,7 +25,9 @@ public sealed class AddFacilityCategoryCommandValidator : AbstractValidator<AddF
 }
 
 public sealed class AddFacilityCategoryCommandHandler(
-    IFacilityCategoryRepository facilityCategories, IUnitOfWork uow)
+    IFacilityCategoryRepository facilityCategories,
+    IFacilityCapabilityRepository capabilities,
+    IUnitOfWork uow)
     : IRequestHandler<AddFacilityCategoryCommand, FacilityCategoryDto>
 {
     public async Task<FacilityCategoryDto> Handle(AddFacilityCategoryCommand c, CancellationToken ct)
@@ -36,8 +39,16 @@ public sealed class AddFacilityCategoryCommandHandler(
         if (await facilityCategories.CodeExistsAsync(code, null, ct))
             throw new ConflictException($"Facility category code '{code}' already exists.");
 
+        var capabilityIds = (c.CapabilityIds ?? Array.Empty<Guid>()).Distinct().ToList();
+        if (capabilityIds.Count > 0 && !await capabilities.AllExistAsync(capabilityIds, ct))
+            throw new DomainException("One or more selected capabilities do not exist.");
+
         var facilityCategory = new FacilityCategoryEntity(c.SectorId, c.ArName, c.EnName, code);
         await facilityCategories.AddAsync(facilityCategory, ct);
+
+        if (capabilityIds.Count > 0)
+            await facilityCategories.SetCapabilitiesAsync(facilityCategory.Id, capabilityIds, ct);
+
         await uow.SaveChangesAsync(ct);
 
         var created = await facilityCategories.GetByIdAsync(facilityCategory.Id, ct)

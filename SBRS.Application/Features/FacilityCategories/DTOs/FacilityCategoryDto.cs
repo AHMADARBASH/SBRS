@@ -1,3 +1,4 @@
+using SBRS.Application.Features.FacilityCapabilities.DTOs;
 using SBRS.Application.Features.Sectors.DTOs;
 
 namespace SBRS.Application.Features.FacilityCategories.DTOs;
@@ -8,4 +9,5 @@ public sealed record FacilityCategoryDto(
     string EnName,
     string Code,
     bool IsActive,
-    SectorDto Sector);
+    SectorDto Sector,
+    IReadOnlyList<FacilityCapabilityDto> Capabilities);

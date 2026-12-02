@@ -64,6 +64,7 @@ public static class DependencyInjection
         services.AddScoped<IUserAdminService, UserAdminService>();
         services.AddScoped<IFacilityTypeRepository, FacilityTypeRepository>();
 services.AddScoped<IFacilityCategoryRepository, FacilityCategoryRepository>();
+        services.AddScoped<IFacilityCapabilityRepository, FacilityCapabilityRepository>();
         services.AddScoped<ISectorRepository, SectorRepository>();
         services.AddScoped<IActivityCategoryRepository, ActivityCategoryRepository>();
         services.AddScoped<IActivityRepository, ActivityRepository>();

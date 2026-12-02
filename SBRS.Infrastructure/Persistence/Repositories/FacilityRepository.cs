@@ -53,7 +53,10 @@ public class FacilityRepository(AppDbContext db, ICurrentUser currentUser) : IFa
                 .Include(f => f.Area)
                 .Include(f => f.FacilityType)
                 .Include(f => f.FacilityCategory)
-                    .ThenInclude(c => c.Sector);
+                    .ThenInclude(c => c.Sector)
+                .Include(f => f.FacilityCategory)
+                    .ThenInclude(c => c.Capabilities.Where(l => l.IsActive))
+                        .ThenInclude(l => l.FacilityCapability);
 
     // NOT scoped on purpose: codes must be unique across the whole system
     public Task<bool> CodeExistsAsync(string code, Guid? excludeId, CancellationToken ct = default)
