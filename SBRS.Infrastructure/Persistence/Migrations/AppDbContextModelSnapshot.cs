@@ -588,6 +588,77 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("activity_categories", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityCategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_category_id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("Details")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("details");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("en_name");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_deleted");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activities");
+
+                    b.HasIndex("ActivityCategoryId")
+                        .HasDatabaseName("ix_activities_activity_category_id");
+
+                    b.HasIndex("ActivityCategoryId", "ArName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activities_activity_category_id_ar_name")
+                        .HasFilter("is_deleted = false");
+
+                    b.HasIndex("ActivityCategoryId", "EnName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activities_activity_category_id_en_name")
+                        .HasFilter("is_deleted = false");
+
+                    b.ToTable("activities", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.AddressEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3017,6 +3088,18 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_activity_categories_facility_categories_facility_category_id");
 
                     b.Navigation("FacilityCategory");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.ActivityCategoryEntity", "ActivityCategory")
+                        .WithMany()
+                        .HasForeignKey("ActivityCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activities_activity_categories_activity_category_id");
+
+                    b.Navigation("ActivityCategory");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.AddressEntity", b =>

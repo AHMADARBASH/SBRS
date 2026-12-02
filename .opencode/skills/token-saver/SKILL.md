@@ -10,6 +10,7 @@ description: Load FIRST at the start of every coding task in this repository. Bl
 - Existing docs stay exactly as they are. Never create docs, briefs, summaries or markdown reports.
 - Never write Swagger/XML `<summary>` comments, examples or annotations; leave existing ones untouched.
 - No plan or explanation before coding. Final reply max 5 lines: files changed, migration if any, assumptions.
+- No coding example after finish coding or explanation for migration files
 
 ## 2. Project map (read before exploring)
 Map lives in `.opencode/project-map/`: `index.txt` (layers, feature index, pointers), `flows.txt`, `entities.txt`, `endpoints.txt`, `auth-di.txt`, `xref.txt`.

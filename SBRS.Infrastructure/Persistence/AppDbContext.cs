@@ -60,6 +60,7 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<WorkingAddressEntity> WorkingAddresses => Set<WorkingAddressEntity>();
         public DbSet<SectorEntity> Sectors => Set<SectorEntity>();
         public DbSet<ActivityCategoryEntity> ActivityCategories => Set<ActivityCategoryEntity>();
+        public DbSet<ActivityEntity> Activities => Set<ActivityEntity>();
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

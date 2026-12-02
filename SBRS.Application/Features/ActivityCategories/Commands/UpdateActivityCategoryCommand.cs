@@ -26,6 +26,7 @@ public sealed class UpdateActivityCategoryCommandValidator : AbstractValidator<U
 
 public sealed class UpdateActivityCategoryCommandHandler(
     IActivityCategoryRepository activityCategories,
+    IActivityRepository activities,
     IFacilityCategoryRepository facilityCategories,
     IUnitOfWork uow)
     : IRequestHandler<UpdateActivityCategoryCommand, ActivityCategoryDto>
@@ -34,6 +35,11 @@ public sealed class UpdateActivityCategoryCommandHandler(
     {
         var activityCategory = await activityCategories.GetByIdTrackedAsync(c.Id, ct)
                                ?? throw new NotFoundException(nameof(ActivityCategoryEntity), c.Id);
+
+        if (activityCategory.IsActive && !c.IsActive &&
+            await activities.HasActiveActivitiesAsync(c.Id, ct))
+            throw new DomainException(
+                "The activity category cannot be deactivated while it still has active activities.");
 
         if (await facilityCategories.GetByIdAsync(c.FacilityCategoryId, ct) is null)
             throw new DomainException("The selected facility category does not exist.");
