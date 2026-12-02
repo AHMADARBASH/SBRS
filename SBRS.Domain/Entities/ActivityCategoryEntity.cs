@@ -17,16 +17,12 @@ public class ActivityCategoryEntity : BaseEntity
     public string ArName { get; private set; } = default!;
     public string EnName { get; private set; } = default!;
     public bool IsActive { get; private set; } = true;
-    public bool IsDeleted { get; private set; }
     public bool IsOneDay { get; private set; }
     public Guid FacilityCategoryId { get; private set; }
     public FacilityCategoryEntity FacilityCategory { get; private set; } = default!;
 
     public void Update(Guid facilityCategoryId, string arName, string enName, bool isOneDay, bool isActive)
     {
-        if (IsDeleted)
-            throw new DomainException("The activity category is deleted and cannot be updated.");
-
         SetFacilityCategory(facilityCategoryId);
         Set(arName, enName);
         IsOneDay = isOneDay;
@@ -35,10 +31,9 @@ public class ActivityCategoryEntity : BaseEntity
 
     public void Delete()
     {
-        if (IsDeleted)
+        if (!IsActive)
             throw new DomainException("The activity category is already deleted.");
 
-        IsDeleted = true;
         IsActive = false;
     }
 

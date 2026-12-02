@@ -9,17 +9,16 @@ public class FacilityCategoryRepository(AppDbContext db) : IFacilityCategoryRepo
     public Task<FacilityCategoryEntity?> GetByIdAsync(Guid id, CancellationToken ct) =>
         db.FacilityCategories.AsNoTracking()
             .Include(c => c.Sector)
-            .FirstOrDefaultAsync(c => c.Id == id && !c.IsDeleted, ct);
+            .FirstOrDefaultAsync(c => c.Id == id, ct);
 
     public Task<FacilityCategoryEntity?> GetByIdTrackedAsync(Guid id, CancellationToken ct) =>
-        db.FacilityCategories.FirstOrDefaultAsync(c => c.Id == id && !c.IsDeleted, ct);
+        db.FacilityCategories.FirstOrDefaultAsync(c => c.Id == id, ct);
 
     public async Task<IReadOnlyList<FacilityCategoryEntity>> GetAllAsync(
         Guid? sectorId, bool? isActive, string? search, CancellationToken ct)
     {
-        var query = db.FacilityCategories.AsNoTracking()
-            .Include(c => c.Sector)
-            .Where(c => !c.IsDeleted);
+        IQueryable<FacilityCategoryEntity> query = db.FacilityCategories.AsNoTracking()
+            .Include(c => c.Sector);
 
         if (sectorId is { } sector)
             query = query.Where(c => c.SectorId == sector);
@@ -42,7 +41,7 @@ public class FacilityCategoryRepository(AppDbContext db) : IFacilityCategoryRepo
 
     public Task<bool> CodeExistsAsync(string code, Guid? excludeId, CancellationToken ct) =>
         db.FacilityCategories.AnyAsync(
-            c => c.Code == code && !c.IsDeleted && (excludeId == null || c.Id != excludeId), ct);
+            c => c.Code == code && c.IsActive && (excludeId == null || c.Id != excludeId), ct);
 
     public Task<bool> SectorExistsAsync(Guid sectorId, CancellationToken ct) =>
         db.Sectors.AnyAsync(s => s.Id == sectorId, ct);

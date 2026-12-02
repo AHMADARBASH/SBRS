@@ -9,17 +9,16 @@ public class ActivityCategoryRepository(AppDbContext db) : IActivityCategoryRepo
     public Task<ActivityCategoryEntity?> GetByIdAsync(Guid id, CancellationToken ct) =>
         db.ActivityCategories.AsNoTracking()
             .Include(a => a.FacilityCategory)
-            .FirstOrDefaultAsync(a => a.Id == id && !a.IsDeleted, ct);
+            .FirstOrDefaultAsync(a => a.Id == id, ct);
 
     public Task<ActivityCategoryEntity?> GetByIdTrackedAsync(Guid id, CancellationToken ct) =>
-        db.ActivityCategories.FirstOrDefaultAsync(a => a.Id == id && !a.IsDeleted, ct);
+        db.ActivityCategories.FirstOrDefaultAsync(a => a.Id == id, ct);
 
     public async Task<(IReadOnlyList<ActivityCategoryEntity> Items, int TotalCount)> GetPagedAsync(
         Guid? facilityCategoryId, bool? isActive, bool? isOneDay, string? search, int page, int pageSize, CancellationToken ct)
     {
-        var query = db.ActivityCategories.AsNoTracking()
-            .Include(a => a.FacilityCategory)
-            .Where(a => !a.IsDeleted);
+        IQueryable<ActivityCategoryEntity> query = db.ActivityCategories.AsNoTracking()
+            .Include(a => a.FacilityCategory);
 
         if (facilityCategoryId is { } facilityCategory)
             query = query.Where(a => a.FacilityCategoryId == facilityCategory);
@@ -50,16 +49,16 @@ public class ActivityCategoryRepository(AppDbContext db) : IActivityCategoryRepo
 
     public Task<bool> ArNameExistsAsync(Guid facilityCategoryId, string arName, Guid? excludeId, CancellationToken ct) =>
         db.ActivityCategories.AnyAsync(
-            a => a.FacilityCategoryId == facilityCategoryId && a.ArName == arName && !a.IsDeleted &&
+            a => a.FacilityCategoryId == facilityCategoryId && a.ArName == arName && a.IsActive &&
                  (excludeId == null || a.Id != excludeId), ct);
 
     public Task<bool> EnNameExistsAsync(Guid facilityCategoryId, string enName, Guid? excludeId, CancellationToken ct) =>
         db.ActivityCategories.AnyAsync(
-            a => a.FacilityCategoryId == facilityCategoryId && a.EnName == enName && !a.IsDeleted &&
+            a => a.FacilityCategoryId == facilityCategoryId && a.EnName == enName && a.IsActive &&
                  (excludeId == null || a.Id != excludeId), ct);
 
     public Task<bool> ExistsForFacilityCategoryAsync(Guid facilityCategoryId, CancellationToken ct) =>
-        db.ActivityCategories.AnyAsync(a => a.FacilityCategoryId == facilityCategoryId && !a.IsDeleted, ct);
+        db.ActivityCategories.AnyAsync(a => a.FacilityCategoryId == facilityCategoryId && a.IsActive, ct);
 
     public Task AddAsync(ActivityCategoryEntity activityCategory, CancellationToken ct)
     {

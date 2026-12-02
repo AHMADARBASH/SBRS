@@ -13,7 +13,6 @@ public class ActivityConfiguration : IEntityTypeConfiguration<ActivityEntity>
         builder.Property(x => x.ArName).IsRequired().HasMaxLength(200);
         builder.Property(x => x.EnName).IsRequired().HasMaxLength(200);
         builder.Property(x => x.IsActive).IsRequired();
-        builder.Property(x => x.IsDeleted).IsRequired();
         builder.Property(x => x.Details).HasMaxLength(4000);
         builder.Property(x => x.ActivityCategoryId).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
@@ -24,7 +23,7 @@ public class ActivityConfiguration : IEntityTypeConfiguration<ActivityEntity>
                .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasIndex(x => x.ActivityCategoryId);
-        builder.HasIndex(x => new { x.ActivityCategoryId, x.ArName }).IsUnique().HasFilter("is_deleted = false");
-        builder.HasIndex(x => new { x.ActivityCategoryId, x.EnName }).IsUnique().HasFilter("is_deleted = false");
+        builder.HasIndex(x => new { x.ActivityCategoryId, x.ArName }).IsUnique().HasFilter("is_active = true");
+        builder.HasIndex(x => new { x.ActivityCategoryId, x.EnName }).IsUnique().HasFilter("is_active = true");
     }
 }

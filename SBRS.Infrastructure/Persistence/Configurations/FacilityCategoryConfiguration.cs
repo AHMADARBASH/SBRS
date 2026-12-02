@@ -14,7 +14,6 @@ public class FacilityCategoryConfiguration : IEntityTypeConfiguration<FacilityCa
         builder.Property(x => x.EnName).IsRequired().HasMaxLength(200);
         builder.Property(x => x.Code).IsRequired().HasMaxLength(50);
         builder.Property(x => x.IsActive).IsRequired();
-        builder.Property(x => x.IsDeleted).IsRequired();
         builder.Property(x => x.SectorId).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
 
@@ -23,7 +22,7 @@ public class FacilityCategoryConfiguration : IEntityTypeConfiguration<FacilityCa
                .HasForeignKey(x => x.SectorId)
                .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => x.Code).IsUnique().HasFilter("is_deleted = false");
+        builder.HasIndex(x => x.Code).IsUnique().HasFilter("is_active = true");
         builder.HasIndex(x => x.SectorId);
     }
 }

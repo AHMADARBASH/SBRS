@@ -553,10 +553,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_deleted");
-
                     b.Property<bool>("IsOneDay")
                         .HasColumnType("boolean")
                         .HasColumnName("is_one_day");
@@ -578,12 +574,12 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.HasIndex("FacilityCategoryId", "ArName")
                         .IsUnique()
                         .HasDatabaseName("ix_activity_categories_facility_category_id_ar_name")
-                        .HasFilter("is_deleted = false");
+                        .HasFilter("is_active = true");
 
                     b.HasIndex("FacilityCategoryId", "EnName")
                         .IsUnique()
                         .HasDatabaseName("ix_activity_categories_facility_category_id_en_name")
-                        .HasFilter("is_deleted = false");
+                        .HasFilter("is_active = true");
 
                     b.ToTable("activity_categories", (string)null);
                 });
@@ -628,10 +624,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_deleted");
-
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -649,12 +641,12 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.HasIndex("ActivityCategoryId", "ArName")
                         .IsUnique()
                         .HasDatabaseName("ix_activities_activity_category_id_ar_name")
-                        .HasFilter("is_deleted = false");
+                        .HasFilter("is_active = true");
 
                     b.HasIndex("ActivityCategoryId", "EnName")
                         .IsUnique()
                         .HasDatabaseName("ix_activities_activity_category_id_en_name")
-                        .HasFilter("is_deleted = false");
+                        .HasFilter("is_active = true");
 
                     b.ToTable("activities", (string)null);
                 });
@@ -2101,10 +2093,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_deleted");
-
                     b.Property<Guid>("SectorId")
                         .HasColumnType("uuid")
                         .HasColumnName("sector_id");
@@ -2123,7 +2111,7 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.HasIndex("Code")
                         .IsUnique()
                         .HasDatabaseName("ix_facility_categories_code")
-                        .HasFilter("is_deleted = false");
+                        .HasFilter("is_active = true");
 
                     b.HasIndex("SectorId")
                         .HasDatabaseName("ix_facility_categories_sector_id");

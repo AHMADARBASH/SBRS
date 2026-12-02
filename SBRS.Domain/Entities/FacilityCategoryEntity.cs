@@ -17,15 +17,11 @@ public class FacilityCategoryEntity : BaseEntity
     public string EnName { get; private set; } = default!;
     public string Code { get; private set; } = default!;
     public bool IsActive { get; private set; } = true;
-    public bool IsDeleted { get; private set; }
     public Guid SectorId { get; private set; }
     public SectorEntity Sector { get; private set; } = default!;
 
     public void Update(Guid sectorId, string arName, string enName, string code, bool isActive)
     {
-        if (IsDeleted)
-            throw new DomainException("The facility category is deleted and cannot be updated.");
-
         SetSector(sectorId);
         Set(arName, enName, code);
         IsActive = isActive;
@@ -33,10 +29,9 @@ public class FacilityCategoryEntity : BaseEntity
 
     public void Delete()
     {
-        if (IsDeleted)
+        if (!IsActive)
             throw new DomainException("The facility category is already deleted.");
 
-        IsDeleted = true;
         IsActive = false;
     }
 

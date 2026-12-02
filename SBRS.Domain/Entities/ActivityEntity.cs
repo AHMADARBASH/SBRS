@@ -17,16 +17,12 @@ public class ActivityEntity : BaseEntity
     public string ArName { get; private set; } = default!;
     public string EnName { get; private set; } = default!;
     public bool IsActive { get; private set; } = true;
-    public bool IsDeleted { get; private set; }
     public string? Details { get; private set; }
     public Guid ActivityCategoryId { get; private set; }
     public ActivityCategoryEntity ActivityCategory { get; private set; } = default!;
 
     public void Update(string arName, string enName, bool isActive, string? details)
     {
-        if (IsDeleted)
-            throw new DomainException("The activity is deleted and cannot be updated.");
-
         Set(arName, enName);
         IsActive = isActive;
         SetDetails(details);
@@ -34,10 +30,9 @@ public class ActivityEntity : BaseEntity
 
     public void Delete()
     {
-        if (IsDeleted)
+        if (!IsActive)
             throw new DomainException("The activity is already deleted.");
 
-        IsDeleted = true;
         IsActive = false;
     }
 
