@@ -40,6 +40,8 @@ public static class Policies
     public const string UpdateWorkingAddresses = "UpdateWorkingAddresses"; // DataEntry only
     public const string DeleteWorkingAddresses = "DeleteWorkingAddresses"; // DataEntry only
     public const string ViewWorkingAddresses = "ViewWorkingAddresses";     // DataEntry + FacilityAdmin
+    public const string ManageStaffTypes = "ManageStaffTypes";             // SystemAdmin
+    public const string ManageStaff = "ManageStaff";                       // DataEntry + FacilityAdmin
 
     public static void Configure(AuthorizationOptions options)
     {
@@ -125,6 +127,10 @@ public static class Policies
         options.AddPolicy(DeleteWorkingAddresses, p => p.RequireRole(Roles.DataEntry));
 
         options.AddPolicy(ViewWorkingAddresses, p => p.RequireRole(Roles.DataEntry, Roles.FacilityAdmin));
+
+        options.AddPolicy(ManageStaffTypes, p => p.RequireRole(Roles.SystemAdmin));
+
+        options.AddPolicy(ManageStaff, p => p.RequireRole(Roles.DataEntry, Roles.FacilityAdmin));
 
         // More policies are added as modules are built, for example:
         // ManageUsers, ManageClinics, ManageMedicines, EnterPatientData, ViewReports

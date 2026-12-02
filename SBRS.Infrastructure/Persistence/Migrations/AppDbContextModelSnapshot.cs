@@ -2745,6 +2745,127 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("sectors", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.StaffEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateOnly?>("BirthDate")
+                        .HasColumnType("date")
+                        .HasColumnName("birth_date");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<Guid>("FacilityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("facility_id");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("first_name");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("last_name");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("phone_number");
+
+                    b.Property<Guid>("StaffTypeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_type_id");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_staff");
+
+                    b.HasIndex("FacilityId")
+                        .HasDatabaseName("ix_staff_facility_id");
+
+                    b.HasIndex("StaffTypeId")
+                        .HasDatabaseName("ix_staff_staff_type_id");
+
+                    b.ToTable("staff", (string)null);
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.StaffTypeEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("citext")
+                        .HasColumnName("ar_name");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("citext")
+                        .HasColumnName("en_name");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_staff_types");
+
+                    b.HasIndex("ArName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_staff_types_ar_name");
+
+                    b.HasIndex("EnName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_staff_types_en_name");
+
+                    b.ToTable("staff_types", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.VisitEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3572,6 +3693,27 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("Facility");
 
                     b.Navigation("Partner");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.StaffEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.FacilityEntity", "Facility")
+                        .WithMany()
+                        .HasForeignKey("FacilityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_staff_facilities_facility_id");
+
+                    b.HasOne("SBRS.Domain.Entities.StaffTypeEntity", "StaffType")
+                        .WithMany()
+                        .HasForeignKey("StaffTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_staff_staff_types_staff_type_id");
+
+                    b.Navigation("Facility");
+
+                    b.Navigation("StaffType");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.VisitEntity", b =>

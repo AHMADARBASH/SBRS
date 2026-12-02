@@ -30,6 +30,8 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<FacilityCategoryEntity> FacilityCategories => Set<FacilityCategoryEntity>();
         public DbSet<FacilityCapabilityEntity> FacilityCapabilities => Set<FacilityCapabilityEntity>();
         public DbSet<FacilityCategoryCapabilityEntity> FacilityCategoryCapabilities => Set<FacilityCategoryCapabilityEntity>();
+        public DbSet<StaffTypeEntity> StaffTypes => Set<StaffTypeEntity>();
+        public DbSet<StaffEntity> Staff => Set<StaffEntity>();
         public DbSet<NationalityEntity> Nationalities => Set<NationalityEntity>();
         public DbSet<IdentityTypeEntity> IdentityTypes => Set<IdentityTypeEntity>();
         public DbSet<AccommodationTypeEntity> AccommodationTypes => Set<AccommodationTypeEntity>();
