@@ -1,3 +1,5 @@
+using SBRS.Application.Features.FacilityCategories.DTOs;
+
 namespace SBRS.Application.Features.ActivityCategories.DTOs;
 
 public sealed record ActivityCategoryDto(
@@ -7,5 +9,4 @@ public sealed record ActivityCategoryDto(
     bool IsActive,
     bool IsOneDay,
     Guid FacilityCategoryId,
-    string FacilityCategoryArName,
-    string FacilityCategoryEnName);
+    FacilityCategoryDto FacilityCategory);

@@ -7,8 +7,7 @@ namespace SBRS.Infrastructure.Persistence.Repositories;
 public class ActivityCategoryRepository(AppDbContext db) : IActivityCategoryRepository
 {
     public Task<ActivityCategoryEntity?> GetByIdAsync(Guid id, CancellationToken ct) =>
-        db.ActivityCategories.AsNoTracking()
-            .Include(a => a.FacilityCategory)
+        WithDetails(db.ActivityCategories.AsNoTracking())
             .FirstOrDefaultAsync(a => a.Id == id, ct);
 
     public Task<ActivityCategoryEntity?> GetByIdTrackedAsync(Guid id, CancellationToken ct) =>
@@ -17,8 +16,7 @@ public class ActivityCategoryRepository(AppDbContext db) : IActivityCategoryRepo
     public async Task<(IReadOnlyList<ActivityCategoryEntity> Items, int TotalCount)> GetPagedAsync(
         Guid? facilityCategoryId, bool? isActive, bool? isOneDay, string? search, int page, int pageSize, CancellationToken ct)
     {
-        IQueryable<ActivityCategoryEntity> query = db.ActivityCategories.AsNoTracking()
-            .Include(a => a.FacilityCategory);
+        IQueryable<ActivityCategoryEntity> query = WithDetails(db.ActivityCategories.AsNoTracking());
 
         if (facilityCategoryId is { } facilityCategory)
             query = query.Where(a => a.FacilityCategoryId == facilityCategory);
@@ -65,4 +63,12 @@ public class ActivityCategoryRepository(AppDbContext db) : IActivityCategoryRepo
         db.ActivityCategories.Add(activityCategory);
         return Task.CompletedTask;
     }
+
+    // the response nests the full facility category (sector and active capabilities)
+    private static IQueryable<ActivityCategoryEntity> WithDetails(IQueryable<ActivityCategoryEntity> query)
+        => query.Include(a => a.FacilityCategory)
+                .ThenInclude(c => c.Sector)
+                .Include(a => a.FacilityCategory)
+                .ThenInclude(c => c.Capabilities.Where(l => l.IsActive))
+                    .ThenInclude(l => l.FacilityCapability);
 }

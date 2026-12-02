@@ -1,3 +1,5 @@
+using SBRS.Application.Features.ActivityCategories.DTOs;
+
 namespace SBRS.Application.Features.Activities.DTOs;
 
 public sealed record ActivityDto(
@@ -7,8 +9,4 @@ public sealed record ActivityDto(
     bool IsActive,
     string? Details,
     Guid ActivityCategoryId,
-    string ActivityCategoryArName,
-    string ActivityCategoryEnName,
-    Guid SectorId,
-    string SectorArName,
-    string SectorEnName);
+    ActivityCategoryDto ActivityCategory);

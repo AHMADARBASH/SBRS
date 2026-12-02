@@ -7,10 +7,7 @@ namespace SBRS.Infrastructure.Persistence.Repositories;
 public class ActivityRepository(AppDbContext db) : IActivityRepository
 {
     public Task<ActivityEntity?> GetByIdAsync(Guid id, CancellationToken ct) =>
-        db.Activities.AsNoTracking()
-            .Include(a => a.ActivityCategory)
-                .ThenInclude(c => c.FacilityCategory)
-                    .ThenInclude(c => c.Sector)
+        WithDetails(db.Activities.AsNoTracking())
             .FirstOrDefaultAsync(a => a.Id == id, ct);
 
     public Task<ActivityEntity?> GetByIdTrackedAsync(Guid id, CancellationToken ct) =>
@@ -20,10 +17,7 @@ public class ActivityRepository(AppDbContext db) : IActivityRepository
         Guid? activityCategoryId, Guid? sectorId, bool? isActive, string? search, int page, int pageSize,
         CancellationToken ct)
     {
-        IQueryable<ActivityEntity> query = db.Activities.AsNoTracking()
-            .Include(a => a.ActivityCategory)
-                .ThenInclude(c => c.FacilityCategory)
-                    .ThenInclude(c => c.Sector);
+        IQueryable<ActivityEntity> query = WithDetails(db.Activities.AsNoTracking());
 
         if (activityCategoryId is { } activityCategory)
             query = query.Where(a => a.ActivityCategoryId == activityCategory);
@@ -55,10 +49,7 @@ public class ActivityRepository(AppDbContext db) : IActivityRepository
     public async Task<IReadOnlyList<ActivityEntity>> GetByActivityCategoryIdAsync(
         Guid activityCategoryId, Guid? sectorId, bool? isActive, CancellationToken ct)
     {
-        IQueryable<ActivityEntity> query = db.Activities.AsNoTracking()
-            .Include(a => a.ActivityCategory)
-                .ThenInclude(c => c.FacilityCategory)
-                    .ThenInclude(c => c.Sector)
+        IQueryable<ActivityEntity> query = WithDetails(db.Activities.AsNoTracking())
             .Where(a => a.ActivityCategoryId == activityCategoryId);
 
         if (sectorId is { } sector)
@@ -95,4 +86,14 @@ public class ActivityRepository(AppDbContext db) : IActivityRepository
         db.Activities.Add(activity);
         return Task.CompletedTask;
     }
+
+    // the response nests activity -> activity category -> facility category (sector and capabilities)
+    private static IQueryable<ActivityEntity> WithDetails(IQueryable<ActivityEntity> query)
+        => query.Include(a => a.ActivityCategory)
+                .ThenInclude(c => c.FacilityCategory)
+                    .ThenInclude(c => c.Sector)
+                .Include(a => a.ActivityCategory)
+                .ThenInclude(c => c.FacilityCategory)
+                    .ThenInclude(c => c.Capabilities.Where(l => l.IsActive))
+                        .ThenInclude(l => l.FacilityCapability);
 }
