@@ -24,7 +24,7 @@ public class ActivityLogAttendanceController(ISender sender, ICurrentUser curren
         Guid activityLogSessionId, SetAttendanceRequest body, CancellationToken ct)
     {
         var entries = body.Entries
-            .Select(e => new SetAttendanceEntry(e.SubscriberId, e.IsAttended))
+            .Select(e => new SetAttendanceEntry(e.ActivityLogSubscriberId, e.IsAttended))
             .ToList();
 
         return Ok(await sender.Send(

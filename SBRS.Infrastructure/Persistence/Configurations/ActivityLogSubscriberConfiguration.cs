@@ -4,9 +4,10 @@ using SBRS.Domain.Entities;
 
 namespace SBRS.Infrastructure.Persistence.Configurations;
 
-public class SubscriberConfiguration : IEntityTypeConfiguration<SubscriberEntity>
+public class ActivityLogSubscriberConfiguration
+    : IEntityTypeConfiguration<ActivityLogSubscriberEntity>
 {
-    public void Configure(EntityTypeBuilder<SubscriberEntity> builder)
+    public void Configure(EntityTypeBuilder<ActivityLogSubscriberEntity> builder)
     {
         builder.HasKey(x => x.Id);
 

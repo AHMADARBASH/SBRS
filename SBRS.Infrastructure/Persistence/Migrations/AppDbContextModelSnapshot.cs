@@ -662,6 +662,10 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("activity_log_session_id");
 
+                    b.Property<Guid>("ActivityLogSubscriberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_log_subscriber_id");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -674,10 +678,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_attended");
 
-                    b.Property<Guid>("SubscriberId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("subscriber_id");
-
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -689,12 +689,12 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_activity_log_attendances");
 
-                    b.HasIndex("SubscriberId")
-                        .HasDatabaseName("ix_activity_log_attendances_subscriber_id");
+                    b.HasIndex("ActivityLogSubscriberId")
+                        .HasDatabaseName("ix_activity_log_attendances_activity_log_subscriber_id");
 
-                    b.HasIndex("ActivityLogSessionId", "SubscriberId")
+                    b.HasIndex("ActivityLogSessionId", "ActivityLogSubscriberId")
                         .IsUnique()
-                        .HasDatabaseName("ix_activity_log_attendances_activity_log_session_id_subscriber");
+                        .HasDatabaseName("ix_activity_log_attendances_activity_log_session_id_activity_l");
 
                     b.ToTable("activity_log_attendances", (string)null);
                 });
@@ -814,6 +814,50 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasFilter("is_active = true");
 
                     b.ToTable("activity_log_sessions", (string)null);
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogSubscriberEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityLogId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_log_id");
+
+                    b.Property<Guid>("BeneficiaryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("beneficiary_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activity_log_subscribers");
+
+                    b.HasIndex("ActivityLogId")
+                        .HasDatabaseName("ix_activity_log_subscribers_activity_log_id");
+
+                    b.HasIndex("BeneficiaryId", "ActivityLogId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activity_log_subscribers_beneficiary_id_activity_log_id");
+
+                    b.ToTable("activity_log_subscribers", (string)null);
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.AddressEntity", b =>
@@ -3031,50 +3075,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("staff_types", (string)null);
                 });
 
-            modelBuilder.Entity("SBRS.Domain.Entities.SubscriberEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
-
-                    b.Property<Guid>("ActivityLogId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("activity_log_id");
-
-                    b.Property<Guid>("BeneficiaryId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("beneficiary_id");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uuid")
-                        .HasColumnName("created_by");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid")
-                        .HasColumnName("updated_by");
-
-                    b.HasKey("Id")
-                        .HasName("pk_subscribers");
-
-                    b.HasIndex("ActivityLogId")
-                        .HasDatabaseName("ix_subscribers_activity_log_id");
-
-                    b.HasIndex("BeneficiaryId", "ActivityLogId")
-                        .IsUnique()
-                        .HasDatabaseName("ix_subscribers_beneficiary_id_activity_log_id");
-
-                    b.ToTable("subscribers", (string)null);
-                });
-
             modelBuilder.Entity("SBRS.Domain.Entities.VisitEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3526,16 +3526,16 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_activity_log_attendances_activity_log_sessions_activity_log");
 
-                    b.HasOne("SBRS.Domain.Entities.SubscriberEntity", "Subscriber")
+                    b.HasOne("SBRS.Domain.Entities.ActivityLogSubscriberEntity", "ActivityLogSubscriber")
                         .WithMany()
-                        .HasForeignKey("SubscriberId")
+                        .HasForeignKey("ActivityLogSubscriberId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_activity_log_attendances_subscribers_subscriber_id");
+                        .HasConstraintName("fk_activity_log_attendances_activity_log_subscribers_activity_");
 
                     b.Navigation("ActivityLogSession");
 
-                    b.Navigation("Subscriber");
+                    b.Navigation("ActivityLogSubscriber");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogEntity", b =>
@@ -3569,6 +3569,27 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_activity_log_sessions_activity_logs_activity_log_id");
 
                     b.Navigation("ActivityLog");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogSubscriberEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.ActivityLogEntity", "ActivityLog")
+                        .WithMany()
+                        .HasForeignKey("ActivityLogId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_log_subscribers_activity_logs_activity_log_id");
+
+                    b.HasOne("SBRS.Domain.Entities.BeneficiaryEntity", "Beneficiary")
+                        .WithMany()
+                        .HasForeignKey("BeneficiaryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_log_subscribers_beneficiaries_beneficiary_id");
+
+                    b.Navigation("ActivityLog");
+
+                    b.Navigation("Beneficiary");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.AddressEntity", b =>
@@ -3977,27 +3998,6 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("Facility");
 
                     b.Navigation("StaffType");
-                });
-
-            modelBuilder.Entity("SBRS.Domain.Entities.SubscriberEntity", b =>
-                {
-                    b.HasOne("SBRS.Domain.Entities.ActivityLogEntity", "ActivityLog")
-                        .WithMany()
-                        .HasForeignKey("ActivityLogId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_subscribers_activity_logs_activity_log_id");
-
-                    b.HasOne("SBRS.Domain.Entities.BeneficiaryEntity", "Beneficiary")
-                        .WithMany()
-                        .HasForeignKey("BeneficiaryId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_subscribers_beneficiaries_beneficiary_id");
-
-                    b.Navigation("ActivityLog");
-
-                    b.Navigation("Beneficiary");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.VisitEntity", b =>

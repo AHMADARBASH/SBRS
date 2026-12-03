@@ -4,7 +4,7 @@ using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Features.ActivityLogAttendance.DTOs;
 using SBRS.Application.Features.ActivityLogAttendance.Mappings;
 using SBRS.Application.Features.ActivityLogSessions.Mappings;
-using SBRS.Application.Features.Subscribers;
+using SBRS.Application.Features.ActivityLogSubscribers;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Interfaces;
 
@@ -41,13 +41,13 @@ public sealed class GetActivityLogAttendanceQueryHandler(
             q.ActivityLogSessionId, q.FacilityId, ct);
         if (rows.Count == 0) return [];
 
-        var subscriberDtos = await SubscriberDtoBuilder.BuildAsync(
-            rows.Select(a => a.Subscriber).ToList(), identities, geography, ct);
+        var subscriberDtos = await ActivityLogSubscriberDtoBuilder.BuildAsync(
+            rows.Select(a => a.ActivityLogSubscriber).ToList(), identities, geography, ct);
         var subscriberMap = subscriberDtos.ToDictionary(s => s.Id);
         var sessionDto = session.ToDto();
 
         return rows
-            .Select(a => a.ToDto(sessionDto, subscriberMap[a.SubscriberId]))
+            .Select(a => a.ToDto(sessionDto, subscriberMap[a.ActivityLogSubscriberId]))
             .ToList();
     }
 }

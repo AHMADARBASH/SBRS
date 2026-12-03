@@ -66,7 +66,7 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<ActivityCategoryEntity> ActivityCategories => Set<ActivityCategoryEntity>();
         public DbSet<ActivityEntity> Activities => Set<ActivityEntity>();
         public DbSet<ActivityLogEntity> ActivityLogs => Set<ActivityLogEntity>();
-        public DbSet<SubscriberEntity> Subscribers => Set<SubscriberEntity>();
+        public DbSet<ActivityLogSubscriberEntity> ActivityLogSubscribers => Set<ActivityLogSubscriberEntity>();
         public DbSet<ActivityLogSessionEntity> ActivityLogSessions => Set<ActivityLogSessionEntity>();
         public DbSet<ActivityLogAttendanceEntity> ActivityLogAttendances => Set<ActivityLogAttendanceEntity>();
 

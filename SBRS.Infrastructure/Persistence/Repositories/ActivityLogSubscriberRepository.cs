@@ -4,26 +4,29 @@ using SBRS.Domain.Interfaces;
 
 namespace SBRS.Infrastructure.Persistence.Repositories;
 
-public class SubscriberRepository(AppDbContext db) : ISubscriberRepository
+public class ActivityLogSubscriberRepository(AppDbContext db) : IActivityLogSubscriberRepository
 {
-    public Task<SubscriberEntity?> GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct) =>
-        WithDetails(db.Subscribers.AsNoTracking())
+    public Task<ActivityLogSubscriberEntity?> GetByIdAsync(
+        Guid id, Guid facilityId, CancellationToken ct) =>
+        WithDetails(db.ActivityLogSubscribers.AsNoTracking())
             .FirstOrDefaultAsync(s => s.Id == id && s.ActivityLog.FacilityId == facilityId, ct);
 
-    public Task<SubscriberEntity?> GetByIdTrackedAsync(Guid id, Guid facilityId, CancellationToken ct) =>
-        db.Subscribers.Include(s => s.ActivityLog)
+    public Task<ActivityLogSubscriberEntity?> GetByIdTrackedAsync(
+        Guid id, Guid facilityId, CancellationToken ct) =>
+        db.ActivityLogSubscribers.Include(s => s.ActivityLog)
             .FirstOrDefaultAsync(s => s.Id == id && s.ActivityLog.FacilityId == facilityId, ct);
 
-    public async Task<IReadOnlyList<SubscriberEntity>> GetByIdsAsync(
+    public async Task<IReadOnlyList<ActivityLogSubscriberEntity>> GetByIdsAsync(
         IReadOnlyCollection<Guid> ids, CancellationToken ct) =>
-        await db.Subscribers.AsNoTracking()
+        await db.ActivityLogSubscribers.AsNoTracking()
             .Where(s => ids.Contains(s.Id))
             .ToListAsync(ct);
 
-    public async Task<(IReadOnlyList<SubscriberEntity> Items, int TotalCount)> GetPagedByActivityLogAsync(
-        Guid activityLogId, Guid facilityId, int page, int pageSize, CancellationToken ct)
+    public async Task<(IReadOnlyList<ActivityLogSubscriberEntity> Items, int TotalCount)>
+        GetPagedByActivityLogAsync(
+            Guid activityLogId, Guid facilityId, int page, int pageSize, CancellationToken ct)
     {
-        var query = WithDetails(db.Subscribers.AsNoTracking())
+        var query = WithDetails(db.ActivityLogSubscribers.AsNoTracking())
             .Where(s => s.ActivityLogId == activityLogId && s.ActivityLog.FacilityId == facilityId);
 
         var totalCount = await query.CountAsync(ct);
@@ -38,19 +41,22 @@ public class SubscriberRepository(AppDbContext db) : ISubscriberRepository
     }
 
     public Task<bool> ExistsAsync(Guid beneficiaryId, Guid activityLogId, CancellationToken ct) =>
-        db.Subscribers.AnyAsync(
+        db.ActivityLogSubscribers.AnyAsync(
             s => s.BeneficiaryId == beneficiaryId && s.ActivityLogId == activityLogId, ct);
 
-    public Task AddAsync(SubscriberEntity subscriber, CancellationToken ct)
+    public Task AddAsync(
+        ActivityLogSubscriberEntity activityLogSubscriber, CancellationToken ct)
     {
-        db.Subscribers.Add(subscriber);
+        db.ActivityLogSubscribers.Add(activityLogSubscriber);
         return Task.CompletedTask;
     }
 
-    public void Remove(SubscriberEntity subscriber) => db.Subscribers.Remove(subscriber);
+    public void Remove(ActivityLogSubscriberEntity activityLogSubscriber) =>
+        db.ActivityLogSubscribers.Remove(activityLogSubscriber);
 
     // the response nests the beneficiary and the full activity log (activity, category, sector, facility)
-    private static IQueryable<SubscriberEntity> WithDetails(IQueryable<SubscriberEntity> query)
+    private static IQueryable<ActivityLogSubscriberEntity> WithDetails(
+        IQueryable<ActivityLogSubscriberEntity> query)
         => query.Include(s => s.Beneficiary)
                 .Include(s => s.ActivityLog)
                     .ThenInclude(l => l.Activity)

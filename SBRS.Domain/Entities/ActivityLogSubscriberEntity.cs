@@ -3,11 +3,11 @@ using SBRS.Domain.Exceptions;
 
 namespace SBRS.Domain.Entities;
 
-public class SubscriberEntity : BaseEntity
+public class ActivityLogSubscriberEntity : BaseEntity
 {
-    private SubscriberEntity() { }   // EF
+    private ActivityLogSubscriberEntity() { }   // EF
 
-    public SubscriberEntity(Guid beneficiaryId, Guid activityLogId)
+    public ActivityLogSubscriberEntity(Guid beneficiaryId, Guid activityLogId)
     {
         if (beneficiaryId == Guid.Empty) throw new DomainException("Beneficiary is required.");
         if (activityLogId == Guid.Empty) throw new DomainException("Activity log is required.");

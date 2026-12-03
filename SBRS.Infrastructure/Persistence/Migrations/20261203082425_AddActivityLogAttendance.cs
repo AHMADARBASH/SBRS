@@ -6,18 +6,19 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace SBRS.Infrastructure.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class AddSubscribers : Migration
+    public partial class AddActivityLogAttendance : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "subscribers",
+                name: "activity_log_attendances",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
-                    beneficiary_id = table.Column<Guid>(type: "uuid", nullable: false),
-                    activity_log_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    activity_log_session_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    activity_log_subscriber_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    is_attended = table.Column<bool>(type: "boolean", nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     created_by = table.Column<Guid>(type: "uuid", nullable: true),
@@ -25,38 +26,38 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("pk_subscribers", x => x.id);
+                    table.PrimaryKey("pk_activity_log_attendances", x => x.id);
                     table.ForeignKey(
-                        name: "fk_subscribers_activity_logs_activity_log_id",
-                        column: x => x.activity_log_id,
-                        principalTable: "activity_logs",
+                        name: "fk_activity_log_attendances_activity_log_sessions_activity_log",
+                        column: x => x.activity_log_session_id,
+                        principalTable: "activity_log_sessions",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "fk_subscribers_beneficiaries_beneficiary_id",
-                        column: x => x.beneficiary_id,
-                        principalTable: "beneficiaries",
+                        name: "fk_activity_log_attendances_activity_log_subscribers_activity_",
+                        column: x => x.activity_log_subscriber_id,
+                        principalTable: "activity_log_subscribers",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "ix_subscribers_activity_log_id",
-                table: "subscribers",
-                column: "activity_log_id");
+                name: "ix_activity_log_attendances_activity_log_session_id_activity_l",
+                table: "activity_log_attendances",
+                columns: new[] { "activity_log_session_id", "activity_log_subscriber_id" },
+                unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "ix_subscribers_beneficiary_id_activity_log_id",
-                table: "subscribers",
-                columns: new[] { "beneficiary_id", "activity_log_id" },
-                unique: true);
+                name: "ix_activity_log_attendances_activity_log_subscriber_id",
+                table: "activity_log_attendances",
+                column: "activity_log_subscriber_id");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "subscribers");
+                name: "activity_log_attendances");
         }
     }
 }

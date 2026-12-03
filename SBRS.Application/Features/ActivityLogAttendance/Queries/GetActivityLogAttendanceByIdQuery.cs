@@ -4,7 +4,7 @@ using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Features.ActivityLogAttendance.DTOs;
 using SBRS.Application.Features.ActivityLogAttendance.Mappings;
 using SBRS.Application.Features.ActivityLogSessions.Mappings;
-using SBRS.Application.Features.Subscribers;
+using SBRS.Application.Features.ActivityLogSubscribers;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Interfaces;
 
@@ -36,9 +36,10 @@ public sealed class GetActivityLogAttendanceByIdQueryHandler(
                          ?? throw new NotFoundException(
                              nameof(ActivityLogAttendanceEntity), q.Id);
 
-        var subscriberDtos = await SubscriberDtoBuilder.BuildAsync(
-            [attendance.Subscriber], identities, geography, ct);
+        var subscriberDtos = await ActivityLogSubscriberDtoBuilder.BuildAsync(
+            [attendance.ActivityLogSubscriber], identities, geography, ct);
 
-        return attendance.ToDto(attendance.ActivityLogSession.ToDto(), subscriberDtos[0]);
+        return attendance.ToDto(
+            attendance.ActivityLogSession.ToDto(), subscriberDtos[0]);
     }
 }

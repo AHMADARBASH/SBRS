@@ -1,22 +1,23 @@
 using FluentValidation;
 using MediatR;
 using SBRS.Application.Common.Exceptions;
-using SBRS.Application.Features.Subscribers.DTOs;
+using SBRS.Application.Features.ActivityLogSubscribers.DTOs;
 using SBRS.Application.Features.Visits;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Exceptions;
 using SBRS.Domain.Interfaces;
 
-namespace SBRS.Application.Features.Subscribers.Commands;
+namespace SBRS.Application.Features.ActivityLogSubscribers.Commands;
 
-public sealed record AddSubscriberCommand(
+public sealed record AddActivityLogSubscriberCommand(
     Guid FacilityId,
     Guid BeneficiaryId,
-    Guid ActivityLogId) : IRequest<SubscriberDto>;
+    Guid ActivityLogId) : IRequest<ActivityLogSubscriberDto>;
 
-public sealed class AddSubscriberCommandValidator : AbstractValidator<AddSubscriberCommand>
+public sealed class AddActivityLogSubscriberCommandValidator
+    : AbstractValidator<AddActivityLogSubscriberCommand>
 {
-    public AddSubscriberCommandValidator()
+    public AddActivityLogSubscriberCommandValidator()
     {
         RuleFor(x => x.FacilityId).NotEmpty();
         RuleFor(x => x.BeneficiaryId).NotEmpty();
@@ -24,16 +25,18 @@ public sealed class AddSubscriberCommandValidator : AbstractValidator<AddSubscri
     }
 }
 
-public sealed class AddSubscriberCommandHandler(
-    ISubscriberRepository subscribers,
+public sealed class AddActivityLogSubscriberCommandHandler(
+    IActivityLogSubscriberRepository activityLogSubscribers,
     IActivityLogRepository activityLogs,
     IBeneficiaryRepository beneficiaries,
     IFacilityBeneficiaryRepository enrollments,
     IBeneficiaryIdentityRepository identities,
     IGeographyRepository geography,
-    IUnitOfWork uow) : IRequestHandler<AddSubscriberCommand, SubscriberDto>
+    IUnitOfWork uow)
+    : IRequestHandler<AddActivityLogSubscriberCommand, ActivityLogSubscriberDto>
 {
-    public async Task<SubscriberDto> Handle(AddSubscriberCommand c, CancellationToken ct)
+    public async Task<ActivityLogSubscriberDto> Handle(
+        AddActivityLogSubscriberCommand c, CancellationToken ct)
     {
         var activityLog = await activityLogs.GetByIdAsync(c.ActivityLogId, c.FacilityId, ct)
                           ?? throw new NotFoundException(nameof(ActivityLogEntity), c.ActivityLogId);
@@ -48,17 +51,19 @@ public sealed class AddSubscriberCommandHandler(
         await VisitRules.GetEligibleBeneficiaryAsync(
             c.BeneficiaryId, c.FacilityId, beneficiaries, enrollments, ct);
 
-        if (await subscribers.ExistsAsync(c.BeneficiaryId, c.ActivityLogId, ct))
+        if (await activityLogSubscribers.ExistsAsync(c.BeneficiaryId, c.ActivityLogId, ct))
             throw new ConflictException("The beneficiary is already subscribed to this activity log.");
 
-        var entity = new SubscriberEntity(c.BeneficiaryId, c.ActivityLogId);
-        await subscribers.AddAsync(entity, ct);
+        var entity = new ActivityLogSubscriberEntity(c.BeneficiaryId, c.ActivityLogId);
+        await activityLogSubscribers.AddAsync(entity, ct);
         await uow.SaveChangesAsync(ct);
 
-        var created = await subscribers.GetByIdAsync(entity.Id, c.FacilityId, ct)
-                      ?? throw new NotFoundException(nameof(SubscriberEntity), entity.Id);
+        var created = await activityLogSubscribers.GetByIdAsync(entity.Id, c.FacilityId, ct)
+                      ?? throw new NotFoundException(
+                          nameof(ActivityLogSubscriberEntity), entity.Id);
 
-        var dtos = await SubscriberDtoBuilder.BuildAsync([created], identities, geography, ct);
+        var dtos = await ActivityLogSubscriberDtoBuilder.BuildAsync(
+            [created], identities, geography, ct);
         return dtos[0];
     }
 }

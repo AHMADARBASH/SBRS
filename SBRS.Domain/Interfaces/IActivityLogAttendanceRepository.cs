@@ -8,9 +8,12 @@ public interface IActivityLogAttendanceRepository
     Task<IReadOnlyList<ActivityLogAttendanceEntity>> GetByActivityLogSessionAsync(
         Guid activityLogSessionId, Guid facilityId, CancellationToken ct);
     Task<IReadOnlyList<ActivityLogAttendanceEntity>> GetForUpdateAsync(
-        Guid activityLogSessionId, IReadOnlyCollection<Guid> subscriberIds, CancellationToken ct);
-    Task<IReadOnlyList<ActivityLogAttendanceEntity>> GetByActivityLogSessionAndSubscriberIdsAsync(
-        Guid activityLogSessionId, IReadOnlyCollection<Guid> subscriberIds, CancellationToken ct);
+        Guid activityLogSessionId, IReadOnlyCollection<Guid> activityLogSubscriberIds,
+        CancellationToken ct);
+    Task<IReadOnlyList<ActivityLogAttendanceEntity>>
+        GetByActivityLogSessionAndActivityLogSubscriberIdsAsync(
+            Guid activityLogSessionId, IReadOnlyCollection<Guid> activityLogSubscriberIds,
+            CancellationToken ct);
     Task AddRangeAsync(IReadOnlyList<ActivityLogAttendanceEntity> rows, CancellationToken ct);
-    Task RemoveBySubscriberIdAsync(Guid subscriberId, CancellationToken ct);
+    Task RemoveByActivityLogSubscriberIdAsync(Guid activityLogSubscriberId, CancellationToken ct);
 }

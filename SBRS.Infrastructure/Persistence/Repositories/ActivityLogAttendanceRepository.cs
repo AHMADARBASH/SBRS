@@ -6,7 +6,8 @@ namespace SBRS.Infrastructure.Persistence.Repositories;
 
 public class ActivityLogAttendanceRepository(AppDbContext db) : IActivityLogAttendanceRepository
 {
-    public Task<ActivityLogAttendanceEntity?> GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct) =>
+    public Task<ActivityLogAttendanceEntity?> GetByIdAsync(
+        Guid id, Guid facilityId, CancellationToken ct) =>
         WithDetails(db.ActivityLogAttendances.AsNoTracking())
             .FirstOrDefaultAsync(a => a.Id == id &&
                                       a.ActivityLogSession.IsActive &&
@@ -21,31 +22,35 @@ public class ActivityLogAttendanceRepository(AppDbContext db) : IActivityLogAtte
             .ToListAsync(ct);
 
     public async Task<IReadOnlyList<ActivityLogAttendanceEntity>> GetForUpdateAsync(
-        Guid activityLogSessionId, IReadOnlyCollection<Guid> subscriberIds, CancellationToken ct) =>
+        Guid activityLogSessionId, IReadOnlyCollection<Guid> activityLogSubscriberIds,
+        CancellationToken ct) =>
         await db.ActivityLogAttendances
             .Where(a => a.ActivityLogSessionId == activityLogSessionId &&
-                        subscriberIds.Contains(a.SubscriberId))
+                        activityLogSubscriberIds.Contains(a.ActivityLogSubscriberId))
             .ToListAsync(ct);
 
     public async Task<IReadOnlyList<ActivityLogAttendanceEntity>>
-        GetByActivityLogSessionAndSubscriberIdsAsync(
-            Guid activityLogSessionId, IReadOnlyCollection<Guid> subscriberIds, CancellationToken ct) =>
+        GetByActivityLogSessionAndActivityLogSubscriberIdsAsync(
+            Guid activityLogSessionId, IReadOnlyCollection<Guid> activityLogSubscriberIds,
+            CancellationToken ct) =>
         await WithDetails(db.ActivityLogAttendances.AsNoTracking())
             .Where(a => a.ActivityLogSessionId == activityLogSessionId &&
-                        subscriberIds.Contains(a.SubscriberId))
+                        activityLogSubscriberIds.Contains(a.ActivityLogSubscriberId))
             .OrderBy(a => a.CreatedAt)
             .ToListAsync(ct);
 
-    public Task AddRangeAsync(IReadOnlyList<ActivityLogAttendanceEntity> rows, CancellationToken ct)
+    public Task AddRangeAsync(
+        IReadOnlyList<ActivityLogAttendanceEntity> rows, CancellationToken ct)
     {
         db.ActivityLogAttendances.AddRange(rows);
         return Task.CompletedTask;
     }
 
-    public async Task RemoveBySubscriberIdAsync(Guid subscriberId, CancellationToken ct)
+    public async Task RemoveByActivityLogSubscriberIdAsync(
+        Guid activityLogSubscriberId, CancellationToken ct)
     {
         var rows = await db.ActivityLogAttendances
-            .Where(a => a.SubscriberId == subscriberId)
+            .Where(a => a.ActivityLogSubscriberId == activityLogSubscriberId)
             .ToListAsync(ct);
 
         db.ActivityLogAttendances.RemoveRange(rows);
@@ -90,39 +95,39 @@ public class ActivityLogAttendanceRepository(AppDbContext db) : IActivityLogAtte
                             .ThenInclude(f => f.FacilityCategory)
                                 .ThenInclude(c => c.Capabilities.Where(l => l.IsActive))
                                     .ThenInclude(l => l.FacilityCapability)
-                .Include(a => a.Subscriber)
+                .Include(a => a.ActivityLogSubscriber)
                     .ThenInclude(s => s.Beneficiary)
-                .Include(a => a.Subscriber)
+                .Include(a => a.ActivityLogSubscriber)
                     .ThenInclude(s => s.ActivityLog)
                         .ThenInclude(l => l.Activity)
                             .ThenInclude(x => x.ActivityCategory)
                                 .ThenInclude(c => c.FacilityCategory)
                                     .ThenInclude(c => c.Sector)
-                .Include(a => a.Subscriber)
+                .Include(a => a.ActivityLogSubscriber)
                     .ThenInclude(s => s.ActivityLog)
                         .ThenInclude(l => l.Activity)
                             .ThenInclude(x => x.ActivityCategory)
                                 .ThenInclude(c => c.FacilityCategory)
                                     .ThenInclude(c => c.Capabilities.Where(l => l.IsActive))
                                         .ThenInclude(l => l.FacilityCapability)
-                .Include(a => a.Subscriber)
+                .Include(a => a.ActivityLogSubscriber)
                     .ThenInclude(s => s.ActivityLog)
                         .ThenInclude(l => l.Facility)
                             .ThenInclude(f => f.Branch)
-                .Include(a => a.Subscriber)
+                .Include(a => a.ActivityLogSubscriber)
                     .ThenInclude(s => s.ActivityLog)
                         .ThenInclude(l => l.Facility)
                             .ThenInclude(f => f.Area)
-                .Include(a => a.Subscriber)
+                .Include(a => a.ActivityLogSubscriber)
                     .ThenInclude(s => s.ActivityLog)
                         .ThenInclude(l => l.Facility)
                             .ThenInclude(f => f.FacilityType)
-                .Include(a => a.Subscriber)
+                .Include(a => a.ActivityLogSubscriber)
                     .ThenInclude(s => s.ActivityLog)
                         .ThenInclude(l => l.Facility)
                             .ThenInclude(f => f.FacilityCategory)
                                 .ThenInclude(c => c.Sector)
-                .Include(a => a.Subscriber)
+                .Include(a => a.ActivityLogSubscriber)
                     .ThenInclude(s => s.ActivityLog)
                         .ThenInclude(l => l.Facility)
                             .ThenInclude(f => f.FacilityCategory)
