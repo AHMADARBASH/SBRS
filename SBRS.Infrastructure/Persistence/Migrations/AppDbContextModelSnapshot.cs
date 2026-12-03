@@ -2929,6 +2929,50 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("staff_types", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.SubscriberEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityLogId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_log_id");
+
+                    b.Property<Guid>("BeneficiaryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("beneficiary_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_subscribers");
+
+                    b.HasIndex("ActivityLogId")
+                        .HasDatabaseName("ix_subscribers_activity_log_id");
+
+                    b.HasIndex("BeneficiaryId", "ActivityLogId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_subscribers_beneficiary_id_activity_log_id");
+
+                    b.ToTable("subscribers", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.VisitEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3798,6 +3842,27 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("Facility");
 
                     b.Navigation("StaffType");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.SubscriberEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.ActivityLogEntity", "ActivityLog")
+                        .WithMany()
+                        .HasForeignKey("ActivityLogId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_subscribers_activity_logs_activity_log_id");
+
+                    b.HasOne("SBRS.Domain.Entities.BeneficiaryEntity", "Beneficiary")
+                        .WithMany()
+                        .HasForeignKey("BeneficiaryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_subscribers_beneficiaries_beneficiary_id");
+
+                    b.Navigation("ActivityLog");
+
+                    b.Navigation("Beneficiary");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.VisitEntity", b =>
