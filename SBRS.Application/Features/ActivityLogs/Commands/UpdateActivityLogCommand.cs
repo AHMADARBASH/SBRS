@@ -34,7 +34,7 @@ public sealed class UpdateActivityLogCommandValidator : AbstractValidator<Update
 
 public sealed class UpdateActivityLogCommandHandler(
     IActivityLogRepository activityLogs,
-    ISessionRepository sessions,
+    IActivityLogSessionRepository sessions,
     IUnitOfWork uow) : IRequestHandler<UpdateActivityLogCommand, ActivityLogDto>
 {
     public async Task<ActivityLogDto> Handle(UpdateActivityLogCommand c, CancellationToken ct)
@@ -42,7 +42,8 @@ public sealed class UpdateActivityLogCommandHandler(
         var entity = await activityLogs.GetByIdTrackedAsync(c.Id, c.FacilityId, ct)
                      ?? throw new NotFoundException(nameof(ActivityLogEntity), c.Id);
 
-        if (await sessions.HasActiveSessionsOutsideRangeAsync(entity.Id, c.StartDate, c.EndDate, ct))
+        if (await sessions.HasActiveActivityLogSessionsOutsideRangeAsync(
+                entity.Id, c.StartDate, c.EndDate, ct))
             throw new DomainException("The activity log dates cannot exclude existing sessions.");
 
         entity.Update(c.StartDate, c.EndDate, c.IsCompleted, c.Details);

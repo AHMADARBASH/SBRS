@@ -1,22 +1,23 @@
 using FluentValidation;
 using MediatR;
 using SBRS.Application.Common.Exceptions;
-using SBRS.Application.Features.Sessions.DTOs;
-using SBRS.Application.Features.Sessions.Mappings;
+using SBRS.Application.Features.ActivityLogSessions.DTOs;
+using SBRS.Application.Features.ActivityLogSessions.Mappings;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Exceptions;
 using SBRS.Domain.Interfaces;
 
-namespace SBRS.Application.Features.Sessions.Commands;
+namespace SBRS.Application.Features.ActivityLogSessions.Commands;
 
-public sealed record ChangeSessionDateCommand(
+public sealed record ChangeActivityLogSessionDateCommand(
     Guid Id,
     Guid FacilityId,
-    DateOnly Date) : IRequest<SessionDto>;
+    DateOnly Date) : IRequest<ActivityLogSessionDto>;
 
-public sealed class ChangeSessionDateCommandValidator : AbstractValidator<ChangeSessionDateCommand>
+public sealed class ChangeActivityLogSessionDateCommandValidator
+    : AbstractValidator<ChangeActivityLogSessionDateCommand>
 {
-    public ChangeSessionDateCommandValidator()
+    public ChangeActivityLogSessionDateCommandValidator()
     {
         RuleFor(x => x.Id).NotEmpty();
         RuleFor(x => x.FacilityId).NotEmpty();
@@ -25,17 +26,18 @@ public sealed class ChangeSessionDateCommandValidator : AbstractValidator<Change
     }
 }
 
-public sealed class ChangeSessionDateCommandHandler(
-    ISessionRepository sessions,
-    IUnitOfWork uow) : IRequestHandler<ChangeSessionDateCommand, SessionDto>
+public sealed class ChangeActivityLogSessionDateCommandHandler(
+    IActivityLogSessionRepository sessions,
+    IUnitOfWork uow) : IRequestHandler<ChangeActivityLogSessionDateCommand, ActivityLogSessionDto>
 {
-    public async Task<SessionDto> Handle(ChangeSessionDateCommand c, CancellationToken ct)
+    public async Task<ActivityLogSessionDto> Handle(
+        ChangeActivityLogSessionDateCommand c, CancellationToken ct)
     {
         var entity = await sessions.GetByIdTrackedAsync(c.Id, c.FacilityId, ct)
-                     ?? throw new NotFoundException(nameof(SessionEntity), c.Id);
+                     ?? throw new NotFoundException(nameof(ActivityLogSessionEntity), c.Id);
 
         var activityLog = entity.ActivityLog;
-        SessionRules.EnsureLogEditable(activityLog);
+        ActivityLogSessionRules.EnsureLogEditable(activityLog);
 
         if (entity.IsCompleted)
             throw new DomainException("A completed session cannot be moved.");
@@ -55,7 +57,7 @@ public sealed class ChangeSessionDateCommandHandler(
         await uow.SaveChangesAsync(ct);
 
         var updated = await sessions.GetByIdAsync(entity.Id, c.FacilityId, ct)
-                      ?? throw new NotFoundException(nameof(SessionEntity), entity.Id);
+                      ?? throw new NotFoundException(nameof(ActivityLogSessionEntity), entity.Id);
 
         return updated.ToDto();
     }

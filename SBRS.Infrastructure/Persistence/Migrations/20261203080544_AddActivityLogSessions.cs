@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace SBRS.Infrastructure.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class AddSessions : Migration
+    public partial class AddActivityLogSessions : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "sessions",
+                name: "activity_log_sessions",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -28,9 +28,9 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("pk_sessions", x => x.id);
+                    table.PrimaryKey("pk_activity_log_sessions", x => x.id);
                     table.ForeignKey(
-                        name: "fk_sessions_activity_logs_activity_log_id",
+                        name: "fk_activity_log_sessions_activity_logs_activity_log_id",
                         column: x => x.activity_log_id,
                         principalTable: "activity_logs",
                         principalColumn: "id",
@@ -38,8 +38,8 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "ix_sessions_activity_log_id_date",
-                table: "sessions",
+                name: "ix_activity_log_sessions_activity_log_id_date",
+                table: "activity_log_sessions",
                 columns: new[] { "activity_log_id", "date" },
                 unique: true,
                 filter: "is_active = true");
@@ -49,7 +49,7 @@ namespace SBRS.Infrastructure.Persistence.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "sessions");
+                name: "activity_log_sessions");
         }
     }
 }

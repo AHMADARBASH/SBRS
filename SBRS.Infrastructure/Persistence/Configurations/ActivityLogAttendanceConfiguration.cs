@@ -10,19 +10,19 @@ public class ActivityLogAttendanceConfiguration : IEntityTypeConfiguration<Activ
     {
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.SessionId).IsRequired();
+        builder.Property(x => x.ActivityLogSessionId).IsRequired();
         builder.Property(x => x.SubscriberId).IsRequired();
         builder.Property(x => x.IsAttended).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
 
-        builder.HasOne(x => x.Session).WithMany()
-            .HasForeignKey(x => x.SessionId)
+        builder.HasOne(x => x.ActivityLogSession).WithMany()
+            .HasForeignKey(x => x.ActivityLogSessionId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(x => x.Subscriber).WithMany()
             .HasForeignKey(x => x.SubscriberId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.SessionId, x.SubscriberId }).IsUnique();
+        builder.HasIndex(x => new { x.ActivityLogSessionId, x.SubscriberId }).IsUnique();
     }
 }

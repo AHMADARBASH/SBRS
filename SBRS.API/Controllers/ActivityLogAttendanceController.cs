@@ -19,23 +19,24 @@ public class ActivityLogAttendanceController(ISender sender, ICurrentUser curren
         ?? throw new DomainException("No facility is assigned to this user.");
 
     [Authorize(Policy = Policies.ManageAttendance)]
-    [HttpPut("SetAttendance/{sessionId:guid}")]
+    [HttpPut("SetAttendance/{activityLogSessionId:guid}")]
     public async Task<ActionResult<IReadOnlyList<ActivityLogAttendanceDto>>> SetAttendance(
-        Guid sessionId, SetAttendanceRequest body, CancellationToken ct)
+        Guid activityLogSessionId, SetAttendanceRequest body, CancellationToken ct)
     {
         var entries = body.Entries
             .Select(e => new SetAttendanceEntry(e.SubscriberId, e.IsAttended))
             .ToList();
 
         return Ok(await sender.Send(
-            new SetAttendanceCommand(FacilityId, sessionId, entries), ct));
+            new SetAttendanceCommand(FacilityId, activityLogSessionId, entries), ct));
     }
 
     [Authorize(Policy = Policies.ManageAttendance)]
     [HttpGet("GetAll")]
     public async Task<ActionResult<IReadOnlyList<ActivityLogAttendanceDto>>> GetAll(
-        [FromQuery] Guid sessionId, CancellationToken ct = default) =>
-        Ok(await sender.Send(new GetActivityLogAttendanceQuery(FacilityId, sessionId), ct));
+        [FromQuery] Guid activityLogSessionId, CancellationToken ct = default) =>
+        Ok(await sender.Send(
+            new GetActivityLogAttendanceQuery(FacilityId, activityLogSessionId), ct));
 
     [Authorize(Policy = Policies.ManageAttendance)]
     [HttpGet("GetById/{id:guid}")]

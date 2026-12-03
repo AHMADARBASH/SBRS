@@ -4,9 +4,9 @@ using SBRS.Domain.Entities;
 
 namespace SBRS.Infrastructure.Persistence.Configurations;
 
-public class SessionConfiguration : IEntityTypeConfiguration<SessionEntity>
+public class ActivityLogSessionConfiguration : IEntityTypeConfiguration<ActivityLogSessionEntity>
 {
-    public void Configure(EntityTypeBuilder<SessionEntity> builder)
+    public void Configure(EntityTypeBuilder<ActivityLogSessionEntity> builder)
     {
         builder.HasKey(x => x.Id);
 

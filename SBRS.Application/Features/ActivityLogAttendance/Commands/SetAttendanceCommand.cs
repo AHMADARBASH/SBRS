@@ -3,7 +3,7 @@ using MediatR;
 using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Features.ActivityLogAttendance.DTOs;
 using SBRS.Application.Features.ActivityLogAttendance.Mappings;
-using SBRS.Application.Features.Sessions.Mappings;
+using SBRS.Application.Features.ActivityLogSessions.Mappings;
 using SBRS.Application.Features.Subscribers;
 using SBRS.Application.Features.Visits;
 using SBRS.Domain.Entities;
@@ -16,7 +16,7 @@ public sealed record SetAttendanceEntry(Guid SubscriberId, bool IsAttended);
 
 public sealed record SetAttendanceCommand(
     Guid FacilityId,
-    Guid SessionId,
+    Guid ActivityLogSessionId,
     IReadOnlyList<SetAttendanceEntry> Entries)
     : IRequest<IReadOnlyList<ActivityLogAttendanceDto>>;
 
@@ -25,7 +25,7 @@ public sealed class SetAttendanceCommandValidator : AbstractValidator<SetAttenda
     public SetAttendanceCommandValidator()
     {
         RuleFor(x => x.FacilityId).NotEmpty();
-        RuleFor(x => x.SessionId).NotEmpty();
+        RuleFor(x => x.ActivityLogSessionId).NotEmpty();
 
         RuleFor(x => x.Entries)
             .NotNull()
@@ -40,7 +40,7 @@ public sealed class SetAttendanceCommandValidator : AbstractValidator<SetAttenda
 
 public sealed class SetAttendanceCommandHandler(
     IActivityLogAttendanceRepository attendances,
-    ISessionRepository sessions,
+    IActivityLogSessionRepository sessions,
     ISubscriberRepository subscribers,
     IBeneficiaryIdentityRepository identities,
     IGeographyRepository geography,
@@ -50,8 +50,9 @@ public sealed class SetAttendanceCommandHandler(
     public async Task<IReadOnlyList<ActivityLogAttendanceDto>> Handle(
         SetAttendanceCommand c, CancellationToken ct)
     {
-        var session = await sessions.GetByIdAsync(c.SessionId, c.FacilityId, ct)
-                      ?? throw new NotFoundException(nameof(SessionEntity), c.SessionId);
+        var session = await sessions.GetByIdAsync(c.ActivityLogSessionId, c.FacilityId, ct)
+                      ?? throw new NotFoundException(
+                          nameof(ActivityLogSessionEntity), c.ActivityLogSessionId);
 
         var activityLog = session.ActivityLog;
         if (!activityLog.IsActive)
@@ -100,7 +101,8 @@ public sealed class SetAttendanceCommandHandler(
 
         await uow.SaveChangesAsync(ct);
 
-        var saved = await attendances.GetBySessionAndSubscriberIdsAsync(session.Id, subscriberIds, ct);
+        var saved = await attendances.GetByActivityLogSessionAndSubscriberIdsAsync(
+            session.Id, subscriberIds, ct);
         var subscriberDtos = await SubscriberDtoBuilder.BuildAsync(
             saved.Select(a => a.Subscriber).ToList(), identities, geography, ct);
         var subscriberDtoMap = subscriberDtos.ToDictionary(s => s.Id);

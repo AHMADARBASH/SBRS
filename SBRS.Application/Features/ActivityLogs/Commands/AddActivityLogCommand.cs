@@ -35,7 +35,7 @@ public sealed class AddActivityLogCommandValidator : AbstractValidator<AddActivi
 
 public sealed class AddActivityLogCommandHandler(
     IActivityLogRepository activityLogs,
-    ISessionRepository sessions,
+    IActivityLogSessionRepository sessions,
     IActivityRepository activities,
     IFacilityRepository facilities,
     IUnitOfWork uow) : IRequestHandler<AddActivityLogCommand, ActivityLogDto>
@@ -59,7 +59,8 @@ public sealed class AddActivityLogCommandHandler(
 
         // stage the log first so its Id is assigned, then generate and stage all sessions together
         await activityLogs.AddAsync(entity, ct);
-        var generated = entity.GenerateSessions(c.DaysOfWeek, activity.ActivityCategory.IsOneDay);
+        var generated = entity.GenerateActivityLogSessions(
+            c.DaysOfWeek, activity.ActivityCategory.IsOneDay);
         await sessions.AddRangeAsync(generated, ct);
         await uow.SaveChangesAsync(ct);
 

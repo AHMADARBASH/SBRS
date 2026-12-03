@@ -1,10 +1,9 @@
 using SBRS.Domain.Entities;
 using SBRS.Domain.Exceptions;
 
-namespace SBRS.Application.Features.Sessions;
+namespace SBRS.Application.Features.ActivityLogSessions;
 
-/// <summary>Rules shared by the session handlers.</summary>
-internal static class SessionRules
+internal static class ActivityLogSessionRules
 {
     public static void EnsureLogEditable(ActivityLogEntity activityLog)
     {

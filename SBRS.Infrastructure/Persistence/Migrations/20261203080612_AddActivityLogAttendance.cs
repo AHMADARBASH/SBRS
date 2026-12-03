@@ -16,7 +16,7 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
-                    session_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    activity_log_session_id = table.Column<Guid>(type: "uuid", nullable: false),
                     subscriber_id = table.Column<Guid>(type: "uuid", nullable: false),
                     is_attended = table.Column<bool>(type: "boolean", nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
@@ -28,9 +28,9 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                 {
                     table.PrimaryKey("pk_activity_log_attendances", x => x.id);
                     table.ForeignKey(
-                        name: "fk_activity_log_attendances_sessions_session_id",
-                        column: x => x.session_id,
-                        principalTable: "sessions",
+                        name: "fk_activity_log_attendances_activity_log_sessions_activity_log",
+                        column: x => x.activity_log_session_id,
+                        principalTable: "activity_log_sessions",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
@@ -42,9 +42,9 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "ix_activity_log_attendances_session_id_subscriber_id",
+                name: "ix_activity_log_attendances_activity_log_session_id_subscriber",
                 table: "activity_log_attendances",
-                columns: new[] { "session_id", "subscriber_id" },
+                columns: new[] { "activity_log_session_id", "subscriber_id" },
                 unique: true);
 
             migrationBuilder.CreateIndex(

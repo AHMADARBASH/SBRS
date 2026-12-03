@@ -5,30 +5,31 @@ using SBRS.Domain.Entities;
 using SBRS.Domain.Exceptions;
 using SBRS.Domain.Interfaces;
 
-namespace SBRS.Application.Features.Sessions.Commands;
+namespace SBRS.Application.Features.ActivityLogSessions.Commands;
 
-public sealed record DeleteSessionCommand(Guid Id, Guid FacilityId) : IRequest;
+public sealed record DeleteActivityLogSessionCommand(Guid Id, Guid FacilityId) : IRequest;
 
-public sealed class DeleteSessionCommandValidator : AbstractValidator<DeleteSessionCommand>
+public sealed class DeleteActivityLogSessionCommandValidator
+    : AbstractValidator<DeleteActivityLogSessionCommand>
 {
-    public DeleteSessionCommandValidator()
+    public DeleteActivityLogSessionCommandValidator()
     {
         RuleFor(x => x.Id).NotEmpty();
         RuleFor(x => x.FacilityId).NotEmpty();
     }
 }
 
-public sealed class DeleteSessionCommandHandler(
-    ISessionRepository sessions,
-    IUnitOfWork uow) : IRequestHandler<DeleteSessionCommand>
+public sealed class DeleteActivityLogSessionCommandHandler(
+    IActivityLogSessionRepository sessions,
+    IUnitOfWork uow) : IRequestHandler<DeleteActivityLogSessionCommand>
 {
-    public async Task Handle(DeleteSessionCommand c, CancellationToken ct)
+    public async Task Handle(DeleteActivityLogSessionCommand c, CancellationToken ct)
     {
         var entity = await sessions.GetByIdTrackedAsync(c.Id, c.FacilityId, ct)
-                     ?? throw new NotFoundException(nameof(SessionEntity), c.Id);
+                     ?? throw new NotFoundException(nameof(ActivityLogSessionEntity), c.Id);
 
         var activityLog = entity.ActivityLog;
-        SessionRules.EnsureLogEditable(activityLog);
+        ActivityLogSessionRules.EnsureLogEditable(activityLog);
 
         if (entity.IsCompleted)
             throw new DomainException("A completed session cannot be deleted.");

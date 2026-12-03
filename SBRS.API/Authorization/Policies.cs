@@ -44,7 +44,7 @@ public static class Policies
     public const string ManageStaff = "ManageStaff";                       // DataEntry + FacilityAdmin
     public const string ManageActivityLogs = "ManageActivityLogs";         // DataEntry + FacilityAdmin
     public const string ManageSubscribers = "ManageSubscribers";           // DataEntry + FacilityAdmin
-    public const string ManageSessions = "ManageSessions";                 // DataEntry + FacilityAdmin
+    public const string ManageActivityLogSessions = "ManageActivityLogSessions"; // DataEntry + FacilityAdmin
     public const string ManageAttendance = "ManageAttendance";             // DataEntry + FacilityAdmin
 
     public static void Configure(AuthorizationOptions options)
@@ -140,7 +140,8 @@ public static class Policies
 
         options.AddPolicy(ManageSubscribers, p => p.RequireRole(Roles.DataEntry, Roles.FacilityAdmin));
 
-        options.AddPolicy(ManageSessions, p => p.RequireRole(Roles.DataEntry, Roles.FacilityAdmin));
+        options.AddPolicy(ManageActivityLogSessions, p => p.RequireRole(
+            Roles.DataEntry, Roles.FacilityAdmin));
 
         options.AddPolicy(ManageAttendance, p => p.RequireRole(Roles.DataEntry, Roles.FacilityAdmin));
 

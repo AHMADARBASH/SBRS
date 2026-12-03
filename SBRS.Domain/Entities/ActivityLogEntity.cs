@@ -37,10 +37,11 @@ public class ActivityLogEntity : BaseEntity
 
     // one session for every date in [StartDate, EndDate] whose day of week is selected.
     // The log must already be staged so its Id is assigned (sessions point at it).
-    public IReadOnlyList<SessionEntity> GenerateSessions(IReadOnlyList<int>? daysOfWeek, bool isOneDay)
+    public IReadOnlyList<ActivityLogSessionEntity> GenerateActivityLogSessions(
+        IReadOnlyList<int>? daysOfWeek, bool isOneDay)
     {
-        var dates = ResolveSessionDates(daysOfWeek, isOneDay);
-        return dates.Select(d => new SessionEntity(Id, d, null)).ToList();
+        var dates = ResolveActivityLogSessionDates(daysOfWeek, isOneDay);
+        return dates.Select(d => new ActivityLogSessionEntity(Id, d, null)).ToList();
     }
 
     public void ExtendEndDate(DateOnly endDate)
@@ -81,7 +82,8 @@ public class ActivityLogEntity : BaseEntity
 
     private const int MaxSessions = 500;
 
-    private IReadOnlyList<DateOnly> ResolveSessionDates(IReadOnlyList<int>? daysOfWeek, bool isOneDay)
+    private IReadOnlyList<DateOnly> ResolveActivityLogSessionDates(
+        IReadOnlyList<int>? daysOfWeek, bool isOneDay)
     {
         if (isOneDay)
         {

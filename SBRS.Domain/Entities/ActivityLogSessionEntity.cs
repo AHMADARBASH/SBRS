@@ -3,11 +3,11 @@ using SBRS.Domain.Exceptions;
 
 namespace SBRS.Domain.Entities;
 
-public class SessionEntity : BaseEntity
+public class ActivityLogSessionEntity : BaseEntity
 {
-    private SessionEntity() { }   // EF
+    private ActivityLogSessionEntity() { }   // EF
 
-    public SessionEntity(Guid activityLogId, DateOnly date, string? note)
+    public ActivityLogSessionEntity(Guid activityLogId, DateOnly date, string? note)
     {
         if (activityLogId == Guid.Empty) throw new DomainException("Activity log is required.");
         if (date == default) throw new DomainException("Session date is required.");
