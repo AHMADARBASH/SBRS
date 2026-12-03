@@ -9,6 +9,7 @@ using SBRS.Infrastructure.Identity;
 using SBRS.Infrastructure.Persistence;
 using SBRS.Infrastructure.Persistence.Repositories;
 using SBRS.Infrastructure.Persistence.Seed;
+using SBRS.Infrastructure.Persistence.Services;
 
 namespace SBRS.Infrastructure;
 
@@ -82,6 +83,7 @@ services.AddScoped<IFacilityCategoryRepository, FacilityCategoryRepository>();
         services.AddScoped<IDisabilityTypeRepository, DisabilityTypeRepository>();
         services.AddScoped<IEducationTypeRepository, EducationTypeRepository>();
         services.AddScoped<IBeneficiaryRepository, BeneficiaryRepository>();
+        services.AddScoped<IBeneficiaryMergeService, BeneficiaryMergeService>();
         services.AddScoped<IEnrolledBeneficiarySearchRepository>(sp =>
             (BeneficiaryRepository)sp.GetRequiredService<IBeneficiaryRepository>());
         services.AddScoped<IFacilityBeneficiaryRepository, FacilityBeneficiaryRepository>();

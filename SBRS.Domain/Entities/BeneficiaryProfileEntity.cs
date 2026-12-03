@@ -60,6 +60,36 @@ public class BeneficiaryProfileEntity : BaseEntity
             accommodationTypeId, isDisabled, beneficiaryStatusId, currentWork, previousWork,
             educationTypeId, educationIssueId, maritalStatusId, wivesNumber, childrenNumber);
 
+    public void FillMissingFrom(BeneficiaryProfileEntity source)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+
+        var phone1 = string.IsNullOrEmpty(PhoneNumber1) ? source.PhoneNumber1 : PhoneNumber1;
+        var phone2 = string.IsNullOrEmpty(PhoneNumber2) ? source.PhoneNumber2 : PhoneNumber2;
+
+        PhoneNumber1 = phone1;
+        if (!string.IsNullOrEmpty(phone2) && phone2 != phone1)
+            PhoneNumber2 = phone2;
+
+        if (string.IsNullOrEmpty(CurrentWork)) CurrentWork = source.CurrentWork;
+        if (string.IsNullOrEmpty(PreviousWork)) PreviousWork = source.PreviousWork;
+
+        AccommodationTypeId ??= source.AccommodationTypeId;
+        EducationTypeId ??= source.EducationTypeId;
+        EducationIssueId ??= source.EducationIssueId;
+        MaritalStatusId ??= source.MaritalStatusId;
+        WivesNumber ??= source.WivesNumber;
+        ChildrenNumber ??= source.ChildrenNumber;
+
+        // Displacement fields are consistent together; only fill them when this profile is
+        // already displaced (otherwise the check constraint would be violated).
+        if (IsDisplaced)
+        {
+            DisplacementDate ??= source.DisplacementDate;
+            OldAreaId ??= source.OldAreaId;
+        }
+    }
+
     private void Set(
         string? phoneNumber1, string? phoneNumber2,
         bool isDisplaced, DateOnly? displacementDate, Guid? oldAreaId,

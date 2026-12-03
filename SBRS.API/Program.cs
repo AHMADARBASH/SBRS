@@ -53,6 +53,10 @@ using (var scope = app.Services.CreateScope())
         }
     }
 
+    // Safety net: warn (never fail) when a table with an FK to beneficiaries is not covered by the merge.
+    BeneficiaryMergeCoverage.LogUncovered(
+        scope.ServiceProvider.GetRequiredService<AppDbContext>().Model, logger);
+
     // Identity bootstrap (roles + seed admin), then the idempotent reference data.
     // The organization comes before the branches: branches are attached to SARC and the
     // branch seeder skips everything when no organization can be resolved.
