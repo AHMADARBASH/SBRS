@@ -8,7 +8,7 @@ using SBRS.Infrastructure.Persistence.Seed;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-//testing the pipeline  2
+//testing the pipeline  3
 //testing the issuer and audience problem at production
 
 builder.Services.AddControllers();
