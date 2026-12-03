@@ -15,7 +15,8 @@ public sealed record AddActivityLogCommand(
     DateOnly StartDate,
     DateOnly EndDate,
     bool IsCompleted,
-    string? Details) : IRequest<ActivityLogDto>;
+    string? Details,
+    IReadOnlyList<int>? DaysOfWeek) : IRequest<ActivityLogDto>;
 
 public sealed class AddActivityLogCommandValidator : AbstractValidator<AddActivityLogCommand>
 {
@@ -34,6 +35,7 @@ public sealed class AddActivityLogCommandValidator : AbstractValidator<AddActivi
 
 public sealed class AddActivityLogCommandHandler(
     IActivityLogRepository activityLogs,
+    ISessionRepository sessions,
     IActivityRepository activities,
     IFacilityRepository facilities,
     IUnitOfWork uow) : IRequestHandler<AddActivityLogCommand, ActivityLogDto>
@@ -55,7 +57,10 @@ public sealed class AddActivityLogCommandHandler(
         var entity = new ActivityLogEntity(
             c.ActivityId, c.FacilityId, c.StartDate, c.EndDate, c.IsCompleted, c.Details);
 
+        // stage the log first so its Id is assigned, then generate and stage all sessions together
         await activityLogs.AddAsync(entity, ct);
+        var generated = entity.GenerateSessions(c.DaysOfWeek, activity.ActivityCategory.IsOneDay);
+        await sessions.AddRangeAsync(generated, ct);
         await uow.SaveChangesAsync(ct);
 
         var created = await activityLogs.GetByIdAsync(entity.Id, c.FacilityId, ct)

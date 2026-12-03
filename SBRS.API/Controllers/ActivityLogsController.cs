@@ -39,7 +39,7 @@ public class ActivityLogsController(ISender sender, ICurrentUser currentUser) : 
     {
         var dto = await sender.Send(new AddActivityLogCommand(
             FacilityId, body.ActivityId, body.StartDate, body.EndDate,
-            body.IsCompleted, body.Details), ct);
+            body.IsCompleted, body.Details, body.DaysOfWeek), ct);
         return StatusCode(StatusCodes.Status201Created, dto);
     }
 

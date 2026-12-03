@@ -4,6 +4,7 @@ using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Features.ActivityLogs.DTOs;
 using SBRS.Application.Features.ActivityLogs.Mappings;
 using SBRS.Domain.Entities;
+using SBRS.Domain.Exceptions;
 using SBRS.Domain.Interfaces;
 
 namespace SBRS.Application.Features.ActivityLogs.Commands;
@@ -33,12 +34,16 @@ public sealed class UpdateActivityLogCommandValidator : AbstractValidator<Update
 
 public sealed class UpdateActivityLogCommandHandler(
     IActivityLogRepository activityLogs,
+    ISessionRepository sessions,
     IUnitOfWork uow) : IRequestHandler<UpdateActivityLogCommand, ActivityLogDto>
 {
     public async Task<ActivityLogDto> Handle(UpdateActivityLogCommand c, CancellationToken ct)
     {
         var entity = await activityLogs.GetByIdTrackedAsync(c.Id, c.FacilityId, ct)
                      ?? throw new NotFoundException(nameof(ActivityLogEntity), c.Id);
+
+        if (await sessions.HasActiveSessionsOutsideRangeAsync(entity.Id, c.StartDate, c.EndDate, ct))
+            throw new DomainException("The activity log dates cannot exclude existing sessions.");
 
         entity.Update(c.StartDate, c.EndDate, c.IsCompleted, c.Details);
         await uow.SaveChangesAsync(ct);

@@ -5,4 +5,5 @@ public sealed record AddActivityLogRequest(
     DateOnly StartDate,
     DateOnly EndDate,
     bool IsCompleted,
-    string? Details);
+    string? Details,
+    IReadOnlyList<int>? DaysOfWeek);

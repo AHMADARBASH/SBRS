@@ -2808,6 +2808,60 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("sectors", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.SessionEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityLogId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_log_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date")
+                        .HasColumnName("date");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_completed");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("text")
+                        .HasColumnName("note");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_sessions");
+
+                    b.HasIndex("ActivityLogId", "Date")
+                        .IsUnique()
+                        .HasDatabaseName("ix_sessions_activity_log_id_date")
+                        .HasFilter("is_active = true");
+
+                    b.ToTable("sessions", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.StaffEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3821,6 +3875,18 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("Facility");
 
                     b.Navigation("Partner");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.SessionEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.ActivityLogEntity", "ActivityLog")
+                        .WithMany()
+                        .HasForeignKey("ActivityLogId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_sessions_activity_logs_activity_log_id");
+
+                    b.Navigation("ActivityLog");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.StaffEntity", b =>
