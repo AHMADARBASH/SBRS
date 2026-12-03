@@ -74,6 +74,8 @@ services.AddScoped<IFacilityCategoryRepository, FacilityCategoryRepository>();
         services.AddScoped<IActivityLogSubscriberRepository, ActivityLogSubscriberRepository>();
         services.AddScoped<IActivityLogSessionRepository, ActivityLogSessionRepository>();
         services.AddScoped<IActivityLogAttendanceRepository, ActivityLogAttendanceRepository>();
+        services.AddScoped<IActivityLogStaffRepository, ActivityLogStaffRepository>();
+        services.AddScoped<IActivityLogStaffAttendanceRepository, ActivityLogStaffAttendanceRepository>();
         services.AddScoped<INationalityRepository, NationalityRepository>();
         services.AddScoped<IIdentityTypeRepository, IdentityTypeRepository>();
         services.AddScoped<IAccommodationTypeRepository, AccommodationTypeRepository>();

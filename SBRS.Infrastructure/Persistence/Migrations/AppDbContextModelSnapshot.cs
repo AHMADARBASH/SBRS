@@ -816,6 +816,98 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("activity_log_sessions", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogStaffAttendanceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityLogSessionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_log_session_id");
+
+                    b.Property<Guid>("ActivityLogStaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_log_staff_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<bool>("IsAttended")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_attended");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activity_log_staff_attendances");
+
+                    b.HasIndex("ActivityLogStaffId")
+                        .HasDatabaseName("ix_activity_log_staff_attendances_activity_log_staff_id");
+
+                    b.HasIndex("ActivityLogSessionId", "ActivityLogStaffId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activity_log_staff_attendances_activity_log_session_id_acti");
+
+                    b.ToTable("activity_log_staff_attendances", (string)null);
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogStaffEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityLogId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_log_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<Guid>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activity_log_staff");
+
+                    b.HasIndex("StaffId")
+                        .HasDatabaseName("ix_activity_log_staff_staff_id");
+
+                    b.HasIndex("ActivityLogId", "StaffId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activity_log_staff_activity_log_id_staff_id");
+
+                    b.ToTable("activity_log_staff", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogSubscriberEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3569,6 +3661,48 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_activity_log_sessions_activity_logs_activity_log_id");
 
                     b.Navigation("ActivityLog");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogStaffAttendanceEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.ActivityLogSessionEntity", "ActivityLogSession")
+                        .WithMany()
+                        .HasForeignKey("ActivityLogSessionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_log_staff_attendances_activity_log_sessions_activi");
+
+                    b.HasOne("SBRS.Domain.Entities.ActivityLogStaffEntity", "ActivityLogStaff")
+                        .WithMany()
+                        .HasForeignKey("ActivityLogStaffId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_log_staff_attendances_activity_log_staff_activity_");
+
+                    b.Navigation("ActivityLogSession");
+
+                    b.Navigation("ActivityLogStaff");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogStaffEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.ActivityLogEntity", "ActivityLog")
+                        .WithMany()
+                        .HasForeignKey("ActivityLogId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_log_staff_activity_logs_activity_log_id");
+
+                    b.HasOne("SBRS.Domain.Entities.StaffEntity", "Staff")
+                        .WithMany()
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_log_staff_staff_staff_id");
+
+                    b.Navigation("ActivityLog");
+
+                    b.Navigation("Staff");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogSubscriberEntity", b =>
