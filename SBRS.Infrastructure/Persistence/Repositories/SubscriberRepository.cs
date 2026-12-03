@@ -14,6 +14,12 @@ public class SubscriberRepository(AppDbContext db) : ISubscriberRepository
         db.Subscribers.Include(s => s.ActivityLog)
             .FirstOrDefaultAsync(s => s.Id == id && s.ActivityLog.FacilityId == facilityId, ct);
 
+    public async Task<IReadOnlyList<SubscriberEntity>> GetByIdsAsync(
+        IReadOnlyCollection<Guid> ids, CancellationToken ct) =>
+        await db.Subscribers.AsNoTracking()
+            .Where(s => ids.Contains(s.Id))
+            .ToListAsync(ct);
+
     public async Task<(IReadOnlyList<SubscriberEntity> Items, int TotalCount)> GetPagedByActivityLogAsync(
         Guid activityLogId, Guid facilityId, int page, int pageSize, CancellationToken ct)
     {

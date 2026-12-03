@@ -651,6 +651,54 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("activities", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogAttendanceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<bool>("IsAttended")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_attended");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("session_id");
+
+                    b.Property<Guid>("SubscriberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("subscriber_id");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activity_log_attendances");
+
+                    b.HasIndex("SubscriberId")
+                        .HasDatabaseName("ix_activity_log_attendances_subscriber_id");
+
+                    b.HasIndex("SessionId", "SubscriberId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activity_log_attendances_session_id_subscriber_id");
+
+                    b.ToTable("activity_log_attendances", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3467,6 +3515,27 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_activities_activity_categories_activity_category_id");
 
                     b.Navigation("ActivityCategory");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogAttendanceEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.SessionEntity", "Session")
+                        .WithMany()
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_log_attendances_sessions_session_id");
+
+                    b.HasOne("SBRS.Domain.Entities.SubscriberEntity", "Subscriber")
+                        .WithMany()
+                        .HasForeignKey("SubscriberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_log_attendances_subscribers_subscriber_id");
+
+                    b.Navigation("Session");
+
+                    b.Navigation("Subscriber");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogEntity", b =>

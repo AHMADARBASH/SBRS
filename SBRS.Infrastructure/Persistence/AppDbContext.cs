@@ -68,6 +68,7 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<ActivityLogEntity> ActivityLogs => Set<ActivityLogEntity>();
         public DbSet<SubscriberEntity> Subscribers => Set<SubscriberEntity>();
         public DbSet<SessionEntity> Sessions => Set<SessionEntity>();
+        public DbSet<ActivityLogAttendanceEntity> ActivityLogAttendances => Set<ActivityLogAttendanceEntity>();
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -73,6 +73,7 @@ services.AddScoped<IFacilityCategoryRepository, FacilityCategoryRepository>();
         services.AddScoped<IActivityLogRepository, ActivityLogRepository>();
         services.AddScoped<ISubscriberRepository, SubscriberRepository>();
         services.AddScoped<ISessionRepository, SessionRepository>();
+        services.AddScoped<IActivityLogAttendanceRepository, ActivityLogAttendanceRepository>();
         services.AddScoped<INationalityRepository, NationalityRepository>();
         services.AddScoped<IIdentityTypeRepository, IdentityTypeRepository>();
         services.AddScoped<IAccommodationTypeRepository, AccommodationTypeRepository>();

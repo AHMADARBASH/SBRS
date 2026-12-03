@@ -19,7 +19,9 @@ public sealed class DeleteSubscriberCommandValidator : AbstractValidator<DeleteS
 }
 
 public sealed class DeleteSubscriberCommandHandler(
-    ISubscriberRepository subscribers, IUnitOfWork uow)
+    ISubscriberRepository subscribers,
+    IActivityLogAttendanceRepository attendances,
+    IUnitOfWork uow)
     : IRequestHandler<DeleteSubscriberCommand>
 {
     public async Task Handle(DeleteSubscriberCommand c, CancellationToken ct)
@@ -29,6 +31,10 @@ public sealed class DeleteSubscriberCommandHandler(
 
         if (entity.ActivityLog.IsCompleted)
             throw new DomainException("Subscribers cannot be removed from a completed activity log.");
+
+        // the subscriber row is physically deleted and the attendance FK is Restrict,
+        // so its attendance rows are removed in the same SaveChanges
+        await attendances.RemoveBySubscriberIdAsync(entity.Id, ct);
 
         subscribers.Remove(entity);
         await uow.SaveChangesAsync(ct);
