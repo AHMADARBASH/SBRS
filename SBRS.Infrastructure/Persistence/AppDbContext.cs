@@ -65,6 +65,7 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<SectorEntity> Sectors => Set<SectorEntity>();
         public DbSet<ActivityCategoryEntity> ActivityCategories => Set<ActivityCategoryEntity>();
         public DbSet<ActivityEntity> Activities => Set<ActivityEntity>();
+        public DbSet<ActivityLogEntity> ActivityLogs => Set<ActivityLogEntity>();
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

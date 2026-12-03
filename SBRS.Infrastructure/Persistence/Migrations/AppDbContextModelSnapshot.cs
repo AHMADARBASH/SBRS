@@ -651,6 +651,69 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("activities", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("Details")
+                        .HasColumnType("text")
+                        .HasColumnName("details");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date")
+                        .HasColumnName("end_date");
+
+                    b.Property<Guid>("FacilityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("facility_id");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_completed");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("start_date");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activity_logs");
+
+                    b.HasIndex("ActivityId")
+                        .HasDatabaseName("ix_activity_logs_activity_id");
+
+                    b.HasIndex("FacilityId")
+                        .HasDatabaseName("ix_activity_logs_facility_id");
+
+                    b.ToTable("activity_logs", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.AddressEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3306,6 +3369,27 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_activities_activity_categories_activity_category_id");
 
                     b.Navigation("ActivityCategory");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.ActivityLogEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.ActivityEntity", "Activity")
+                        .WithMany()
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_logs_activities_activity_id");
+
+                    b.HasOne("SBRS.Domain.Entities.FacilityEntity", "Facility")
+                        .WithMany()
+                        .HasForeignKey("FacilityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_logs_facilities_facility_id");
+
+                    b.Navigation("Activity");
+
+                    b.Navigation("Facility");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.AddressEntity", b =>
