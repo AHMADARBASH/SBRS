@@ -46,6 +46,14 @@ public class StaffEntity : BaseEntity
         IsActive = false;
     }
 
+    public void Activate()
+    {
+        if (IsActive)
+            throw new DomainException("The staff member is already active.");
+
+        IsActive = true;
+    }
+
     private void Set(string firstName, string lastName, string? phoneNumber, DateOnly? birthDate)
     {
         if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))

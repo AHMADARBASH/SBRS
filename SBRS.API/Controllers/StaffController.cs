@@ -54,4 +54,12 @@ public class StaffController(ISender sender, ICurrentUser currentUser) : Control
         await sender.Send(new DeleteStaffCommand(id, FacilityId), ct);
         return NoContent();
     }
+
+    [Authorize(Policy = Policies.ManageStaff)]
+    [HttpPut("{id:guid}/activate")]
+    public async Task<IActionResult> Activate(Guid id, CancellationToken ct)
+    {
+        await sender.Send(new ActivateStaffCommand(id, FacilityId), ct);
+        return NoContent();
+    }
 }
