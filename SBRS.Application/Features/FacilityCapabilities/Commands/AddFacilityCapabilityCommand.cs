@@ -8,7 +8,7 @@ using SBRS.Domain.Interfaces;
 
 namespace SBRS.Application.Features.FacilityCapabilities.Commands;
 
-public sealed record AddFacilityCapabilityCommand(string ArName, string EnName)
+public sealed record AddFacilityCapabilityCommand(string ArName, string EnName, string Code)
     : IRequest<FacilityCapabilityDto>;
 
 public sealed class AddFacilityCapabilityCommandValidator : AbstractValidator<AddFacilityCapabilityCommand>
@@ -17,6 +17,7 @@ public sealed class AddFacilityCapabilityCommandValidator : AbstractValidator<Ad
     {
         RuleFor(x => x.ArName).NotEmpty().MaximumLength(200);
         RuleFor(x => x.EnName).NotEmpty().MaximumLength(200);
+        RuleFor(x => x.Code).NotEmpty().MaximumLength(50);
     }
 }
 
@@ -28,6 +29,7 @@ public sealed class AddFacilityCapabilityCommandHandler(
     {
         var arName = c.ArName.Trim();
         var enName = c.EnName.Trim();
+        var code = c.Code.Trim();
 
         if (await capabilities.ArNameExistsAsync(arName, null, ct))
             throw new ConflictException($"Facility capability '{arName}' already exists.");
@@ -35,7 +37,10 @@ public sealed class AddFacilityCapabilityCommandHandler(
         if (await capabilities.EnNameExistsAsync(enName, null, ct))
             throw new ConflictException($"Facility capability '{enName}' already exists.");
 
-        var capability = new FacilityCapabilityEntity(arName, enName);
+        if (await capabilities.CodeExistsAsync(code, null, ct))
+            throw new ConflictException($"Facility capability code '{code}' already exists.");
+
+        var capability = new FacilityCapabilityEntity(arName, enName, code);
         await capabilities.AddAsync(capability, ct);
         await uow.SaveChangesAsync(ct);
 

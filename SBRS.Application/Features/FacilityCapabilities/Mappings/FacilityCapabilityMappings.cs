@@ -6,5 +6,5 @@ namespace SBRS.Application.Features.FacilityCapabilities.Mappings;
 public static class FacilityCapabilityMappings
 {
     public static FacilityCapabilityDto ToDto(this FacilityCapabilityEntity c) =>
-        new(c.Id, c.ArName, c.EnName);
+        new(c.Id, c.ArName, c.EnName, c.Code);
 }

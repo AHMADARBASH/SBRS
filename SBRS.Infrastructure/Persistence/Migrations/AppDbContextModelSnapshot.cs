@@ -2524,6 +2524,12 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("ar_name");
 
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -2552,6 +2558,10 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.HasIndex("ArName")
                         .IsUnique()
                         .HasDatabaseName("ix_facility_capabilities_ar_name");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_facility_capabilities_code");
 
                     b.HasIndex("EnName")
                         .IsUnique()

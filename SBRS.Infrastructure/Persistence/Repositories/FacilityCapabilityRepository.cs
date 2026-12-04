@@ -23,6 +23,10 @@ public class FacilityCapabilityRepository(AppDbContext db) : IFacilityCapability
         db.FacilityCapabilities.AnyAsync(
             c => c.EnName == enName && (excludeId == null || c.Id != excludeId), ct);
 
+    public Task<bool> CodeExistsAsync(string code, Guid? excludeId, CancellationToken ct) =>
+        db.FacilityCapabilities.AnyAsync(
+            c => c.Code == code && (excludeId == null || c.Id != excludeId), ct);
+
     public async Task<bool> AllExistAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct)
     {
         var distinctIds = ids.Distinct().ToList();

@@ -28,7 +28,7 @@ public class FacilityCapabilitiesController(ISender sender) : ControllerBase
     public async Task<ActionResult<FacilityCapabilityDto>> Add(
         AddFacilityCapabilityRequest r, CancellationToken ct)
     {
-        var capability = await sender.Send(new AddFacilityCapabilityCommand(r.ArName, r.EnName), ct);
+        var capability = await sender.Send(new AddFacilityCapabilityCommand(r.ArName, r.EnName, r.Code), ct);
         return StatusCode(StatusCodes.Status201Created, capability);
     }
 
@@ -36,5 +36,5 @@ public class FacilityCapabilitiesController(ISender sender) : ControllerBase
     [HttpPut("Update")]
     public async Task<ActionResult<FacilityCapabilityDto>> Update(
         UpdateFacilityCapabilityRequest r, CancellationToken ct) =>
-        Ok(await sender.Send(new UpdateFacilityCapabilityCommand(r.Id, r.ArName, r.EnName), ct));
+        Ok(await sender.Send(new UpdateFacilityCapabilityCommand(r.Id, r.ArName, r.EnName, r.Code), ct));
 }

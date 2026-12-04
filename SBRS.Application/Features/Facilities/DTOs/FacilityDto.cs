@@ -1,4 +1,5 @@
 ﻿using SBRS.Application.Common.DTOs;
+using SBRS.Application.Features.FacilityCapabilities.DTOs;
 using SBRS.Application.Features.FacilityCategories.DTOs;
 
 namespace SBRS.Application.Features.Facilities.DTOs;
@@ -18,4 +19,5 @@ public record FacilityDto(
     BranchSummaryDto Branch,
     AreaSummaryDto Area,
     FacilityTypeSummaryDto Type,
-    FacilityCategoryDto FacilityCategory);
+    FacilityCategoryDto FacilityCategory,
+    IReadOnlyList<FacilityCapabilityDto> Capabilities);

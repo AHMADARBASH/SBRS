@@ -8,8 +8,8 @@ public interface IFacilityRepository
 
     /// <summary>
     /// Same scope as <see cref="GetByIdAsync"/> but loads the branch, area, type, facility category and
-    /// sector (through the facility category) navigations (read-only) so responses can embed
-    /// the full references.
+    /// sector, capabilities and their links (through the facility category) navigations (read-only)
+    /// so responses can embed the full references.
     /// </summary>
     Task<FacilityEntity?> GetByIdWithDetailsAsync(Guid id, CancellationToken ct = default);
 
