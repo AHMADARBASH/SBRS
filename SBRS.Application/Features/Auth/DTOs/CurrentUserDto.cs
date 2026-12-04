@@ -1,4 +1,5 @@
 using SBRS.Application.Common.DTOs;
+using SBRS.Application.Features.Facilities.DTOs;
 
 namespace SBRS.Application.Features.Auth.DTOs;
 
@@ -20,20 +21,4 @@ public sealed record CurrentUserDto(
     Guid? BranchId,
     Guid? FacilityId,
     OrganizationSummaryDto? Organization,
-    CurrentFacilityDto? Facility);
-
-/// <summary>
-/// The caller's facility with its type, facility category (and the sector derived through it)
-/// and branch nested. <c>Facility.Type.Code</c> is the stable routing key for the client
-/// (facility_types.code); the facility category is the facility's parent and the sector is read through it.
-/// </summary>
-public sealed record CurrentFacilityDto(
-    Guid Id,
-    string ArName,
-    string EnName,
-    string Code,
-    bool IsActive,
-    FacilityTypeSummaryDto Type,
-    FacilityCategorySummaryDto FacilityCategory,
-    SectorSummaryDto Sector,
-    BranchSummaryDto Branch);
+    FacilityDto? Facility);

@@ -1,4 +1,5 @@
 ﻿using SBRS.Application.Common.DTOs;
+using SBRS.Application.Features.Facilities.DTOs;
 
 namespace SBRS.Application.Features.Auth.DTOs;
 
@@ -21,4 +22,4 @@ public record LoginResultDto(
     Guid? BranchId,
     Guid? FacilityId,
     OrganizationSummaryDto? Organization,
-    CurrentFacilityDto? Facility);
+    FacilityDto? Facility);
