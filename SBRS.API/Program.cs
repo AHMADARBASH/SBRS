@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using SBRS;
 using SBRS.Infrastructure.Persistence;
 using SBRS.Infrastructure.Persistence.Seed;
+using SBRS.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -88,6 +89,8 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
 });
+
+app.UseMiddleware<RequestBodyBufferingMiddleware>();
 
 app.UseExceptionHandler();
 
