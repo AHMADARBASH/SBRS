@@ -40,10 +40,15 @@ public sealed class DeleteActivityLogSessionCommandHandler(
         var latest = await sessions.GetLatestActiveDateAsync(activityLog.Id, null, ct);
         var latestRemaining = await sessions.GetLatestActiveDateAsync(activityLog.Id, entity.Id, ct);
 
+        var activeSessions = await sessions.GetActiveByActivityLogAsync(activityLog.Id, ct);
         entity.Delete();
 
         if (latest == entity.Date && latestRemaining is { } remaining)
             activityLog.SetEndDate(remaining);
+
+        // deleting an incomplete session may leave only completed ones → complete the log
+        if (!activityLog.IsCompleted && activeSessions.Where(s => s.IsActive).All(s => s.IsCompleted))
+            activityLog.Complete();
 
         await uow.SaveChangesAsync(ct);
     }

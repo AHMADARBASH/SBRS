@@ -68,6 +68,12 @@ public class ActivityLogEntity : BaseEntity
         IsActive = false;
     }
 
+    // Completion is one-way; the system alone decides when a log becomes completed.
+    public void Complete() => IsCompleted = true;
+
+    // One-day logs are completed from creation, so completion must not lock participants/attendance for them.
+    public bool CanParticipantsChange(bool isOneDay) => IsActive && (!IsCompleted || isOneDay);
+
     private void Set(DateOnly startDate, DateOnly endDate, bool isCompleted, string? details)
     {
         if (startDate == default) throw new DomainException("Start date is required.");

@@ -31,6 +31,12 @@ public class ActivityLogSessionRepository(AppDbContext db) : IActivityLogSession
     public Task<int> CountActiveAsync(Guid activityLogId, CancellationToken ct) =>
         db.ActivityLogSessions.CountAsync(s => s.ActivityLogId == activityLogId && s.IsActive, ct);
 
+    public async Task<IReadOnlyList<ActivityLogSessionEntity>> GetActiveByActivityLogAsync(
+        Guid activityLogId, CancellationToken ct) =>
+        await db.ActivityLogSessions
+            .Where(s => s.ActivityLogId == activityLogId && s.IsActive)
+            .ToListAsync(ct);
+
     public async Task<DateOnly?> GetLatestActiveDateAsync(
         Guid activityLogId, Guid? excludeId, CancellationToken ct) =>
         await db.ActivityLogSessions

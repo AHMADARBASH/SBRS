@@ -15,6 +15,8 @@ public class ActivityLogSubscriberRepository(AppDbContext db) : IActivityLogSubs
     public Task<ActivityLogSubscriberEntity?> GetByIdTrackedAsync(
         Guid id, Guid facilityId, CancellationToken ct) =>
         db.ActivityLogSubscribers.Include(s => s.ActivityLog)
+            .ThenInclude(l => l.Activity)
+                .ThenInclude(a => a.ActivityCategory)
             .FirstOrDefaultAsync(s => s.Id == id && s.ActivityLog.FacilityId == facilityId, ct);
 
     public async Task<IReadOnlyList<ActivityLogSubscriberEntity>> GetByIdsAsync(

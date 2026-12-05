@@ -30,9 +30,10 @@ public sealed class DeleteActivityLogSubscriberCommandHandler(
                      ?? throw new NotFoundException(
                          nameof(ActivityLogSubscriberEntity), c.Id);
 
-        if (entity.ActivityLog.IsCompleted)
+        if (!entity.ActivityLog.CanParticipantsChange(
+                entity.ActivityLog.Activity.ActivityCategory.IsOneDay))
             throw new DomainException(
-                "Activity log subscribers cannot be removed from a completed activity log.");
+                "Activity log subscribers cannot be removed from an inactive or completed activity log.");
 
         if (!entity.IsActive)
             throw new ConflictException(

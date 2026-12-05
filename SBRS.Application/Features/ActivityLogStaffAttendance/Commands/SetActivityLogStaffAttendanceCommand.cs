@@ -58,8 +58,8 @@ public sealed class SetActivityLogStaffAttendanceCommandHandler(
         if (!activityLog.IsActive)
             throw new DomainException("The activity log is inactive.");
 
-        if (activityLog.IsCompleted)
-            throw new DomainException("The activity log is completed.");
+        if (!activityLog.CanParticipantsChange(activityLog.Activity.ActivityCategory.IsOneDay))
+            throw new DomainException("The activity log is inactive or completed.");
 
         if (session.Date > VisitsDate.Today)
             throw new DomainException("Attendance cannot be recorded for a future session.");

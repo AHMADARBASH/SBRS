@@ -39,7 +39,7 @@ public class ActivityLogsController(ISender sender, ICurrentUser currentUser) : 
     {
         var dto = await sender.Send(new AddActivityLogCommand(
             FacilityId, body.ActivityId, body.StartDate, body.EndDate,
-            body.IsCompleted, body.Details, body.DaysOfWeek), ct);
+            body.Details, body.DaysOfWeek), ct);
         return StatusCode(StatusCodes.Status201Created, dto);
     }
 
@@ -48,7 +48,7 @@ public class ActivityLogsController(ISender sender, ICurrentUser currentUser) : 
     public async Task<ActionResult<ActivityLogDto>> Update(
         Guid id, UpdateActivityLogRequest body, CancellationToken ct) =>
         Ok(await sender.Send(new UpdateActivityLogCommand(
-            id, FacilityId, body.StartDate, body.EndDate, body.IsCompleted, body.Details), ct));
+            id, FacilityId, body.StartDate, body.EndDate, body.Details), ct));
 
     [Authorize(Policy = Policies.ManageActivityLogs)]
     [HttpDelete("Delete/{id:guid}")]

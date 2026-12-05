@@ -14,6 +14,8 @@ public class ActivityLogStaffRepository(AppDbContext db) : IActivityLogStaffRepo
     public Task<ActivityLogStaffEntity?> GetByIdTrackedAsync(
         Guid id, Guid facilityId, CancellationToken ct) =>
         db.ActivityLogStaff.Include(s => s.ActivityLog)
+            .ThenInclude(l => l.Activity)
+                .ThenInclude(a => a.ActivityCategory)
             .FirstOrDefaultAsync(s => s.Id == id && s.ActivityLog.FacilityId == facilityId, ct);
 
     public async Task<IReadOnlyList<ActivityLogStaffEntity>> GetByIdsAsync(

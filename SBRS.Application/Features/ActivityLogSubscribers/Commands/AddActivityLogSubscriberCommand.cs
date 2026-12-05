@@ -44,7 +44,7 @@ public sealed class AddActivityLogSubscriberCommandHandler(
         if (!activityLog.IsActive)
             throw new DomainException("The activity log is inactive.");
 
-        if (activityLog.IsCompleted)
+        if (!activityLog.CanParticipantsChange(activityLog.Activity.ActivityCategory.IsOneDay))
             throw new DomainException("The activity log is completed.");
 
         // same eligibility rule as visits: exists, active, not merged away, enrolled at the facility

@@ -14,7 +14,6 @@ public sealed record UpdateActivityLogCommand(
     Guid FacilityId,
     DateOnly StartDate,
     DateOnly EndDate,
-    bool IsCompleted,
     string? Details) : IRequest<ActivityLogDto>;
 
 public sealed class UpdateActivityLogCommandValidator : AbstractValidator<UpdateActivityLogCommand>
@@ -46,7 +45,7 @@ public sealed class UpdateActivityLogCommandHandler(
                 entity.Id, c.StartDate, c.EndDate, ct))
             throw new DomainException("The activity log dates cannot exclude existing sessions.");
 
-        entity.Update(c.StartDate, c.EndDate, c.IsCompleted, c.Details);
+        entity.Update(c.StartDate, c.EndDate, entity.IsCompleted, c.Details);
         await uow.SaveChangesAsync(ct);
 
         var updated = await activityLogs.GetByIdAsync(entity.Id, c.FacilityId, ct)

@@ -40,7 +40,13 @@ public sealed class CompleteActivityLogSessionCommandHandler(
         if (entity.Date > VisitsDate.Today)
             throw new DomainException("A future session cannot be completed.");
 
+        var activeSessions = await sessions.GetActiveByActivityLogAsync(entity.ActivityLogId, ct);
         entity.Complete(c.Note);
+
+        // completing the last active session completes the log as well (one-way)
+        if (!entity.ActivityLog.IsCompleted && activeSessions.All(s => s.IsCompleted))
+            entity.ActivityLog.Complete();
+
         await uow.SaveChangesAsync(ct);
 
         var updated = await sessions.GetByIdAsync(entity.Id, c.FacilityId, ct)

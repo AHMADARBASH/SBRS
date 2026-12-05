@@ -40,7 +40,7 @@ public sealed class AddActivityLogStaffCommandHandler(
         if (!activityLog.IsActive)
             throw new DomainException("The activity log is inactive.");
 
-        if (activityLog.IsCompleted)
+        if (!activityLog.CanParticipantsChange(activityLog.Activity.ActivityCategory.IsOneDay))
             throw new DomainException("The activity log is completed.");
 
         var staffMember = await staff.GetByIdAsync(c.StaffId, c.FacilityId, ct)

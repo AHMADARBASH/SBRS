@@ -11,6 +11,8 @@ public interface IActivityLogSessionRepository
     Task<bool> ExistsActiveOnDateAsync(
         Guid activityLogId, DateOnly date, Guid? excludeId, CancellationToken ct);
     Task<int> CountActiveAsync(Guid activityLogId, CancellationToken ct);
+    Task<IReadOnlyList<ActivityLogSessionEntity>> GetActiveByActivityLogAsync(
+        Guid activityLogId, CancellationToken ct);
     Task<DateOnly?> GetLatestActiveDateAsync(Guid activityLogId, Guid? excludeId, CancellationToken ct);
     Task<bool> HasActiveActivityLogSessionsOutsideRangeAsync(
         Guid activityLogId, DateOnly startDate, DateOnly endDate, CancellationToken ct);

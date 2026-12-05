@@ -28,9 +28,10 @@ public sealed class DeleteActivityLogStaffCommandHandler(
         var entity = await activityLogStaff.GetByIdTrackedAsync(c.Id, c.FacilityId, ct)
                      ?? throw new NotFoundException(nameof(ActivityLogStaffEntity), c.Id);
 
-        if (entity.ActivityLog.IsCompleted)
+        if (!entity.ActivityLog.CanParticipantsChange(
+                entity.ActivityLog.Activity.ActivityCategory.IsOneDay))
             throw new DomainException(
-                "Activity log staff cannot be removed from a completed activity log.");
+                "Activity log staff cannot be removed from an inactive or completed activity log.");
 
         if (!entity.IsActive)
             throw new ConflictException(

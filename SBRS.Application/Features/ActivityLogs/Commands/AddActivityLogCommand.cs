@@ -14,7 +14,6 @@ public sealed record AddActivityLogCommand(
     Guid ActivityId,
     DateOnly StartDate,
     DateOnly EndDate,
-    bool IsCompleted,
     string? Details,
     IReadOnlyList<int>? DaysOfWeek) : IRequest<ActivityLogDto>;
 
@@ -54,13 +53,16 @@ public sealed class AddActivityLogCommandHandler(
         if (activity.ActivityCategory.FacilityCategory.SectorId != facility.FacilityCategory.SectorId)
             throw new DomainException("The selected activity belongs to a different sector than the facility.");
 
+        var isOneDay = activity.ActivityCategory.IsOneDay;
+        // one-day logs are completed from creation; the system alone decides IsCompleted
         var entity = new ActivityLogEntity(
-            c.ActivityId, c.FacilityId, c.StartDate, c.EndDate, c.IsCompleted, c.Details);
+            c.ActivityId, c.FacilityId, c.StartDate, c.EndDate, isOneDay, c.Details);
 
         // stage the log first so its Id is assigned, then generate and stage all sessions together
         await activityLogs.AddAsync(entity, ct);
-        var generated = entity.GenerateActivityLogSessions(
-            c.DaysOfWeek, activity.ActivityCategory.IsOneDay);
+        var generated = entity.GenerateActivityLogSessions(c.DaysOfWeek, isOneDay);
+        if (isOneDay)
+            foreach (var session in generated) session.Complete(null);   // no future-session rule on creation
         await sessions.AddRangeAsync(generated, ct);
         await uow.SaveChangesAsync(ct);
 
