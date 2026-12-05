@@ -9,7 +9,8 @@ using SBRS.Domain.Interfaces;
 
 namespace SBRS.Application.Features.ActivityLogStaff.Queries;
 
-public sealed record GetActivityLogStaffQuery(Guid FacilityId, Guid ActivityLogId, int Page)
+public sealed record GetActivityLogStaffQuery(
+    Guid FacilityId, Guid ActivityLogId, int Page, bool IncludeInactive = false)
     : IRequest<PagedResult<ActivityLogStaffDto>>;
 
 public sealed class GetActivityLogStaffQueryValidator
@@ -37,7 +38,7 @@ public sealed class GetActivityLogStaffQueryHandler(
             ?? throw new NotFoundException(nameof(ActivityLogEntity), q.ActivityLogId);
 
         var (items, totalCount) = await activityLogStaff.GetPagedByActivityLogAsync(
-            q.ActivityLogId, q.FacilityId, q.Page, PageSize, ct);
+            q.ActivityLogId, q.FacilityId, q.Page, PageSize, q.IncludeInactive, ct);
 
         return new PagedResult<ActivityLogStaffDto>(
             items.Select(s => s.ToDto()).ToList(), q.Page, PageSize, totalCount);

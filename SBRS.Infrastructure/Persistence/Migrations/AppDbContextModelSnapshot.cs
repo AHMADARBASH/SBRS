@@ -883,6 +883,12 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("created_by");
 
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("is_active");
+
                     b.Property<Guid>("StaffId")
                         .HasColumnType("uuid")
                         .HasColumnName("staff_id");
@@ -903,7 +909,8 @@ namespace SBRS.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ActivityLogId", "StaffId")
                         .IsUnique()
-                        .HasDatabaseName("ix_activity_log_staff_activity_log_id_staff_id");
+                        .HasDatabaseName("ix_activity_log_staff_activity_log_id_staff_id")
+                        .HasFilter("is_active = true");
 
                     b.ToTable("activity_log_staff", (string)null);
                 });
@@ -931,6 +938,12 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("created_by");
 
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("is_active");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -947,7 +960,8 @@ namespace SBRS.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("BeneficiaryId", "ActivityLogId")
                         .IsUnique()
-                        .HasDatabaseName("ix_activity_log_subscribers_beneficiary_id_activity_log_id");
+                        .HasDatabaseName("ix_activity_log_subscribers_beneficiary_id_activity_log_id")
+                        .HasFilter("is_active = true");
 
                     b.ToTable("activity_log_subscribers", (string)null);
                 });

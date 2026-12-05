@@ -233,10 +233,11 @@ public sealed class BeneficiaryMergeService(
     {
         var duplicateSubscribers = db.ActivityLogSubscribers.IgnoreQueryFilters()
             .Where(s => s.BeneficiaryId == duplicateId);
+        // Only active survivor subscriptions count as unique conflicts.
         var survivorSubscribers = db.ActivityLogSubscribers.IgnoreQueryFilters()
-            .Where(s => s.BeneficiaryId == survivorId);
+            .Where(s => s.BeneficiaryId == survivorId && s.IsActive);
 
-        // Logs the survivor is not subscribed to: the whole subscriber row (and its attendance) moves.
+        // Logs the survivor is not actively subscribed to: the whole subscriber row moves.
         await duplicateSubscribers
             .Where(s => !survivorSubscribers.Any(x => x.ActivityLogId == s.ActivityLogId))
             .ExecuteUpdateAsync(setters => setters
@@ -244,7 +245,8 @@ public sealed class BeneficiaryMergeService(
                 .SetProperty(s => s.UpdatedAt, now)
                 .SetProperty(s => s.UpdatedBy, reviewedBy), ct);
 
-        // The remaining duplicate subscribers are exactly the colliding logs.
+        // The remaining duplicate subscribers are exactly the colliding logs
+        // (the survivor has an active subscription there).
         var colliding = await duplicateSubscribers
             .Select(s => new { s.Id, s.ActivityLogId })
             .ToListAsync(ct);
@@ -268,14 +270,14 @@ public sealed class BeneficiaryMergeService(
                     .SetProperty(a => a.UpdatedAt, now)
                     .SetProperty(a => a.UpdatedBy, reviewedBy), ct);
 
-            // The rest collide (same session) and are removed before their subscriber row.
-            await db.ActivityLogAttendances.IgnoreQueryFilters()
-                .Where(a => a.ActivityLogSubscriberId == duplicateSubscriber.Id)
-                .ExecuteDeleteAsync(ct);
-
+            // Deactivate the duplicate subscriber instead of deleting it.
+            // Its attendance rows stay for history; non-colliding sessions were re-pointed above.
             await db.ActivityLogSubscribers.IgnoreQueryFilters()
                 .Where(s => s.Id == duplicateSubscriber.Id)
-                .ExecuteDeleteAsync(ct);
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(s => s.IsActive, false)
+                    .SetProperty(s => s.UpdatedAt, now)
+                    .SetProperty(s => s.UpdatedBy, reviewedBy), ct);
         }
     }
 

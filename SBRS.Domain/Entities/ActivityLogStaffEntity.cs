@@ -18,7 +18,16 @@ public class ActivityLogStaffEntity : BaseEntity
 
     public Guid ActivityLogId { get; private set; }            // immutable
     public Guid StaffId { get; private set; }                  // immutable
+    public bool IsActive { get; private set; } = true;
 
     public StaffEntity Staff { get; private set; } = default!;
     public ActivityLogEntity ActivityLog { get; private set; } = default!;
+
+    public void Deactivate()
+    {
+        if (!IsActive)
+            throw new DomainException("The activity log staff is already inactive.");
+
+        IsActive = false;
+    }
 }

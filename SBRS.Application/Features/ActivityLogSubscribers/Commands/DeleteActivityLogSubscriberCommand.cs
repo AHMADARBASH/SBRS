@@ -21,7 +21,6 @@ public sealed class DeleteActivityLogSubscriberCommandValidator
 
 public sealed class DeleteActivityLogSubscriberCommandHandler(
     IActivityLogSubscriberRepository activityLogSubscribers,
-    IActivityLogAttendanceRepository attendances,
     IUnitOfWork uow)
     : IRequestHandler<DeleteActivityLogSubscriberCommand>
 {
@@ -35,11 +34,11 @@ public sealed class DeleteActivityLogSubscriberCommandHandler(
             throw new DomainException(
                 "Activity log subscribers cannot be removed from a completed activity log.");
 
-        // the subscriber row is physically deleted and the attendance FK is Restrict,
-        // so its attendance rows are removed in the same SaveChanges
-        await attendances.RemoveByActivityLogSubscriberIdAsync(entity.Id, ct);
+        if (!entity.IsActive)
+            throw new ConflictException(
+                "The activity log subscriber is already inactive.");
 
-        activityLogSubscribers.Remove(entity);
+        entity.Deactivate();
         await uow.SaveChangesAsync(ct);
     }
 }

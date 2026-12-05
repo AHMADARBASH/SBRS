@@ -18,7 +18,16 @@ public class ActivityLogSubscriberEntity : BaseEntity
 
     public Guid BeneficiaryId { get; private set; }            // immutable
     public Guid ActivityLogId { get; private set; }            // immutable
+    public bool IsActive { get; private set; } = true;
 
     public BeneficiaryEntity Beneficiary { get; private set; } = default!;
     public ActivityLogEntity ActivityLog { get; private set; } = default!;
+
+    public void Deactivate()
+    {
+        if (!IsActive)
+            throw new DomainException("The activity log subscriber is already inactive.");
+
+        IsActive = false;
+    }
 }

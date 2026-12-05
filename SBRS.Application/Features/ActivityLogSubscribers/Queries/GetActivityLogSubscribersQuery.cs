@@ -9,7 +9,7 @@ using SBRS.Domain.Interfaces;
 namespace SBRS.Application.Features.ActivityLogSubscribers.Queries;
 
 public sealed record GetActivityLogSubscribersQuery(
-    Guid FacilityId, Guid ActivityLogId, int Page)
+    Guid FacilityId, Guid ActivityLogId, int Page, bool IncludeInactive = false)
     : IRequest<PagedResult<ActivityLogSubscriberDto>>;
 
 public sealed class GetActivityLogSubscribersQueryValidator
@@ -39,7 +39,7 @@ public sealed class GetActivityLogSubscribersQueryHandler(
             ?? throw new NotFoundException(nameof(ActivityLogEntity), q.ActivityLogId);
 
         var (items, totalCount) = await activityLogSubscribers.GetPagedByActivityLogAsync(
-            q.ActivityLogId, q.FacilityId, q.Page, PageSize, ct);
+            q.ActivityLogId, q.FacilityId, q.Page, PageSize, q.IncludeInactive, ct);
 
         var dtos = await ActivityLogSubscriberDtoBuilder.BuildAsync(
             items, identities, geography, ct);

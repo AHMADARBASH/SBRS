@@ -17,5 +17,4 @@ public interface IActivityLogStaffAttendanceRepository
             CancellationToken ct);
     Task AddRangeAsync(
         IReadOnlyList<ActivityLogStaffAttendanceEntity> rows, CancellationToken ct);
-    Task RemoveByActivityLogStaffIdAsync(Guid activityLogStaffId, CancellationToken ct);
 }

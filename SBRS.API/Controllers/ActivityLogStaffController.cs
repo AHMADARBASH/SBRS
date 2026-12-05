@@ -37,9 +37,10 @@ public class ActivityLogStaffController(ISender sender, ICurrentUser currentUser
     [Authorize(Policy = Policies.ManageActivityLogStaff)]
     [HttpGet("GetAll")]
     public async Task<ActionResult<PagedResult<ActivityLogStaffDto>>> GetAll(
-        [FromQuery] Guid activityLogId, [FromQuery] int page = 1, CancellationToken ct = default) =>
+        [FromQuery] Guid activityLogId, [FromQuery] int page = 1,
+        [FromQuery] bool includeInactive = false, CancellationToken ct = default) =>
         Ok(await sender.Send(
-            new GetActivityLogStaffQuery(FacilityId, activityLogId, page), ct));
+            new GetActivityLogStaffQuery(FacilityId, activityLogId, page, includeInactive), ct));
 
     [Authorize(Policy = Policies.ManageActivityLogStaff)]
     [HttpDelete("Delete/{id:guid}")]

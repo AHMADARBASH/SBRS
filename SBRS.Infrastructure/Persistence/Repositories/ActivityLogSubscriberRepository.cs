@@ -9,7 +9,8 @@ public class ActivityLogSubscriberRepository(AppDbContext db) : IActivityLogSubs
     public Task<ActivityLogSubscriberEntity?> GetByIdAsync(
         Guid id, Guid facilityId, CancellationToken ct) =>
         WithDetails(db.ActivityLogSubscribers.AsNoTracking())
-            .FirstOrDefaultAsync(s => s.Id == id && s.ActivityLog.FacilityId == facilityId, ct);
+            .FirstOrDefaultAsync(
+                s => s.Id == id && s.ActivityLog.FacilityId == facilityId && s.IsActive, ct);
 
     public Task<ActivityLogSubscriberEntity?> GetByIdTrackedAsync(
         Guid id, Guid facilityId, CancellationToken ct) =>
@@ -24,10 +25,12 @@ public class ActivityLogSubscriberRepository(AppDbContext db) : IActivityLogSubs
 
     public async Task<(IReadOnlyList<ActivityLogSubscriberEntity> Items, int TotalCount)>
         GetPagedByActivityLogAsync(
-            Guid activityLogId, Guid facilityId, int page, int pageSize, CancellationToken ct)
+            Guid activityLogId, Guid facilityId, int page, int pageSize,
+            bool includeInactive = false, CancellationToken ct = default)
     {
         var query = WithDetails(db.ActivityLogSubscribers.AsNoTracking())
-            .Where(s => s.ActivityLogId == activityLogId && s.ActivityLog.FacilityId == facilityId);
+            .Where(s => s.ActivityLogId == activityLogId && s.ActivityLog.FacilityId == facilityId)
+            .Where(s => includeInactive || s.IsActive);
 
         var totalCount = await query.CountAsync(ct);
 
@@ -42,7 +45,7 @@ public class ActivityLogSubscriberRepository(AppDbContext db) : IActivityLogSubs
 
     public Task<bool> ExistsAsync(Guid beneficiaryId, Guid activityLogId, CancellationToken ct) =>
         db.ActivityLogSubscribers.AnyAsync(
-            s => s.BeneficiaryId == beneficiaryId && s.ActivityLogId == activityLogId, ct);
+            s => s.BeneficiaryId == beneficiaryId && s.ActivityLogId == activityLogId && s.IsActive, ct);
 
     public Task AddAsync(
         ActivityLogSubscriberEntity activityLogSubscriber, CancellationToken ct)
@@ -50,9 +53,6 @@ public class ActivityLogSubscriberRepository(AppDbContext db) : IActivityLogSubs
         db.ActivityLogSubscribers.Add(activityLogSubscriber);
         return Task.CompletedTask;
     }
-
-    public void Remove(ActivityLogSubscriberEntity activityLogSubscriber) =>
-        db.ActivityLogSubscribers.Remove(activityLogSubscriber);
 
     // the response nests the beneficiary and the full activity log (activity, category, sector, facility)
     private static IQueryable<ActivityLogSubscriberEntity> WithDetails(

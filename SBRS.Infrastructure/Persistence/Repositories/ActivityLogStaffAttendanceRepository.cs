@@ -48,16 +48,6 @@ public class ActivityLogStaffAttendanceRepository(AppDbContext db)
         return Task.CompletedTask;
     }
 
-    public async Task RemoveByActivityLogStaffIdAsync(
-        Guid activityLogStaffId, CancellationToken ct)
-    {
-        var rows = await db.ActivityLogStaffAttendances
-            .Where(a => a.ActivityLogStaffId == activityLogStaffId)
-            .ToListAsync(ct);
-
-        db.ActivityLogStaffAttendances.RemoveRange(rows);
-    }
-
     // the response nests the full session and the full activity log staff (each with its own activity log)
     private static IQueryable<ActivityLogStaffAttendanceEntity> WithDetails(
         IQueryable<ActivityLogStaffAttendanceEntity> query)

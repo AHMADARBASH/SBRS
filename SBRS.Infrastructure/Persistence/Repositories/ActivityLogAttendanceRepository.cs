@@ -46,16 +46,6 @@ public class ActivityLogAttendanceRepository(AppDbContext db) : IActivityLogAtte
         return Task.CompletedTask;
     }
 
-    public async Task RemoveByActivityLogSubscriberIdAsync(
-        Guid activityLogSubscriberId, CancellationToken ct)
-    {
-        var rows = await db.ActivityLogAttendances
-            .Where(a => a.ActivityLogSubscriberId == activityLogSubscriberId)
-            .ToListAsync(ct);
-
-        db.ActivityLogAttendances.RemoveRange(rows);
-    }
-
     // the response nests the full session and the full subscriber (each with its own activity log)
     private static IQueryable<ActivityLogAttendanceEntity> WithDetails(
         IQueryable<ActivityLogAttendanceEntity> query)

@@ -15,5 +15,4 @@ public interface IActivityLogAttendanceRepository
             Guid activityLogSessionId, IReadOnlyCollection<Guid> activityLogSubscriberIds,
             CancellationToken ct);
     Task AddRangeAsync(IReadOnlyList<ActivityLogAttendanceEntity> rows, CancellationToken ct);
-    Task RemoveByActivityLogSubscriberIdAsync(Guid activityLogSubscriberId, CancellationToken ct);
 }

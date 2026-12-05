@@ -13,6 +13,7 @@ public class ActivityLogSubscriberConfiguration
 
         builder.Property(x => x.BeneficiaryId).IsRequired();
         builder.Property(x => x.ActivityLogId).IsRequired();
+        builder.Property(x => x.IsActive).IsRequired().HasDefaultValue(true);
         builder.Property(x => x.CreatedAt).IsRequired();
 
         builder.HasOne(x => x.Beneficiary).WithMany()
@@ -23,6 +24,8 @@ public class ActivityLogSubscriberConfiguration
             .HasForeignKey(x => x.ActivityLogId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.BeneficiaryId, x.ActivityLogId }).IsUnique();
+        builder.HasIndex(x => new { x.BeneficiaryId, x.ActivityLogId })
+            .IsUnique()
+            .HasFilter("is_active = true");
     }
 }

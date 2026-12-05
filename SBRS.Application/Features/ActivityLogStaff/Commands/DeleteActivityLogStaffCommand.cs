@@ -21,7 +21,6 @@ public sealed class DeleteActivityLogStaffCommandValidator
 
 public sealed class DeleteActivityLogStaffCommandHandler(
     IActivityLogStaffRepository activityLogStaff,
-    IActivityLogStaffAttendanceRepository attendances,
     IUnitOfWork uow) : IRequestHandler<DeleteActivityLogStaffCommand>
 {
     public async Task Handle(DeleteActivityLogStaffCommand c, CancellationToken ct)
@@ -33,11 +32,11 @@ public sealed class DeleteActivityLogStaffCommandHandler(
             throw new DomainException(
                 "Activity log staff cannot be removed from a completed activity log.");
 
-        // the assignment is physically deleted and the attendance FK is Restrict,
-        // so its attendance rows are removed in the same SaveChanges
-        await attendances.RemoveByActivityLogStaffIdAsync(entity.Id, ct);
+        if (!entity.IsActive)
+            throw new ConflictException(
+                "The activity log staff is already inactive.");
 
-        activityLogStaff.Remove(entity);
+        entity.Deactivate();
         await uow.SaveChangesAsync(ct);
     }
 }

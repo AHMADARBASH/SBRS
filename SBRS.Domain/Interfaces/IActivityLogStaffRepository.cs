@@ -11,8 +11,8 @@ public interface IActivityLogStaffRepository
         IReadOnlyCollection<Guid> ids, CancellationToken ct);
     Task<(IReadOnlyList<ActivityLogStaffEntity> Items, int TotalCount)>
         GetPagedByActivityLogAsync(
-            Guid activityLogId, Guid facilityId, int page, int pageSize, CancellationToken ct);
+            Guid activityLogId, Guid facilityId, int page, int pageSize,
+            bool includeInactive = false, CancellationToken ct = default);
     Task<bool> ExistsAsync(Guid staffId, Guid activityLogId, CancellationToken ct);
     Task AddAsync(ActivityLogStaffEntity activityLogStaff, CancellationToken ct);
-    void Remove(ActivityLogStaffEntity activityLogStaff);
 }

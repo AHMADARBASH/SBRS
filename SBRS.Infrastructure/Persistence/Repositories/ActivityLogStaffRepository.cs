@@ -8,7 +8,8 @@ public class ActivityLogStaffRepository(AppDbContext db) : IActivityLogStaffRepo
 {
     public Task<ActivityLogStaffEntity?> GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct) =>
         WithDetails(db.ActivityLogStaff.AsNoTracking())
-            .FirstOrDefaultAsync(s => s.Id == id && s.ActivityLog.FacilityId == facilityId, ct);
+            .FirstOrDefaultAsync(
+                s => s.Id == id && s.ActivityLog.FacilityId == facilityId && s.IsActive, ct);
 
     public Task<ActivityLogStaffEntity?> GetByIdTrackedAsync(
         Guid id, Guid facilityId, CancellationToken ct) =>
@@ -23,10 +24,12 @@ public class ActivityLogStaffRepository(AppDbContext db) : IActivityLogStaffRepo
 
     public async Task<(IReadOnlyList<ActivityLogStaffEntity> Items, int TotalCount)>
         GetPagedByActivityLogAsync(
-            Guid activityLogId, Guid facilityId, int page, int pageSize, CancellationToken ct)
+            Guid activityLogId, Guid facilityId, int page, int pageSize,
+            bool includeInactive = false, CancellationToken ct = default)
     {
         var query = WithDetails(db.ActivityLogStaff.AsNoTracking())
-            .Where(s => s.ActivityLogId == activityLogId && s.ActivityLog.FacilityId == facilityId);
+            .Where(s => s.ActivityLogId == activityLogId && s.ActivityLog.FacilityId == facilityId)
+            .Where(s => includeInactive || s.IsActive);
 
         var totalCount = await query.CountAsync(ct);
 
@@ -41,16 +44,13 @@ public class ActivityLogStaffRepository(AppDbContext db) : IActivityLogStaffRepo
 
     public Task<bool> ExistsAsync(Guid staffId, Guid activityLogId, CancellationToken ct) =>
         db.ActivityLogStaff.AnyAsync(
-            s => s.StaffId == staffId && s.ActivityLogId == activityLogId, ct);
+            s => s.StaffId == staffId && s.ActivityLogId == activityLogId && s.IsActive, ct);
 
     public Task AddAsync(ActivityLogStaffEntity activityLogStaff, CancellationToken ct)
     {
         db.ActivityLogStaff.Add(activityLogStaff);
         return Task.CompletedTask;
     }
-
-    public void Remove(ActivityLogStaffEntity activityLogStaff) =>
-        db.ActivityLogStaff.Remove(activityLogStaff);
 
     // the response nests the full staff (staff type and facility) and the full activity log
     private static IQueryable<ActivityLogStaffEntity> WithDetails(

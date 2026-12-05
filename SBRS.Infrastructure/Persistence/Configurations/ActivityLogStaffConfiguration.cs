@@ -12,6 +12,7 @@ public class ActivityLogStaffConfiguration : IEntityTypeConfiguration<ActivityLo
 
         builder.Property(x => x.ActivityLogId).IsRequired();
         builder.Property(x => x.StaffId).IsRequired();
+        builder.Property(x => x.IsActive).IsRequired().HasDefaultValue(true);
         builder.Property(x => x.CreatedAt).IsRequired();
 
         builder.HasOne(x => x.Staff).WithMany()
@@ -22,6 +23,8 @@ public class ActivityLogStaffConfiguration : IEntityTypeConfiguration<ActivityLo
             .HasForeignKey(x => x.ActivityLogId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.ActivityLogId, x.StaffId }).IsUnique();
+        builder.HasIndex(x => new { x.ActivityLogId, x.StaffId })
+            .IsUnique()
+            .HasFilter("is_active = true");
     }
 }
