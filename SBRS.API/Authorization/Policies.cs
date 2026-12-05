@@ -110,7 +110,7 @@ public static class Policies
 
         options.AddPolicy(DeleteVisits, p => p.RequireRole(Roles.DataEntry));
 
-        options.AddPolicy(ViewVisits, p => p.RequireRole(Roles.DataEntry));
+        options.AddPolicy(ViewVisits, p => p.RequireRole(Roles.DataEntry,Roles.FacilityAdmin));
 
         options.AddPolicy(RecordConsultations, p => p.RequireRole(Roles.DataEntry));
 
@@ -118,7 +118,7 @@ public static class Policies
 
         options.AddPolicy(DeleteConsultations, p => p.RequireRole(Roles.DataEntry));
 
-        options.AddPolicy(ViewConsultations, p => p.RequireRole(Roles.DataEntry));
+        options.AddPolicy(ViewConsultations, p => p.RequireRole(Roles.DataEntry,Roles.FacilityAdmin));
 
         options.AddPolicy(ManageDiseaseCategories, p => p.RequireRole(Roles.SystemAdmin));
 
