@@ -8,5 +8,5 @@ namespace SBRS.Application.Features.ActivityLogStaff.Mappings;
 public static class ActivityLogStaffMappings
 {
     public static ActivityLogStaffDto ToDto(this ActivityLogStaffEntity s) =>
-        new(s.Id, s.Staff.ToDto(), s.ActivityLog.ToDto());
+        new(s.Id, s.Staff.ToDto(), s.ActivityLog.ToDto(), s.CreatedAt);
 }

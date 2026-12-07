@@ -6,4 +6,5 @@ namespace SBRS.Application.Features.ActivityLogSubscribers.DTOs;
 public sealed record ActivityLogSubscriberDto(
     Guid Id,
     BeneficiaryListItemDto Beneficiary,
-    ActivityLogDto ActivityLog);
+    ActivityLogDto ActivityLog,
+    DateTime CreatedAt);
