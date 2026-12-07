@@ -3,6 +3,7 @@ using MediatR;
 using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Features.ActivityLogAttendance.DTOs;
 using SBRS.Application.Features.ActivityLogAttendance.Mappings;
+using SBRS.Application.Features.ActivityLogSessions;
 using SBRS.Application.Features.ActivityLogSessions.Mappings;
 using SBRS.Application.Features.ActivityLogSubscribers;
 using SBRS.Application.Features.Visits;
@@ -82,6 +83,9 @@ public sealed class SetAttendanceCommandHandler(
             if (subscriber.ActivityLogId != session.ActivityLogId)
                 throw new DomainException(
                     "The activity log subscriber does not belong to the session's activity log.");
+
+            ActivityLogSessionRules.EnsureAttendanceDateIsNotBeforeJoin(
+                session.Date, subscriber.CreatedAt);
         }
 
         var existing = await attendances.GetForUpdateAsync(session.Id, subscriberIds, ct);

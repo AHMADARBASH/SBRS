@@ -28,6 +28,7 @@ public sealed class ChangeActivityLogSessionDateCommandValidator
 
 public sealed class ChangeActivityLogSessionDateCommandHandler(
     IActivityLogSessionRepository sessions,
+    IActivityRepository activities,
     IUnitOfWork uow) : IRequestHandler<ChangeActivityLogSessionDateCommand, ActivityLogSessionDto>
 {
     public async Task<ActivityLogSessionDto> Handle(
@@ -41,6 +42,11 @@ public sealed class ChangeActivityLogSessionDateCommandHandler(
 
         if (entity.IsCompleted)
             throw new DomainException("A completed session cannot be moved.");
+
+        var activity = await activities.GetByIdAsync(activityLog.ActivityId, ct)
+                       ?? throw new NotFoundException(nameof(ActivityEntity), activityLog.ActivityId);
+        ActivityLogSessionRules.EnsureOneDayDateIsNotFuture(
+            activity.ActivityCategory.IsOneDay, c.Date);
 
         if (c.Date < activityLog.StartDate)
             throw new DomainException("The session date cannot be before the activity log start date.");

@@ -1,6 +1,7 @@
 using FluentValidation;
 using MediatR;
 using SBRS.Application.Common.Exceptions;
+using SBRS.Application.Features.ActivityLogSessions;
 using SBRS.Application.Features.ActivityLogs.DTOs;
 using SBRS.Application.Features.ActivityLogs.Mappings;
 using SBRS.Domain.Entities;
@@ -34,12 +35,19 @@ public sealed class UpdateActivityLogCommandValidator : AbstractValidator<Update
 public sealed class UpdateActivityLogCommandHandler(
     IActivityLogRepository activityLogs,
     IActivityLogSessionRepository sessions,
+    IActivityRepository activities,
     IUnitOfWork uow) : IRequestHandler<UpdateActivityLogCommand, ActivityLogDto>
 {
     public async Task<ActivityLogDto> Handle(UpdateActivityLogCommand c, CancellationToken ct)
     {
         var entity = await activityLogs.GetByIdTrackedAsync(c.Id, c.FacilityId, ct)
                      ?? throw new NotFoundException(nameof(ActivityLogEntity), c.Id);
+
+        var activity = await activities.GetByIdAsync(entity.ActivityId, ct)
+                       ?? throw new NotFoundException(nameof(ActivityEntity), entity.ActivityId);
+
+        ActivityLogSessionRules.EnsureOneDayDateIsNotFuture(
+            activity.ActivityCategory.IsOneDay, c.StartDate, c.EndDate);
 
         if (await sessions.HasActiveActivityLogSessionsOutsideRangeAsync(
                 entity.Id, c.StartDate, c.EndDate, ct))

@@ -1,6 +1,7 @@
 using FluentValidation;
 using MediatR;
 using SBRS.Application.Common.Exceptions;
+using SBRS.Application.Features.ActivityLogSessions;
 using SBRS.Application.Features.ActivityLogSessions.Mappings;
 using SBRS.Application.Features.ActivityLogStaff.Mappings;
 using SBRS.Application.Features.ActivityLogStaffAttendance.DTOs;
@@ -78,6 +79,9 @@ public sealed class SetActivityLogStaffAttendanceCommandHandler(
             if (assignment.ActivityLogId != session.ActivityLogId)
                 throw new DomainException(
                     "The activity log staff does not belong to the session's activity log.");
+
+            ActivityLogSessionRules.EnsureAttendanceDateIsNotBeforeJoin(
+                session.Date, assignment.CreatedAt);
         }
 
         var existing = await attendances.GetForUpdateAsync(

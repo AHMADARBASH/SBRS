@@ -30,6 +30,7 @@ public sealed class AddActivityLogSessionCommandValidator
 public sealed class AddActivityLogSessionCommandHandler(
     IActivityLogSessionRepository sessions,
     IActivityLogRepository activityLogs,
+    IActivityRepository activities,
     IUnitOfWork uow) : IRequestHandler<AddActivityLogSessionCommand, ActivityLogSessionDto>
 {
     public async Task<ActivityLogSessionDto> Handle(
@@ -39,6 +40,11 @@ public sealed class AddActivityLogSessionCommandHandler(
                           ?? throw new NotFoundException(nameof(ActivityLogEntity), c.ActivityLogId);
 
         ActivityLogSessionRules.EnsureLogEditable(activityLog);
+
+        var activity = await activities.GetByIdAsync(activityLog.ActivityId, ct)
+                       ?? throw new NotFoundException(nameof(ActivityEntity), activityLog.ActivityId);
+        ActivityLogSessionRules.EnsureOneDayDateIsNotFuture(
+            activity.ActivityCategory.IsOneDay, c.Date);
 
         if (c.Date < activityLog.StartDate)
             throw new DomainException("The session date cannot be before the activity log start date.");

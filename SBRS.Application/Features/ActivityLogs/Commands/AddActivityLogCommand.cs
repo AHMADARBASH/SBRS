@@ -1,6 +1,7 @@
 using FluentValidation;
 using MediatR;
 using SBRS.Application.Common.Exceptions;
+using SBRS.Application.Features.ActivityLogSessions;
 using SBRS.Application.Features.ActivityLogs.DTOs;
 using SBRS.Application.Features.ActivityLogs.Mappings;
 using SBRS.Domain.Entities;
@@ -54,6 +55,8 @@ public sealed class AddActivityLogCommandHandler(
             throw new DomainException("The selected activity belongs to a different sector than the facility.");
 
         var isOneDay = activity.ActivityCategory.IsOneDay;
+        ActivityLogSessionRules.EnsureOneDayDateIsNotFuture(isOneDay, c.StartDate, c.EndDate);
+
         // one-day logs are completed from creation; the system alone decides IsCompleted
         var entity = new ActivityLogEntity(
             c.ActivityId, c.FacilityId, c.StartDate, c.EndDate, isOneDay, c.Details);
@@ -62,7 +65,7 @@ public sealed class AddActivityLogCommandHandler(
         await activityLogs.AddAsync(entity, ct);
         var generated = entity.GenerateActivityLogSessions(c.DaysOfWeek, isOneDay);
         if (isOneDay)
-            foreach (var session in generated) session.Complete(null);   // no future-session rule on creation
+            foreach (var session in generated) session.Complete(null);
         await sessions.AddRangeAsync(generated, ct);
         await uow.SaveChangesAsync(ct);
 

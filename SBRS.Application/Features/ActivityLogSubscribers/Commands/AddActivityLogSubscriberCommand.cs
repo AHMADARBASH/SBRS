@@ -59,11 +59,12 @@ public sealed class AddActivityLogSubscriberCommandHandler(
         var entity = new ActivityLogSubscriberEntity(c.BeneficiaryId, c.ActivityLogId);
         await activityLogSubscribers.AddAsync(entity, ct);
 
-        // one-day logs record attendance automatically; manual/future-session rules do not apply
+        // one-day logs auto-record attendance only for today's session; a later join cannot backdate it
         if (activityLog.Activity.ActivityCategory.IsOneDay)
         {
             var session = (await sessions.GetActiveByActivityLogAsync(activityLog.Id, ct)).FirstOrDefault();
             if (session is not null &&
+                session.Date == VisitsDate.Today &&
                 !await attendances.ExistsAsync(session.Id, entity.Id, ct))
                 await attendances.AddRangeAsync(
                     [new ActivityLogAttendanceEntity(session.Id, entity.Id, true)], ct);
