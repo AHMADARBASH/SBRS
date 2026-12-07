@@ -46,6 +46,12 @@ public class ActivityLogAttendanceRepository(AppDbContext db) : IActivityLogAtte
         return Task.CompletedTask;
     }
 
+    public Task<bool> ExistsAsync(
+        Guid activityLogSessionId, Guid activityLogSubscriberId, CancellationToken ct) =>
+        db.ActivityLogAttendances.AnyAsync(
+            a => a.ActivityLogSessionId == activityLogSessionId &&
+                 a.ActivityLogSubscriberId == activityLogSubscriberId, ct);
+
     // the response nests the full session and the full subscriber (each with its own activity log)
     private static IQueryable<ActivityLogAttendanceEntity> WithDetails(
         IQueryable<ActivityLogAttendanceEntity> query)

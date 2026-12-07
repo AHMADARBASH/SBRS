@@ -55,6 +55,10 @@ public sealed class SetAttendanceCommandHandler(
                           nameof(ActivityLogSessionEntity), c.ActivityLogSessionId);
 
         var activityLog = session.ActivityLog;
+        if (activityLog.Activity.ActivityCategory.IsOneDay)
+            throw new DomainException(
+                "Attendance for one-day activity logs is recorded automatically.");
+
         if (!activityLog.IsActive)
             throw new DomainException("The activity log is inactive.");
 

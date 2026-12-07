@@ -28,6 +28,8 @@ public sealed class AddActivityLogSubscriberCommandValidator
 public sealed class AddActivityLogSubscriberCommandHandler(
     IActivityLogSubscriberRepository activityLogSubscribers,
     IActivityLogRepository activityLogs,
+    IActivityLogSessionRepository sessions,
+    IActivityLogAttendanceRepository attendances,
     IBeneficiaryRepository beneficiaries,
     IFacilityBeneficiaryRepository enrollments,
     IBeneficiaryIdentityRepository identities,
@@ -56,6 +58,17 @@ public sealed class AddActivityLogSubscriberCommandHandler(
 
         var entity = new ActivityLogSubscriberEntity(c.BeneficiaryId, c.ActivityLogId);
         await activityLogSubscribers.AddAsync(entity, ct);
+
+        // one-day logs record attendance automatically; manual/future-session rules do not apply
+        if (activityLog.Activity.ActivityCategory.IsOneDay)
+        {
+            var session = (await sessions.GetActiveByActivityLogAsync(activityLog.Id, ct)).FirstOrDefault();
+            if (session is not null &&
+                !await attendances.ExistsAsync(session.Id, entity.Id, ct))
+                await attendances.AddRangeAsync(
+                    [new ActivityLogAttendanceEntity(session.Id, entity.Id, true)], ct);
+        }
+
         await uow.SaveChangesAsync(ct);
 
         var created = await activityLogSubscribers.GetByIdAsync(entity.Id, c.FacilityId, ct)
