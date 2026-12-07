@@ -9,5 +9,5 @@ public static class ActivityLogSubscriberMappings
 {
     public static ActivityLogSubscriberDto ToDto(
         this ActivityLogSubscriberEntity s, BeneficiaryListItemDto beneficiary) =>
-        new(s.Id, beneficiary, s.ActivityLog.ToDto(), s.CreatedAt);
+        new(s.Id, beneficiary, s.ActivityLog.ToDto(), s.CreatedAt, s.IsActive);
 }

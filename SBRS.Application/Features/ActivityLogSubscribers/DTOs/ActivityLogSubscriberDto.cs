@@ -7,4 +7,5 @@ public sealed record ActivityLogSubscriberDto(
     Guid Id,
     BeneficiaryListItemDto Beneficiary,
     ActivityLogDto ActivityLog,
-    DateTime CreatedAt);
+    DateTime CreatedAt,
+    bool IsActive);

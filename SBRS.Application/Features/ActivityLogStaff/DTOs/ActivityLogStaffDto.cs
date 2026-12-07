@@ -7,4 +7,5 @@ public sealed record ActivityLogStaffDto(
     Guid Id,
     StaffDto Staff,
     ActivityLogDto ActivityLog,
-    DateTime CreatedAt);
+    DateTime CreatedAt,
+    bool IsActive);
