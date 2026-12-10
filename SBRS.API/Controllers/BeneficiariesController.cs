@@ -47,11 +47,15 @@ public class BeneficiariesController(ISender sender, ICurrentUser currentUser) :
     [HttpPost]
     [Route("Register")]
     [Authorize(Policy = Policies.RegisterBeneficiaries)]
-    public async Task<ActionResult<RegisterBeneficiaryResultDto>> Register(RegisterBeneficiaryRequest request, CancellationToken ct) =>
-        Ok(await sender.Send(new RegisterBeneficiaryCommand(request.FirstName, request.FatherName,
+    public async Task<ActionResult<RegisterBeneficiaryResultDto>> Register(RegisterBeneficiaryRequest request, CancellationToken ct)
+    {
+        var result = await sender.Send(new RegisterBeneficiaryCommand(request.FirstName, request.FatherName,
             request.LastName, request.MotherName, request.BirthDate, request.IsBirthDateEstimated,
             request.Gender, request.EnrollmentDate, request.AreaId, request.NationalityId,
-            request.IdentityTypeId, request.IdentityValue), ct));
+            request.IdentityTypeId, request.IdentityValue), ct);
+
+        return CreatedAtAction(nameof(GetRegistration), new { id = result.Id }, result);
+    }
 
     // Registration data is editable by DataEntry at their own facility; the code and match data
     // are never accepted from the client. Same response shape as Register.
@@ -125,7 +129,7 @@ public class BeneficiariesController(ISender sender, ICurrentUser currentUser) :
         return NoContent();
     }
 
-    // The sensitive profile step: 201 on create, 200 on update (full replace every time).
+    // The sensitive profile step: an update always answers 200 with the saved profile.
     [HttpPut]
     [Route("SaveProfile/{beneficiaryId:guid}")]
     [Authorize(Policy = Policies.ManageBeneficiaryProfiles)]
@@ -146,9 +150,7 @@ public class BeneficiariesController(ISender sender, ICurrentUser currentUser) :
                 .Select(i => new SaveBeneficiaryNewIdentityItem(i.IdentityTypeId, i.IdentityValue))
                 .ToList()), ct);
 
-        return result.Created
-            ? CreatedAtAction(nameof(GetProfile), new { beneficiaryId }, result.Profile)
-            : Ok(result.Profile);
+        return Ok(result.Profile);
     }
 
     // Same endpoint family: reads also answer 404 until a profile was saved.

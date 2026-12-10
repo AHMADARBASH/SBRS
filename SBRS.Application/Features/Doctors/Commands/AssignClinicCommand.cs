@@ -1,13 +1,15 @@
 using FluentValidation;
 using MediatR;
 using SBRS.Application.Common.Exceptions;
+using SBRS.Application.Features.Doctors.DTOs;
+using SBRS.Application.Features.Doctors.Mappings;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Exceptions;
 using SBRS.Domain.Interfaces;
 
 namespace SBRS.Application.Features.Doctors.Commands;
 
-public sealed record AssignClinicCommand(Guid DoctorId, Guid ClinicId) : IRequest;
+public sealed record AssignClinicCommand(Guid DoctorId, Guid ClinicId) : IRequest<DoctorDto>;
 
 public sealed class AssignClinicCommandValidator : AbstractValidator<AssignClinicCommand>
 {
@@ -22,9 +24,9 @@ public sealed class AssignClinicCommandHandler(
     IDoctorRepository doctors,
     IClinicRepository clinics,
     IClinicDoctorRepository links,
-    IUnitOfWork unitOfWork) : IRequestHandler<AssignClinicCommand>
+    IUnitOfWork unitOfWork) : IRequestHandler<AssignClinicCommand, DoctorDto>
 {
-    public async Task Handle(AssignClinicCommand c, CancellationToken ct)
+    public async Task<DoctorDto> Handle(AssignClinicCommand c, CancellationToken ct)
     {
         var doctor = await doctors.GetByIdAsync(c.DoctorId, ct)
                      ?? throw new NotFoundException(nameof(DoctorEntity), c.DoctorId);
@@ -47,5 +49,11 @@ public sealed class AssignClinicCommandHandler(
             existing.Activate();
 
         await unitOfWork.SaveChangesAsync(ct);
+
+        // Re-read with the clinic navigation so the response carries the full nested
+        // doctor resource, including the clinic that was just assigned.
+        var assigned = await doctors.GetByIdWithClinicsAsync(doctor.Id, ct)
+                       ?? throw new NotFoundException(nameof(DoctorEntity), doctor.Id);
+        return assigned.ToDto();
     }
 }

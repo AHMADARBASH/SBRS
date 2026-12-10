@@ -8,7 +8,7 @@ using SBRS.Application.Features.ActivityLogSubscribers.DTOs;
 using SBRS.Application.Features.ActivityLogSubscribers.Queries;
 using SBRS.Authorization;
 using SBRS.Contracts.ActivityLogSubscribers;
-using SBRS.Domain.Exceptions;
+using SBRS.Application.Common.Exceptions;
 
 namespace SBRS.Controllers;
 
@@ -18,7 +18,7 @@ public class ActivityLogSubscribersController(ISender sender, ICurrentUser curre
     : ControllerBase
 {
     private Guid FacilityId => currentUser.FacilityId
-        ?? throw new DomainException("No facility is assigned to this user.");
+        ?? throw new ForbiddenException("No facility is assigned to this user.");
 
     [Authorize(Policy = Policies.ManageActivityLogSubscribers)]
     [HttpPost("Add")]
@@ -27,7 +27,9 @@ public class ActivityLogSubscribersController(ISender sender, ICurrentUser curre
     {
         var dtos = await sender.Send(new AddActivityLogSubscriberCommand(
             FacilityId, body.ActivityLogId, body.BeneficiaryIds), ct);
-        return StatusCode(StatusCodes.Status201Created, dtos);
+        return dtos.Count > 0
+            ? CreatedAtAction(nameof(GetById), new { id = dtos[0].Id }, dtos)
+            : StatusCode(StatusCodes.Status201Created, dtos);
     }
 
     [Authorize(Policy = Policies.ManageActivityLogSubscribers)]

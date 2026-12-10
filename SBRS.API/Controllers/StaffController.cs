@@ -6,8 +6,8 @@ using SBRS.Application.Features.Staff.Commands;
 using SBRS.Application.Features.Staff.DTOs;
 using SBRS.Application.Features.Staff.Queries;
 using SBRS.Authorization;
+using SBRS.Application.Common.Exceptions;
 using SBRS.Contracts.Staff;
-using SBRS.Domain.Exceptions;
 
 namespace SBRS.Controllers;
 
@@ -16,7 +16,7 @@ namespace SBRS.Controllers;
 public class StaffController(ISender sender, ICurrentUser currentUser) : ControllerBase
 {
     private Guid FacilityId => currentUser.FacilityId
-        ?? throw new DomainException("No facility is assigned to this user.");
+        ?? throw new ForbiddenException("No facility is assigned to this user.");
 
     [Authorize(Policy = Policies.ManageStaff)]
     [HttpGet("GetAll")]
@@ -36,7 +36,7 @@ public class StaffController(ISender sender, ICurrentUser currentUser) : Control
         var dto = await sender.Send(new AddStaffCommand(
             FacilityId, body.StaffTypeId, body.FirstName, body.LastName,
             body.PhoneNumber, body.BirthDate), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
     [Authorize(Policy = Policies.ManageStaff)]

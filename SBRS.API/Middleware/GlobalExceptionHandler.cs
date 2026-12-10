@@ -45,6 +45,10 @@ public class GlobalExceptionHandler(
                 status = StatusCodes.Status409Conflict;
                 title = "Conflict";
                 break;
+            case ForbiddenException:
+                status = StatusCodes.Status403Forbidden;
+                title = "Forbidden";
+                break;
             case DomainException:
                 status = StatusCodes.Status400BadRequest;
                 title = "Business rule violated";
@@ -58,6 +62,12 @@ public class GlobalExceptionHandler(
                 // Unique index race (e.g. two simultaneous registrations of the same person).
                 status = StatusCodes.Status409Conflict;
                 title = "This record was just created by someone else. Search again and retry.";
+                break;
+            case PostgresException { SqlState: PostgresErrorCodes.ForeignKeyViolation }:
+            case DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.ForeignKeyViolation } }:
+                // A referenced entity is missing or still has dependent records.
+                status = StatusCodes.Status409Conflict;
+                title = "The record is referenced by another record.";
                 break;
             case UnauthorizedException:
                 status = StatusCodes.Status401Unauthorized;

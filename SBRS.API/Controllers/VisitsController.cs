@@ -7,8 +7,8 @@ using SBRS.Application.Features.Visits.Commands;
 using SBRS.Application.Features.Visits.DTOs;
 using SBRS.Application.Features.Visits.Queries;
 using SBRS.Authorization;
+using SBRS.Application.Common.Exceptions;
 using SBRS.Contracts.Visits;
-using SBRS.Domain.Exceptions;
 
 namespace SBRS.Controllers;
 
@@ -17,7 +17,7 @@ namespace SBRS.Controllers;
 public class VisitsController(ISender sender, ICurrentUser currentUser) : ControllerBase
 {
     private Guid FacilityId => currentUser.FacilityId
-        ?? throw new DomainException("No facility is assigned to this user.");
+        ?? throw new ForbiddenException("No facility is assigned to this user.");
 
     [Authorize(Policy = Policies.RecordVisits)]
     [HttpPost("Add")]
@@ -25,7 +25,7 @@ public class VisitsController(ISender sender, ICurrentUser currentUser) : Contro
     {
         var dto = await sender.Send(new AddVisitCommand(
             FacilityId, body.BeneficiaryId, body.VisitDate, body.Weight, body.Height, body.IsPregnant), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
     [Authorize(Policy = Policies.UpdateVisits)]

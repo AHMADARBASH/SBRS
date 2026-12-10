@@ -29,11 +29,11 @@ public sealed class DeleteFacilityCategoryCommandHandler(
                                ?? throw new NotFoundException(nameof(FacilityCategoryEntity), c.Id);
 
         if (await facilityCategories.HasFacilitiesAsync(c.Id, ct))
-            throw new DomainException(
+            throw new ConflictException(
                 "The facility category cannot be deleted while it still has facilities.");
 
         if (await activityCategories.ExistsForFacilityCategoryAsync(c.Id, ct))
-            throw new DomainException(
+            throw new ConflictException(
                 "The facility category cannot be deleted while it still has activity categories.");
 
         facilityCategory.Delete();

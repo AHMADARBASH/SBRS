@@ -34,7 +34,7 @@ public class ActivityCategoriesController(ISender sender) : ControllerBase
     {
         var activityCategory = await sender.Send(
             new AddActivityCategoryCommand(r.ArName, r.EnName, r.FacilityCategoryId, r.IsOneDay), ct);
-        return StatusCode(StatusCodes.Status201Created, activityCategory);
+        return CreatedAtAction(nameof(GetById), new { id = activityCategory.Id }, activityCategory);
     }
 
     [Authorize(Policy = Policies.SystemAdminOnly)]

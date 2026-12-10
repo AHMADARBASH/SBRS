@@ -8,7 +8,7 @@ using SBRS.Application.Features.ActivityLogStaff.DTOs;
 using SBRS.Application.Features.ActivityLogStaff.Queries;
 using SBRS.Authorization;
 using SBRS.Contracts.ActivityLogStaff;
-using SBRS.Domain.Exceptions;
+using SBRS.Application.Common.Exceptions;
 
 namespace SBRS.Controllers;
 
@@ -17,7 +17,7 @@ namespace SBRS.Controllers;
 public class ActivityLogStaffController(ISender sender, ICurrentUser currentUser) : ControllerBase
 {
     private Guid FacilityId => currentUser.FacilityId
-        ?? throw new DomainException("No facility is assigned to this user.");
+        ?? throw new ForbiddenException("No facility is assigned to this user.");
 
     [Authorize(Policy = Policies.ManageActivityLogStaff)]
     [HttpPost("Add")]
@@ -26,7 +26,9 @@ public class ActivityLogStaffController(ISender sender, ICurrentUser currentUser
     {
         var dtos = await sender.Send(new AddActivityLogStaffCommand(
             FacilityId, body.ActivityLogId, body.StaffIds), ct);
-        return StatusCode(StatusCodes.Status201Created, dtos);
+        return dtos.Count > 0
+            ? CreatedAtAction(nameof(GetById), new { id = dtos[0].Id }, dtos)
+            : StatusCode(StatusCodes.Status201Created, dtos);
     }
 
     [Authorize(Policy = Policies.ManageActivityLogStaff)]

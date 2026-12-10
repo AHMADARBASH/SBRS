@@ -58,8 +58,8 @@ public sealed class SearchEnrolledBeneficiaryQueryHandler(
 
         if (currentUser.Role is Roles.DataEntry or Roles.FacilityAdmin)
             return currentUser.FacilityId
-                   ?? throw new DomainException("No facility is assigned to this user.");
+                   ?? throw new ForbiddenException("No facility is assigned to this user.");
 
-        throw new DomainException("This role cannot search enrolled beneficiaries.");
+        throw new ForbiddenException("This role cannot search enrolled beneficiaries.");
     }
 }

@@ -28,7 +28,7 @@ public class SectorsController(ISender sender) : ControllerBase
     public async Task<ActionResult<SectorDto>> Add(AddSectorRequest r, CancellationToken ct)
     {
         var sector = await sender.Send(new AddSectorCommand(r.ArName, r.EnName, r.Code), ct);
-        return StatusCode(StatusCodes.Status201Created, sector);
+        return CreatedAtAction(nameof(GetById), new { id = sector.Id }, sector);
     }
 
     [Authorize(Policy = Policies.SystemAdminOnly)]

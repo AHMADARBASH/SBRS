@@ -52,7 +52,7 @@ public sealed class ChangeActivityLogSessionDateCommandHandler(
             throw new DomainException("The session date cannot be before the activity log start date.");
 
         if (c.Date == entity.Date)
-            throw new DomainException("The session is already on that date.");
+            throw new ConflictException("The session is already on that date.");
 
         if (await sessions.ExistsActiveOnDateAsync(activityLog.Id, c.Date, entity.Id, ct))
             throw new ConflictException("An active session already exists on that date for the activity log.");

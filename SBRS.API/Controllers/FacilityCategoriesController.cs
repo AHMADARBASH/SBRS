@@ -38,7 +38,7 @@ public class FacilityCategoriesController(ISender sender) : ControllerBase
     {
         var facilityCategory = await sender.Send(
             new AddFacilityCategoryCommand(r.ArName, r.EnName, r.Code, r.SectorId, r.CapabilityIds), ct);
-        return StatusCode(StatusCodes.Status201Created, facilityCategory);
+        return CreatedAtAction(nameof(GetById), new { id = facilityCategory.Id }, facilityCategory);
     }
 
     [Authorize(Policy = Policies.SystemAdminOnly)]

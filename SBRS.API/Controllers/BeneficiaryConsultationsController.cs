@@ -7,8 +7,8 @@ using SBRS.Application.Features.BeneficiaryConsultations.Commands;
 using SBRS.Application.Features.BeneficiaryConsultations.DTOs;
 using SBRS.Application.Features.BeneficiaryConsultations.Queries;
 using SBRS.Authorization;
+using SBRS.Application.Common.Exceptions;
 using SBRS.Contracts.BeneficiaryConsultations;
-using SBRS.Domain.Exceptions;
 
 namespace SBRS.Controllers;
 
@@ -17,7 +17,7 @@ namespace SBRS.Controllers;
 public class BeneficiaryConsultationsController(ISender sender, ICurrentUser currentUser) : ControllerBase
 {
     private Guid FacilityId => currentUser.FacilityId
-        ?? throw new DomainException("No facility is assigned to this user.");
+        ?? throw new ForbiddenException("No facility is assigned to this user.");
 
     [Authorize(Policy = Policies.RecordConsultations)]
     [HttpPost("Add")]
@@ -27,7 +27,7 @@ public class BeneficiaryConsultationsController(ISender sender, ICurrentUser cur
         var dto = await sender.Send(new AddBeneficiaryConsultationCommand(
             FacilityId, body.ConsultationDate, body.VisitId, body.ClinicId, body.DoctorId,
             body.DiseaseIds), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
     [Authorize(Policy = Policies.UpdateConsultations)]

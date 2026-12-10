@@ -28,7 +28,7 @@ public class AddressTypesController(ISender sender) : ControllerBase
     public async Task<ActionResult<AddressTypeDto>> Add(AddAddressTypeRequest body, CancellationToken ct)
     {
         var dto = await sender.Send(new AddAddressTypeCommand(body.ArName, body.EnName), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
     [Authorize(Policy = Policies.ManageAddressTypes)]

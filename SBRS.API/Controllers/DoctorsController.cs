@@ -32,7 +32,7 @@ public class DoctorsController(ISender sender, ICurrentUser currentUser) : Contr
     {
         var facilityId = currentUser.IsSystemAdmin ? body.FacilityId : currentUser.FacilityId;
         var dto = await sender.Send(new AddDoctorCommand(facilityId, body.FirstName, body.LastName), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
     [Authorize(Policy = Policies.ManageDoctors)]
@@ -58,10 +58,10 @@ public class DoctorsController(ISender sender, ICurrentUser currentUser) : Contr
 
     [Authorize(Policy = Policies.ManageDoctors)]
     [HttpPost("AssignClinic")]
-    public async Task<IActionResult> AssignClinic(AssignDoctorClinicRequest body, CancellationToken ct)
+    public async Task<ActionResult<DoctorDto>> AssignClinic(AssignDoctorClinicRequest body, CancellationToken ct)
     {
-        await sender.Send(new AssignClinicCommand(body.DoctorId, body.ClinicId), ct);
-        return NoContent();
+        var doctor = await sender.Send(new AssignClinicCommand(body.DoctorId, body.ClinicId), ct);
+        return CreatedAtAction(nameof(GetById), new { id = doctor.Id }, doctor);
     }
 
     [Authorize(Policy = Policies.ManageDoctors)]

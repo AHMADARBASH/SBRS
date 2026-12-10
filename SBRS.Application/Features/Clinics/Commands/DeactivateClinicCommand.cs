@@ -26,7 +26,7 @@ public sealed class DeactivateClinicCommandHandler(IClinicRepository clinics, IU
                      ?? throw new NotFoundException(nameof(ClinicEntity), c.Id);
 
         if (await clinics.HasActiveDoctorLinksAsync(c.Id, ct))
-            throw new DomainException(
+            throw new ConflictException(
                 "The clinic cannot be deactivated while it has active doctor assignments.");
 
         clinic.Deactivate();

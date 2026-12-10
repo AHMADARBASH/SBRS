@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using SBRS.Application;
@@ -46,6 +47,23 @@ namespace SBRS
                ValidateLifetime = true,
                ClockSkew = TimeSpan.Zero
            };
+
+           // Authentication middleware failures must use the same ProblemDetails shape
+           // as the exceptions handled by GlobalExceptionHandler.
+           options.Events = new JwtBearerEvents
+           {
+               OnChallenge = context =>
+               {
+                   context.HandleResponse();
+                   return WriteProblemAsync(context.HttpContext, StatusCodes.Status401Unauthorized,
+                       "Unauthorized", "A valid access token is required.");
+               },
+               OnForbidden = context =>
+               {
+                   return WriteProblemAsync(context.HttpContext, StatusCodes.Status403Forbidden,
+                       "Forbidden", "You do not have permission to perform this action.");
+               }
+           };
        });
 
             services.AddAuthorization(Policies.Configure);
@@ -83,5 +101,9 @@ namespace SBRS
 
             return services;
         }
+
+        private static Task WriteProblemAsync(HttpContext context, int status, string title, string detail) =>
+            Results.Problem(statusCode: status, title: title, detail: detail,
+                instance: context.Request.Path).ExecuteAsync(context);
     }
 }

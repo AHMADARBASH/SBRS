@@ -29,7 +29,7 @@ public class DiseaseCategoriesController(ISender sender) : ControllerBase
     {
         var dto = await sender.Send(new AddDiseaseCategoryCommand(
             body.ArName, body.EnName, body.Code), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
     [Authorize(Policy = Policies.ManageDiseaseCategories)]

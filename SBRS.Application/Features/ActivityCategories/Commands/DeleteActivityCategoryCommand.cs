@@ -29,7 +29,7 @@ public sealed class DeleteActivityCategoryCommandHandler(
                                ?? throw new NotFoundException(nameof(ActivityCategoryEntity), c.Id);
 
         if (await activities.ExistsForActivityCategoryAsync(c.Id, ct))
-            throw new DomainException(
+            throw new ConflictException(
                 "The activity category cannot be deleted while it still has activities.");
 
         activityCategory.Delete();

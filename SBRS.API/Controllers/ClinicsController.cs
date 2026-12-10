@@ -31,7 +31,7 @@ public class ClinicsController(ISender sender, ICurrentUser currentUser) : Contr
     {
         var facilityId = currentUser.IsSystemAdmin ? body.FacilityId : currentUser.FacilityId;
         var dto = await sender.Send(new AddClinicCommand(facilityId, body.ClinicTypeId), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
     [Authorize(Policy = Policies.ManageClinics)]

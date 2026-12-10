@@ -6,8 +6,8 @@ using SBRS.Application.Features.ActivityLogSessions.Commands;
 using SBRS.Application.Features.ActivityLogSessions.DTOs;
 using SBRS.Application.Features.ActivityLogSessions.Queries;
 using SBRS.Authorization;
+using SBRS.Application.Common.Exceptions;
 using SBRS.Contracts.ActivityLogSessions;
-using SBRS.Domain.Exceptions;
 
 namespace SBRS.Controllers;
 
@@ -16,7 +16,7 @@ namespace SBRS.Controllers;
 public class ActivityLogSessionsController(ISender sender, ICurrentUser currentUser) : ControllerBase
 {
     private Guid FacilityId => currentUser.FacilityId
-        ?? throw new DomainException("No facility is assigned to this user.");
+        ?? throw new ForbiddenException("No facility is assigned to this user.");
 
     [Authorize(Policy = Policies.ManageActivityLogSessions)]
     [HttpGet("GetAll")]
@@ -36,7 +36,7 @@ public class ActivityLogSessionsController(ISender sender, ICurrentUser currentU
     {
         var dto = await sender.Send(new AddActivityLogSessionCommand(
             FacilityId, body.ActivityLogId, body.Date, body.Note), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
     [Authorize(Policy = Policies.ManageActivityLogSessions)]

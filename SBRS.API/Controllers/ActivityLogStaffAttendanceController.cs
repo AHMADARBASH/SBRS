@@ -6,8 +6,8 @@ using SBRS.Application.Features.ActivityLogStaffAttendance.Commands;
 using SBRS.Application.Features.ActivityLogStaffAttendance.DTOs;
 using SBRS.Application.Features.ActivityLogStaffAttendance.Queries;
 using SBRS.Authorization;
+using SBRS.Application.Common.Exceptions;
 using SBRS.Contracts.ActivityLogStaffAttendance;
-using SBRS.Domain.Exceptions;
 
 namespace SBRS.Controllers;
 
@@ -17,7 +17,7 @@ public class ActivityLogStaffAttendanceController(ISender sender, ICurrentUser c
     : ControllerBase
 {
     private Guid FacilityId => currentUser.FacilityId
-        ?? throw new DomainException("No facility is assigned to this user.");
+        ?? throw new ForbiddenException("No facility is assigned to this user.");
 
     [Authorize(Policy = Policies.ManageActivityLogStaffAttendance)]
     [HttpPut("SetAttendance/{activityLogSessionId:guid}")]

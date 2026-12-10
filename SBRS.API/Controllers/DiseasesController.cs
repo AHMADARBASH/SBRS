@@ -30,7 +30,7 @@ public class DiseasesController(ISender sender) : ControllerBase
     {
         var dto = await sender.Send(new AddDiseaseCommand(
             body.ArName, body.EnName, body.Code, body.DiseaseCategoryId), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
     [Authorize(Policy = Policies.ManageDiseases)]

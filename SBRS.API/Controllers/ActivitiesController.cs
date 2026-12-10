@@ -40,7 +40,7 @@ public class ActivitiesController(ISender sender) : ControllerBase
     {
         var activity = await sender.Send(
             new AddActivityCommand(r.ArName, r.EnName, r.ActivityCategoryId, r.Details), ct);
-        return StatusCode(StatusCodes.Status201Created, activity);
+        return CreatedAtAction(nameof(GetById), new { id = activity.Id }, activity);
     }
 
     [Authorize(Policy = Policies.SystemAdminOnly)]

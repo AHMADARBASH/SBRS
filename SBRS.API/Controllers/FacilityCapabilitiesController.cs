@@ -29,7 +29,7 @@ public class FacilityCapabilitiesController(ISender sender) : ControllerBase
         AddFacilityCapabilityRequest r, CancellationToken ct)
     {
         var capability = await sender.Send(new AddFacilityCapabilityCommand(r.ArName, r.EnName, r.Code), ct);
-        return StatusCode(StatusCodes.Status201Created, capability);
+        return CreatedAtAction(nameof(GetById), new { id = capability.Id }, capability);
     }
 
     [Authorize(Policy = Policies.SystemAdminOnly)]
