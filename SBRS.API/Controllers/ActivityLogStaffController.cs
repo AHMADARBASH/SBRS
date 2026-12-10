@@ -21,12 +21,12 @@ public class ActivityLogStaffController(ISender sender, ICurrentUser currentUser
 
     [Authorize(Policy = Policies.ManageActivityLogStaff)]
     [HttpPost("Add")]
-    public async Task<ActionResult<ActivityLogStaffDto>> Add(
+    public async Task<ActionResult<IReadOnlyList<ActivityLogStaffDto>>> Add(
         AddActivityLogStaffRequest body, CancellationToken ct)
     {
-        var dto = await sender.Send(new AddActivityLogStaffCommand(
-            FacilityId, body.StaffId, body.ActivityLogId), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        var dtos = await sender.Send(new AddActivityLogStaffCommand(
+            FacilityId, body.ActivityLogId, body.StaffIds), ct);
+        return StatusCode(StatusCodes.Status201Created, dtos);
     }
 
     [Authorize(Policy = Policies.ManageActivityLogStaff)]

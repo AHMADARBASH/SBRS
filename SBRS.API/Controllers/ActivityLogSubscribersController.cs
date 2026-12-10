@@ -22,12 +22,12 @@ public class ActivityLogSubscribersController(ISender sender, ICurrentUser curre
 
     [Authorize(Policy = Policies.ManageActivityLogSubscribers)]
     [HttpPost("Add")]
-    public async Task<ActionResult<ActivityLogSubscriberDto>> Add(
+    public async Task<ActionResult<IReadOnlyList<ActivityLogSubscriberDto>>> Add(
         AddActivityLogSubscriberRequest body, CancellationToken ct)
     {
-        var dto = await sender.Send(new AddActivityLogSubscriberCommand(
-            FacilityId, body.BeneficiaryId, body.ActivityLogId), ct);
-        return StatusCode(StatusCodes.Status201Created, dto);
+        var dtos = await sender.Send(new AddActivityLogSubscriberCommand(
+            FacilityId, body.ActivityLogId, body.BeneficiaryIds), ct);
+        return StatusCode(StatusCodes.Status201Created, dtos);
     }
 
     [Authorize(Policy = Policies.ManageActivityLogSubscribers)]

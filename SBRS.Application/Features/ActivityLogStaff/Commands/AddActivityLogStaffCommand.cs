@@ -11,8 +11,8 @@ namespace SBRS.Application.Features.ActivityLogStaff.Commands;
 
 public sealed record AddActivityLogStaffCommand(
     Guid FacilityId,
-    Guid StaffId,
-    Guid ActivityLogId) : IRequest<ActivityLogStaffDto>;
+    Guid ActivityLogId,
+    IReadOnlyList<Guid> StaffIds) : IRequest<IReadOnlyList<ActivityLogStaffDto>>;
 
 public sealed class AddActivityLogStaffCommandValidator
     : AbstractValidator<AddActivityLogStaffCommand>
@@ -20,8 +20,15 @@ public sealed class AddActivityLogStaffCommandValidator
     public AddActivityLogStaffCommandValidator()
     {
         RuleFor(x => x.FacilityId).NotEmpty();
-        RuleFor(x => x.StaffId).NotEmpty();
         RuleFor(x => x.ActivityLogId).NotEmpty();
+
+        RuleFor(x => x.StaffIds)
+            .NotNull()
+            .NotEmpty()
+            .Must(ids => ids is null || ids.Distinct().Count() == ids.Count)
+            .WithMessage("The same staff member cannot appear more than once.");
+
+        RuleForEach(x => x.StaffIds).NotEmpty();
     }
 }
 
@@ -29,11 +36,14 @@ public sealed class AddActivityLogStaffCommandHandler(
     IActivityLogStaffRepository activityLogStaff,
     IActivityLogRepository activityLogs,
     IStaffRepository staff,
-    IUnitOfWork uow) : IRequestHandler<AddActivityLogStaffCommand, ActivityLogStaffDto>
+    IUnitOfWork uow)
+    : IRequestHandler<AddActivityLogStaffCommand, IReadOnlyList<ActivityLogStaffDto>>
 {
-    public async Task<ActivityLogStaffDto> Handle(
+    public async Task<IReadOnlyList<ActivityLogStaffDto>> Handle(
         AddActivityLogStaffCommand c, CancellationToken ct)
     {
+        var staffIds = c.StaffIds.Distinct().ToList();
+
         var activityLog = await activityLogs.GetByIdAsync(c.ActivityLogId, c.FacilityId, ct)
                           ?? throw new NotFoundException(nameof(ActivityLogEntity), c.ActivityLogId);
 
@@ -43,22 +53,31 @@ public sealed class AddActivityLogStaffCommandHandler(
         if (!activityLog.CanParticipantsChange(activityLog.Activity.ActivityCategory.IsOneDay))
             throw new DomainException("The activity log is completed.");
 
-        var staffMember = await staff.GetByIdAsync(c.StaffId, c.FacilityId, ct)
-                          ?? throw new NotFoundException(nameof(StaffEntity), c.StaffId);
+        foreach (var staffId in staffIds)
+        {
+            var staffMember = await staff.GetByIdAsync(staffId, c.FacilityId, ct)
+                              ?? throw new NotFoundException(nameof(StaffEntity), staffId);
 
-        if (!staffMember.IsActive)
-            throw new DomainException("The staff member is inactive.");
+            if (!staffMember.IsActive)
+                throw new DomainException("An inactive staff member cannot be assigned to an activity log.");
 
-        if (await activityLogStaff.ExistsAsync(c.StaffId, c.ActivityLogId, ct))
-            throw new ConflictException("The staff member is already assigned to this activity log.");
+            if (await activityLogStaff.ExistsAsync(staffId, c.ActivityLogId, ct))
+                throw new ConflictException(
+                    "A staff member is already assigned to this activity log.");
+        }
 
-        var entity = new ActivityLogStaffEntity(c.ActivityLogId, c.StaffId);
-        await activityLogStaff.AddAsync(entity, ct);
+        var entities = staffIds
+            .Select(id => new ActivityLogStaffEntity(c.ActivityLogId, id))
+            .ToList();
+        foreach (var entity in entities)
+            await activityLogStaff.AddAsync(entity, ct);
+
         await uow.SaveChangesAsync(ct);
 
-        var created = await activityLogStaff.GetByIdAsync(entity.Id, c.FacilityId, ct)
-                      ?? throw new NotFoundException(nameof(ActivityLogStaffEntity), entity.Id);
+        var created = await activityLogStaff.GetByIdsAsync(
+            entities.Select(e => e.Id).ToList(), ct);
+        var createdMap = created.ToDictionary(s => s.Id);
 
-        return created.ToDto();
+        return entities.Select(e => createdMap[e.Id].ToDto()).ToList();
     }
 }

@@ -1,3 +1,4 @@
 namespace SBRS.Contracts.ActivityLogStaff;
 
-public sealed record AddActivityLogStaffRequest(Guid StaffId, Guid ActivityLogId);
+public sealed record AddActivityLogStaffRequest(
+    IReadOnlyList<Guid> StaffIds, Guid ActivityLogId);

@@ -21,7 +21,7 @@ public class ActivityLogSubscriberRepository(AppDbContext db) : IActivityLogSubs
 
     public async Task<IReadOnlyList<ActivityLogSubscriberEntity>> GetByIdsAsync(
         IReadOnlyCollection<Guid> ids, CancellationToken ct) =>
-        await db.ActivityLogSubscribers.AsNoTracking()
+        await WithDetails(db.ActivityLogSubscribers.AsNoTracking())
             .Where(s => ids.Contains(s.Id))
             .ToListAsync(ct);
 
