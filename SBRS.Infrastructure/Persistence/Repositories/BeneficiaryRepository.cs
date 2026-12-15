@@ -23,14 +23,28 @@ public class BeneficiaryRepository(AppDbContext db) : IBeneficiaryRepository, IE
         var from = new DateOnly(key.BirthDate.Year, 1, 1);
         var to = new DateOnly(key.BirthDate.Year, 12, 31);
 
-        // Inactive beneficiaries are included on purpose: a deactivated person must not be registered again by mistake.
-        return await db.Beneficiaries.AsNoTracking()
+        // Inactive beneficiaries are included on purpose: a deactivated person must not be
+        // registered again by mistake. Both queries are capped and driven by the normalized
+        // name columns, so the existing indexes apply and the whole table is never loaded.
+        var byBirthYear = await db.Beneficiaries.AsNoTracking()
             .Where(x => x.BirthDate >= from && x.BirthDate <= to &&
                         (x.NormalizedLastName == key.LastName ||
                          x.NormalizedMotherName == key.MotherName ||
                          x.NormalizedFirstName == key.FirstName))
             .Take(200)
             .ToListAsync(ct);
+
+        // Four equal normalized names are at least Probable regardless of birth date and identity.
+        // Kept separate so a crowded birth-year bucket cannot hide these candidates.
+        var byFourNames = await db.Beneficiaries.AsNoTracking()
+            .Where(x => x.NormalizedLastName == key.LastName &&
+                        x.NormalizedFirstName == key.FirstName &&
+                        x.NormalizedFatherName == key.FatherName &&
+                        x.NormalizedMotherName == key.MotherName)
+            .Take(200)
+            .ToListAsync(ct);
+
+        return byBirthYear.Concat(byFourNames).DistinctBy(x => x.Id).ToList();
     }
 
     public async Task<int> GetNextDisambiguatorAsync(string matchKey, CancellationToken ct)

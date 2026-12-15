@@ -59,6 +59,15 @@ public static class BeneficiaryMatchScorer
             reasons |= BeneficiaryMatchReasons.SameBirthYear;
         }
 
+        // Four equal names are at least Probable (25+15+20+25 = 85) whatever the birth date and
+        // whatever the identity values: a different date or document number never vetoes a match.
+        if (input.FirstName == candidate.NormalizedFirstName &&
+            input.FatherName == candidate.NormalizedFatherName &&
+            input.LastName == candidate.NormalizedLastName &&
+            input.MotherName == candidate.NormalizedMotherName &&
+            score < ProbableThreshold)
+            score = ProbableThreshold;
+
         // Possible twins: same mother, last name and birth date, different first name.
         // Always shown to a human, never auto-resolved.
         var twinPattern =
