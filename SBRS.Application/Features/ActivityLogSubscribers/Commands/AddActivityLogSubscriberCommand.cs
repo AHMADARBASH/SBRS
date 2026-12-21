@@ -58,22 +58,18 @@ public sealed class AddActivityLogSubscriberCommandHandler(
         if (!activityLog.CanParticipantsChange(activityLog.Activity.ActivityCategory.IsOneDay))
             throw new DomainException("The activity log is completed.");
 
+        var entities = new List<ActivityLogSubscriberEntity>();
         foreach (var beneficiaryId in beneficiaryIds)
         {
-            // same eligibility rule as visits: exists, active, not merged away, enrolled at the facility
-            await VisitRules.GetEligibleBeneficiaryAsync(
+            await ActivityLogSubscriberRules.EnsureEligibleAsync(
                 beneficiaryId, c.FacilityId, beneficiaries, enrollments, ct);
+            await ActivityLogSubscriberRules.EnsureNotAlreadySubscribedAsync(
+                beneficiaryId, c.ActivityLogId, activityLogSubscribers, ct);
 
-            if (await activityLogSubscribers.ExistsAsync(beneficiaryId, c.ActivityLogId, ct))
-                throw new ConflictException(
-                    "A beneficiary is already subscribed to this activity log.");
-        }
-
-        var entities = beneficiaryIds
-            .Select(id => new ActivityLogSubscriberEntity(id, c.ActivityLogId))
-            .ToList();
-        foreach (var entity in entities)
+            var entity = ActivityLogSubscriberRules.Stage(beneficiaryId, c.ActivityLogId);
             await activityLogSubscribers.AddAsync(entity, ct);
+            entities.Add(entity);
+        }
 
         // one-day logs auto-record attendance only for today's session; a later join cannot backdate it
         if (activityLog.Activity.ActivityCategory.IsOneDay)

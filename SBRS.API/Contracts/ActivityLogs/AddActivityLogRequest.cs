@@ -5,4 +5,6 @@ public sealed record AddActivityLogRequest(
     DateOnly StartDate,
     DateOnly EndDate,
     string? Details,
-    IReadOnlyList<int>? DaysOfWeek);
+    IReadOnlyList<int>? DaysOfWeek,
+    IReadOnlyList<Guid>? BeneficiaryIds,
+    IReadOnlyList<Guid>? StaffIds);

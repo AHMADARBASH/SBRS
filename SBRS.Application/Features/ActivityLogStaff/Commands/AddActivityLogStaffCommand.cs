@@ -53,24 +53,18 @@ public sealed class AddActivityLogStaffCommandHandler(
         if (!activityLog.CanParticipantsChange(activityLog.Activity.ActivityCategory.IsOneDay))
             throw new DomainException("The activity log is completed.");
 
+        var entities = new List<ActivityLogStaffEntity>();
         foreach (var staffId in staffIds)
         {
-            var staffMember = await staff.GetByIdAsync(staffId, c.FacilityId, ct)
-                              ?? throw new NotFoundException(nameof(StaffEntity), staffId);
+            await ActivityLogStaffRules.EnsureActiveInFacilityAsync(
+                staffId, c.FacilityId, staff, ct);
+            await ActivityLogStaffRules.EnsureNotAlreadyAssignedAsync(
+                staffId, c.ActivityLogId, activityLogStaff, ct);
 
-            if (!staffMember.IsActive)
-                throw new DomainException("An inactive staff member cannot be assigned to an activity log.");
-
-            if (await activityLogStaff.ExistsAsync(staffId, c.ActivityLogId, ct))
-                throw new ConflictException(
-                    "A staff member is already assigned to this activity log.");
-        }
-
-        var entities = staffIds
-            .Select(id => new ActivityLogStaffEntity(c.ActivityLogId, id))
-            .ToList();
-        foreach (var entity in entities)
+            var entity = ActivityLogStaffRules.Stage(c.ActivityLogId, staffId);
             await activityLogStaff.AddAsync(entity, ct);
+            entities.Add(entity);
+        }
 
         await uow.SaveChangesAsync(ct);
 

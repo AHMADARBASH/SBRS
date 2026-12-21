@@ -1,3 +1,5 @@
+using SBRS.Application.Features.ActivityLogStaff.DTOs;
+using SBRS.Application.Features.ActivityLogSubscribers.DTOs;
 using SBRS.Application.Features.Activities.DTOs;
 using SBRS.Application.Features.Facilities.DTOs;
 
@@ -12,4 +14,6 @@ public sealed record ActivityLogDto(
     string? Details,
     bool IsActive,
     ActivityDto Activity,
-    FacilityDto Facility);
+    FacilityDto Facility,
+    IReadOnlyList<ActivityLogSubscriberDto>? Subscribers = null,
+    IReadOnlyList<ActivityLogStaffDto>? Staff = null);
