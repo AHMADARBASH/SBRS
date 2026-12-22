@@ -116,6 +116,8 @@ services.AddScoped<IFacilityCategoryRepository, FacilityCategoryRepository>();
         services.AddScoped<IWorkingAddressRepository, WorkingAddressRepository>();
         services.AddScoped<ClinicTypeSeeder>();
         services.AddScoped<NationalitySeeder>();
+        services.AddScoped<IAgeCategoryGroupRepository, AgeCategoryGroupRepository>();
+        services.AddScoped<IAgeCategoryRepository, AgeCategoryRepository>();
 
         return services;
     }

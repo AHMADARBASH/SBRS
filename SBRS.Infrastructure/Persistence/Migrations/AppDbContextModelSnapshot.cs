@@ -1067,6 +1067,128 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("address_types", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.AgeCategoryEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AgeCategoryGroupId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("age_category_group_id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("en_name");
+
+                    b.Property<int>("From")
+                        .HasColumnType("integer")
+                        .HasColumnName("from");
+
+                    b.Property<int>("To")
+                        .HasColumnType("integer")
+                        .HasColumnName("to");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_age_categories");
+
+                    b.HasIndex("AgeCategoryGroupId")
+                        .HasDatabaseName("ix_age_categories_age_category_group_id");
+
+                    b.HasIndex("AgeCategoryGroupId", "ArName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_age_categories_age_category_group_id_ar_name");
+
+                    b.HasIndex("AgeCategoryGroupId", "EnName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_age_categories_age_category_group_id_en_name");
+
+                    b.ToTable("age_categories", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_age_categories_from_non_negative", "\"from\" >= 0");
+
+                            t.HasCheckConstraint("ck_age_categories_to_ge_from", "\"to\" >= \"from\"");
+                        });
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.AgeCategoryGroupEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("en_name");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_age_category_groups");
+
+                    b.HasIndex("ArName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_age_category_groups_ar_name");
+
+                    b.HasIndex("EnName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_age_category_groups_en_name");
+
+                    b.ToTable("age_category_groups", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryChronicDiseaseEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3914,6 +4036,18 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_addresses_areas_area_id");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.AgeCategoryEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.AgeCategoryGroupEntity", "AgeCategoryGroup")
+                        .WithMany("AgeCategories")
+                        .HasForeignKey("AgeCategoryGroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_age_categories_age_category_groups_age_category_group_id");
+
+                    b.Navigation("AgeCategoryGroup");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryChronicDiseaseEntity", b =>
                 {
                     b.HasOne("SBRS.Domain.Entities.BeneficiaryEntity", null)
@@ -4388,6 +4522,11 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_refresh_tokens_asp_net_users_user_id");
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.AgeCategoryGroupEntity", b =>
+                {
+                    b.Navigation("AgeCategories");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryConsultationEntity", b =>

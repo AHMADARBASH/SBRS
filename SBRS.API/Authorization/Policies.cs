@@ -48,6 +48,8 @@ public static class Policies
     public const string ManageActivityLogStaffAttendance = "ManageActivityLogStaffAttendance"; // DataEntry + FacilityAdmin
     public const string ManageActivityLogSessions = "ManageActivityLogSessions"; // DataEntry + FacilityAdmin
     public const string ManageAttendance = "ManageAttendance";             // DataEntry + FacilityAdmin
+    public const string ManageAgeCategoryGroups = "ManageAgeCategoryGroups"; // SystemAdmin
+    public const string ManageAgeCategories = "ManageAgeCategories";         // SystemAdmin
 
     public static void Configure(AuthorizationOptions options)
     {
@@ -153,6 +155,10 @@ public static class Policies
             Roles.DataEntry, Roles.FacilityAdmin));
 
         options.AddPolicy(ManageAttendance, p => p.RequireRole(Roles.DataEntry, Roles.FacilityAdmin));
+
+        options.AddPolicy(ManageAgeCategoryGroups, p => p.RequireRole(Roles.SystemAdmin));
+
+        options.AddPolicy(ManageAgeCategories, p => p.RequireRole(Roles.SystemAdmin));
 
         // More policies are added as modules are built, for example:
         // ManageUsers, ManageClinics, ManageMedicines, EnterPatientData, ViewReports

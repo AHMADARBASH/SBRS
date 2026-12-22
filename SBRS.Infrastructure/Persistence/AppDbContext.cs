@@ -72,6 +72,8 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<ActivityLogStaffEntity> ActivityLogStaff => Set<ActivityLogStaffEntity>();
         public DbSet<ActivityLogStaffAttendanceEntity> ActivityLogStaffAttendances => Set<ActivityLogStaffAttendanceEntity>();
         public DbSet<ErrorLogEntity> Errors => Set<ErrorLogEntity>();
+        public DbSet<AgeCategoryGroupEntity> AgeCategoryGroups => Set<AgeCategoryGroupEntity>();
+        public DbSet<AgeCategoryEntity> AgeCategories => Set<AgeCategoryEntity>();
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
