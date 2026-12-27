@@ -13,6 +13,9 @@ public interface IVisitRepository
     /// </summary>
     Task<VisitEntity?> GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct);
 
+    /// <summary>Active visit of the user's own facility with the relations embedded in VisitDto.</summary>
+    Task<VisitEntity?> GetByIdWithDetailsAsync(Guid id, Guid facilityId, CancellationToken ct);
+
     /// <summary>
     /// Active visits, newest first, of beneficiaries actively enrolled at facilityId — from every
     /// facility. When beneficiaryId is set, limited to that beneficiary.

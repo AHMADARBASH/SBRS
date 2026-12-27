@@ -22,16 +22,18 @@ public class VisitRepository(AppDbContext db) : IVisitRepository
             .FirstOrDefaultAsync(v => v.Id == id && v.FacilityId == facilityId && v.IsActive, ct);
 
     public Task<VisitEntity?> GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct) =>
-        EnrolledIn(facilityId).AsNoTracking()
-            .Include(v => v.Beneficiary)
+        WithDetails(EnrolledIn(facilityId).AsNoTracking())
             .FirstOrDefaultAsync(v => v.Id == id, ct);
+
+    public Task<VisitEntity?> GetByIdWithDetailsAsync(Guid id, Guid facilityId, CancellationToken ct) =>
+        WithDetails(db.Visits.AsNoTracking())
+            .FirstOrDefaultAsync(v => v.Id == id && v.FacilityId == facilityId && v.IsActive, ct);
 
     public async Task<(IReadOnlyList<VisitEntity> Items, int TotalCount)> GetPagedAsync(Guid facilityId,
         Guid? beneficiaryId, int page, int pageSize, CancellationToken ct)
     {
-        var query = EnrolledIn(facilityId).AsNoTracking()
-            .Where(v => beneficiaryId == null || v.BeneficiaryId == beneficiaryId)
-            .Include(v => v.Beneficiary);
+        var query = WithDetails(EnrolledIn(facilityId).AsNoTracking())
+            .Where(v => beneficiaryId == null || v.BeneficiaryId == beneficiaryId);
 
         var totalCount = await query.CountAsync(ct);
 
@@ -53,4 +55,22 @@ public class VisitRepository(AppDbContext db) : IVisitRepository
 
     public async Task AddAsync(VisitEntity visit, CancellationToken ct) =>
         await db.Visits.AddAsync(visit, ct);
+
+    // the response nests the full beneficiary and the full facility (branch, area, type, category, sector, capabilities).
+    // No IsActive or facility-scope predicate on the facility: historical visits keep their deactivated facility.
+    private static IQueryable<VisitEntity> WithDetails(IQueryable<VisitEntity> query)
+        => query.Include(v => v.Beneficiary)
+                .Include(v => v.Facility)
+                    .ThenInclude(f => f.Branch)
+                .Include(v => v.Facility)
+                    .ThenInclude(f => f.Area)
+                .Include(v => v.Facility)
+                    .ThenInclude(f => f.FacilityType)
+                .Include(v => v.Facility)
+                    .ThenInclude(f => f.FacilityCategory)
+                        .ThenInclude(c => c.Sector)
+                .Include(v => v.Facility)
+                    .ThenInclude(f => f.FacilityCategory)
+                        .ThenInclude(c => c.Capabilities.Where(l => l.IsActive))
+                            .ThenInclude(l => l.FacilityCapability);
 }

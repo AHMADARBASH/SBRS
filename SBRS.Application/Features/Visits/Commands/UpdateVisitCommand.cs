@@ -60,6 +60,9 @@ public sealed class UpdateVisitCommandHandler(
         visit.Update(visitDate, c.Weight, c.Height, c.IsPregnant);
         await unitOfWork.SaveChangesAsync(ct);
 
-        return visit.ToDto(beneficiary);
+        var updated = await visits.GetByIdWithDetailsAsync(visit.Id, c.FacilityId, ct)
+                      ?? throw new NotFoundException(nameof(VisitEntity), visit.Id);
+
+        return updated.ToDto();
     }
 }

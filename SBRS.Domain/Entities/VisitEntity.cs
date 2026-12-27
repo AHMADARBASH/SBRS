@@ -27,6 +27,7 @@ public class VisitEntity : BaseEntity
     public bool IsActive { get; private set; } = true;
 
     public BeneficiaryEntity Beneficiary { get; private set; } = default!;
+    public FacilityEntity Facility { get; private set; } = default!;
 
     public void Update(DateOnly visitDate, decimal? weight, decimal? height, bool? isPregnant) =>
         SetValues(visitDate, weight, height, isPregnant);

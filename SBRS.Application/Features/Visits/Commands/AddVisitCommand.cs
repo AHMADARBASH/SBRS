@@ -57,6 +57,9 @@ public sealed class AddVisitCommandHandler(
         await visits.AddAsync(visit, ct);
         await unitOfWork.SaveChangesAsync(ct);
 
-        return visit.ToDto(beneficiary);
+        var created = await visits.GetByIdWithDetailsAsync(visit.Id, c.FacilityId, ct)
+                      ?? throw new NotFoundException(nameof(VisitEntity), visit.Id);
+
+        return created.ToDto();
     }
 }
