@@ -1,9 +1,9 @@
 {
     "version":  1,
-    "generated":  "2026-12-22T12:26:53",
+    "generated":  "2026-12-27T10:02:12",
     "root":  "D:\\.net apps\\SBRS",
     "fileCount":  754,
-    "changedCount":  1,
+    "changedCount":  13,
     "deletedCount":  0,
     "mode":  "refresh",
     "nodes":  [
@@ -14592,156 +14592,6 @@
                       "file":  "SBRS.Application/Features/BeneficiaryConsultations/Mappings/BeneficiaryConsultationMappings.cs"
                   },
                   {
-                      "id":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
-                      "label":  "GetBeneficiaryConsultationByIdQuery.cs",
-                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs"
-                  },
-                  {
-                      "methods":  [
-
-                                  ],
-                      "id":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQuery",
-                      "type":  "record",
-                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
-                      "base":  "",
-                      "role":  "operation",
-                      "name":  "GetBeneficiaryConsultationByIdQuery",
-                      "interfaces":  [
-                                         "IRequest"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "GetBeneficiaryConsultationByIdQueryValidator",
-                                          "returnType":  "public",
-                                          "parameters":  "",
-                                          "signature":  "public GetBeneficiaryConsultationByIdQueryValidator()"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryValidator",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
-                      "base":  "AbstractValidator",
-                      "role":  "validator",
-                      "name":  "GetBeneficiaryConsultationByIdQueryValidator",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "Handle",
-                                          "returnType":  "Task\u003cBeneficiaryConsultationDto\u003e",
-                                          "parameters":  "\n        GetBeneficiaryConsultationByIdQuery q, CancellationToken ct",
-                                          "signature":  "Task\u003cBeneficiaryConsultationDto\u003e Handle(\n        GetBeneficiaryConsultationByIdQuery q, CancellationToken ct)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryHandler",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
-                      "base":  "",
-                      "role":  "handler",
-                      "name":  "GetBeneficiaryConsultationByIdQueryHandler",
-                      "interfaces":  [
-                                         "IRequestHandler"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs"
-                  },
-                  {
-                      "id":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
-                      "label":  "GetBeneficiaryConsultationsByVisitIdQuery.cs",
-                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs"
-                  },
-                  {
-                      "methods":  [
-
-                                  ],
-                      "id":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQuery",
-                      "type":  "record",
-                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
-                      "base":  "",
-                      "role":  "operation",
-                      "name":  "GetBeneficiaryConsultationsByVisitIdQuery",
-                      "interfaces":  [
-                                         "IRequest",
-                                         "IReadOnlyList"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "GetBeneficiaryConsultationsByVisitIdQueryValidator",
-                                          "returnType":  "public",
-                                          "parameters":  "",
-                                          "signature":  "public GetBeneficiaryConsultationsByVisitIdQueryValidator()"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryValidator",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
-                      "base":  "AbstractValidator",
-                      "role":  "validator",
-                      "name":  "GetBeneficiaryConsultationsByVisitIdQueryValidator",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "Handle",
-                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDto\u003e\u003e",
-                                          "parameters":  "\n        GetBeneficiaryConsultationsByVisitIdQuery q, CancellationToken ct",
-                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDto\u003e\u003e Handle(\n        GetBeneficiaryConsultationsByVisitIdQuery q, CancellationToken ct)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryHandler",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
-                      "base":  "",
-                      "role":  "handler",
-                      "name":  "GetBeneficiaryConsultationsByVisitIdQueryHandler",
-                      "interfaces":  [
-                                         "IRequestHandler",
-                                         "IReadOnlyList"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs"
-                  },
-                  {
                       "id":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsQuery.cs",
                       "type":  "file",
                       "path":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsQuery.cs",
@@ -23978,87 +23828,6 @@
                       "file":  "SBRS.Application/Features/Users/Queries/GetRolesQuery.cs"
                   },
                   {
-                      "id":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
-                      "label":  "AddVisitCommand.cs",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
-                  },
-                  {
-                      "methods":  [
-
-                                  ],
-                      "id":  "type:record:SBRS.Application.Features.Visits.Commands.AddVisitCommand",
-                      "type":  "record",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
-                      "base":  "",
-                      "role":  "operation",
-                      "name":  "AddVisitCommand",
-                      "interfaces":  [
-                                         "IRequest"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Commands",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "AddVisitCommandValidator",
-                                          "returnType":  "public",
-                                          "parameters":  "",
-                                          "signature":  "public AddVisitCommandValidator()"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandValidator",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
-                      "base":  "AbstractValidator",
-                      "role":  "validator",
-                      "name":  "AddVisitCommandValidator",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Commands",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "Handle",
-                                          "returnType":  "Task\u003cVisitDto\u003e",
-                                          "parameters":  "AddVisitCommand c, CancellationToken ct",
-                                          "signature":  "Task\u003cVisitDto\u003e Handle(AddVisitCommand c, CancellationToken ct)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandHandler",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
-                      "base":  "",
-                      "role":  "handler",
-                      "name":  "AddVisitCommandHandler",
-                      "interfaces":  [
-                                         "IRequestHandler"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Commands",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
-                  },
-                  {
-                      "id":  "feature:Visits",
-                      "type":  "feature",
-                      "name":  "Visits",
-                      "path":  "SBRS.Application/Features/Visits",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
-                  },
-                  {
                       "id":  "file:SBRS.Application/Features/Visits/Commands/DeleteVisitCommand.cs",
                       "type":  "file",
                       "path":  "SBRS.Application/Features/Visits/Commands/DeleteVisitCommand.cs",
@@ -24205,215 +23974,6 @@
 
                                      ],
                       "file":  "SBRS.Application/Features/Visits/Commands/UpdateVisitCommand.cs"
-                  },
-                  {
-                      "id":  "file:SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
-                      "label":  "VisitDto.cs",
-                      "sourceFile":  "SBRS.Application/Features/Visits/DTOs/VisitDto.cs"
-                  },
-                  {
-                      "methods":  [
-
-                                  ],
-                      "id":  "type:record:SBRS.Application.Features.Visits.DTOs.VisitDto",
-                      "type":  "record",
-                      "sourceFile":  "SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
-                      "base":  "",
-                      "name":  "VisitDto",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.DTOs",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/DTOs/VisitDto.cs"
-                  },
-                  {
-                      "id":  "file:SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
-                      "label":  "VisitMappings.cs",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Mappings/VisitMappings.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "ToDto",
-                                          "returnType":  "VisitDto",
-                                          "parameters":  "this VisitEntity v",
-                                          "signature":  "VisitDto ToDto(this VisitEntity v)"
-                                      },
-                                      {
-                                          "name":  "ToDto",
-                                          "returnType":  "VisitDto",
-                                          "parameters":  "this VisitEntity v, BeneficiaryEntity beneficiary",
-                                          "signature":  "VisitDto ToDto(this VisitEntity v, BeneficiaryEntity beneficiary)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.Visits.Mappings.VisitMappings",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
-                      "base":  "",
-                      "name":  "VisitMappings",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Mappings",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Mappings/VisitMappings.cs"
-                  },
-                  {
-                      "id":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
-                      "label":  "GetVisitByIdQuery.cs",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs"
-                  },
-                  {
-                      "methods":  [
-
-                                  ],
-                      "id":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitByIdQuery",
-                      "type":  "record",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
-                      "base":  "",
-                      "role":  "operation",
-                      "name":  "GetVisitByIdQuery",
-                      "interfaces":  [
-                                         "IRequest"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "GetVisitByIdQueryValidator",
-                                          "returnType":  "public",
-                                          "parameters":  "",
-                                          "signature":  "public GetVisitByIdQueryValidator()"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryValidator",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
-                      "base":  "AbstractValidator",
-                      "role":  "validator",
-                      "name":  "GetVisitByIdQueryValidator",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "Handle",
-                                          "returnType":  "Task\u003cVisitDto\u003e",
-                                          "parameters":  "GetVisitByIdQuery q, CancellationToken ct",
-                                          "signature":  "Task\u003cVisitDto\u003e Handle(GetVisitByIdQuery q, CancellationToken ct)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryHandler",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
-                      "base":  "",
-                      "role":  "handler",
-                      "name":  "GetVisitByIdQueryHandler",
-                      "interfaces":  [
-                                         "IRequestHandler"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs"
-                  },
-                  {
-                      "id":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
-                      "label":  "GetVisitsQuery.cs",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs"
-                  },
-                  {
-                      "methods":  [
-
-                                  ],
-                      "id":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitsQuery",
-                      "type":  "record",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
-                      "base":  "",
-                      "role":  "operation",
-                      "name":  "GetVisitsQuery",
-                      "interfaces":  [
-                                         "IRequest"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "GetVisitsQueryValidator",
-                                          "returnType":  "public",
-                                          "parameters":  "",
-                                          "signature":  "public GetVisitsQueryValidator()"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryValidator",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
-                      "base":  "AbstractValidator",
-                      "role":  "validator",
-                      "name":  "GetVisitsQueryValidator",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "Handle",
-                                          "returnType":  "Task\u003cPagedResult\u003cVisitDto\u003e\u003e",
-                                          "parameters":  "GetVisitsQuery q, CancellationToken ct",
-                                          "signature":  "Task\u003cPagedResult\u003cVisitDto\u003e\u003e Handle(GetVisitsQuery q, CancellationToken ct)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryHandler",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
-                      "base":  "",
-                      "role":  "handler",
-                      "name":  "GetVisitsQueryHandler",
-                      "interfaces":  [
-                                         "IRequestHandler"
-                                     ],
-                      "namespace":  "SBRS.Application.Features.Visits.Queries",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs"
                   },
                   {
                       "id":  "file:SBRS.Application/Features/Visits/VisitRules.cs",
@@ -29903,103 +29463,6 @@
                       "sourceFile":  "SBRS.Domain/Entities/StaffTypeEntity.cs"
                   },
                   {
-                      "id":  "file:SBRS.Domain/Entities/VisitEntity.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Domain/Entities/VisitEntity.cs",
-                      "label":  "VisitEntity.cs",
-                      "sourceFile":  "SBRS.Domain/Entities/VisitEntity.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "VisitEntity",
-                                          "returnType":  "private",
-                                          "parameters":  "",
-                                          "signature":  "private VisitEntity()"
-                                      },
-                                      {
-                                          "name":  "VisitEntity",
-                                          "returnType":  "public",
-                                          "parameters":  "Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\n        decimal? weight, decimal? height, bool? isPregnant",
-                                          "signature":  "public VisitEntity(Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\n        decimal? weight, decimal? height, bool? isPregnant)"
-                                      },
-                                      {
-                                          "name":  "Update",
-                                          "returnType":  "void",
-                                          "parameters":  "DateOnly visitDate, decimal? weight, decimal? height, bool? isPregnant",
-                                          "signature":  "void Update(DateOnly visitDate, decimal? weight, decimal? height, bool? isPregnant)"
-                                      },
-                                      {
-                                          "name":  "Deactivate",
-                                          "returnType":  "void",
-                                          "parameters":  "",
-                                          "signature":  "void Deactivate()"
-                                      },
-                                      {
-                                          "name":  "SetValues",
-                                          "returnType":  "void",
-                                          "parameters":  "DateOnly visitDate, decimal? weight, decimal? height, bool? isPregnant",
-                                          "signature":  "void SetValues(DateOnly visitDate, decimal? weight, decimal? height, bool? isPregnant)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Domain.Entities.VisitEntity",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Domain/Entities/VisitEntity.cs",
-                      "base":  "BaseEntity",
-                      "role":  "entity",
-                      "name":  "VisitEntity",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Domain.Entities",
-                      "properties":  [
-                                         {
-                                             "name":  "FacilityId",
-                                             "type":  "Guid"
-                                         },
-                                         {
-                                             "name":  "BeneficiaryId",
-                                             "type":  "Guid"
-                                         },
-                                         {
-                                             "name":  "VisitDate",
-                                             "type":  "DateOnly"
-                                         },
-                                         {
-                                             "name":  "Weight",
-                                             "type":  "decimal?"
-                                         },
-                                         {
-                                             "name":  "Height",
-                                             "type":  "decimal?"
-                                         },
-                                         {
-                                             "name":  "IsPregnant",
-                                             "type":  "bool?"
-                                         },
-                                         {
-                                             "name":  "IsActive",
-                                             "type":  "bool"
-                                         },
-                                         {
-                                             "name":  "Beneficiary",
-                                             "type":  "BeneficiaryEntity"
-                                         }
-                                     ],
-                      "file":  "SBRS.Domain/Entities/VisitEntity.cs"
-                  },
-                  {
-                      "id":  "entity:VisitEntity",
-                      "type":  "entity",
-                      "name":  "VisitEntity",
-                      "typeRef":  "type:class:SBRS.Domain.Entities.VisitEntity",
-                      "fks":  [
-                                  "FacilityId",
-                                  "BeneficiaryId"
-                              ],
-                      "sourceFile":  "SBRS.Domain/Entities/VisitEntity.cs"
-                  },
-                  {
                       "id":  "file:SBRS.Domain/Entities/WorkingAddressEntity.cs",
                       "type":  "file",
                       "path":  "SBRS.Domain/Entities/WorkingAddressEntity.cs",
@@ -30857,79 +30320,6 @@
 
                                      ],
                       "file":  "SBRS.Domain/Interfaces/IAddressTypeRepository.cs"
-                  },
-                  {
-                      "id":  "file:SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs",
-                      "label":  "IBeneficiaryConsultationRepository.cs",
-                      "sourceFile":  "SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "GetByIdAsync",
-                                          "returnType":  "Task\u003cBeneficiaryConsultationEntity?\u003e",
-                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
-                                          "signature":  "Task\u003cBeneficiaryConsultationEntity?\u003e GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "GetByVisitIdAsync",
-                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e",
-                                          "parameters":  "Guid visitId, Guid facilityId,\n        CancellationToken ct",
-                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e GetByVisitIdAsync(Guid visitId, Guid facilityId,\n        CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "GetActiveByVisitIdAsync",
-                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e",
-                                          "parameters":  "Guid visitId,\n        CancellationToken ct",
-                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e GetActiveByVisitIdAsync(Guid visitId,\n        CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "ExistsAsync",
-                                          "returnType":  "Task\u003cbool\u003e",
-                                          "parameters":  "Guid visitId, Guid clinicId, Guid doctorId, Guid? excludeId, CancellationToken ct",
-                                          "signature":  "Task\u003cbool\u003e ExistsAsync(Guid visitId, Guid clinicId, Guid doctorId, Guid? excludeId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "AddAsync",
-                                          "returnType":  "Task",
-                                          "parameters":  "BeneficiaryConsultationEntity consultation, CancellationToken ct",
-                                          "signature":  "Task AddAsync(BeneficiaryConsultationEntity consultation, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "GetDetailsByConsultationIdAsync",
-                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e",
-                                          "parameters":  "\n        Guid consultationId, CancellationToken ct",
-                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e GetDetailsByConsultationIdAsync(\n        Guid consultationId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "GetActiveDetailsByVisitIdAsync",
-                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e",
-                                          "parameters":  "\n        Guid visitId, CancellationToken ct",
-                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e GetActiveDetailsByVisitIdAsync(\n        Guid visitId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "AddDetailAsync",
-                                          "returnType":  "Task",
-                                          "parameters":  "BeneficiaryConsultationDetailEntity detail, CancellationToken ct",
-                                          "signature":  "Task AddDetailAsync(BeneficiaryConsultationDetailEntity detail, CancellationToken ct)"
-                                      }
-                                  ],
-                      "id":  "type:interface:SBRS.Domain.Interfaces.IBeneficiaryConsultationRepository",
-                      "type":  "interface",
-                      "sourceFile":  "SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs",
-                      "base":  "",
-                      "role":  "repository-interface",
-                      "name":  "IBeneficiaryConsultationRepository",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Domain.Interfaces",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs"
                   },
                   {
                       "id":  "file:SBRS.Domain/Interfaces/IBeneficiaryIdentityRepository.cs",
@@ -32721,49 +32111,6 @@
 
                                      ],
                       "file":  "SBRS.Domain/Interfaces/IUnitOfWork.cs"
-                  },
-                  {
-                      "id":  "file:SBRS.Domain/Interfaces/IVisitRepository.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Domain/Interfaces/IVisitRepository.cs",
-                      "label":  "IVisitRepository.cs",
-                      "sourceFile":  "SBRS.Domain/Interfaces/IVisitRepository.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "GetByIdAsync",
-                                          "returnType":  "Task\u003cVisitEntity?\u003e",
-                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
-                                          "signature":  "Task\u003cVisitEntity?\u003e GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "ExistsActiveOnDateAsync",
-                                          "returnType":  "Task\u003cbool\u003e",
-                                          "parameters":  "Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\n        Guid? excludeId, CancellationToken ct",
-                                          "signature":  "Task\u003cbool\u003e ExistsActiveOnDateAsync(Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\n        Guid? excludeId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "AddAsync",
-                                          "returnType":  "Task",
-                                          "parameters":  "VisitEntity visit, CancellationToken ct",
-                                          "signature":  "Task AddAsync(VisitEntity visit, CancellationToken ct)"
-                                      }
-                                  ],
-                      "id":  "type:interface:SBRS.Domain.Interfaces.IVisitRepository",
-                      "type":  "interface",
-                      "sourceFile":  "SBRS.Domain/Interfaces/IVisitRepository.cs",
-                      "base":  "",
-                      "role":  "repository-interface",
-                      "name":  "IVisitRepository",
-                      "interfaces":  [
-
-                                     ],
-                      "namespace":  "SBRS.Domain.Interfaces",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Domain/Interfaces/IVisitRepository.cs"
                   },
                   {
                       "id":  "file:SBRS.Domain/Interfaces/IWorkingAddressRepository.cs",
@@ -35007,36 +34354,6 @@
                       "file":  "SBRS.Infrastructure/Persistence/Configurations/StaffTypeConfiguration.cs"
                   },
                   {
-                      "id":  "file:SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs",
-                      "label":  "VisitConfiguration.cs",
-                      "sourceFile":  "SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "Configure",
-                                          "returnType":  "void",
-                                          "parameters":  "EntityTypeBuilder\u003cVisitEntity\u003e builder",
-                                          "signature":  "void Configure(EntityTypeBuilder\u003cVisitEntity\u003e builder)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Infrastructure.Persistence.Configurations.VisitConfiguration",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs",
-                      "base":  "",
-                      "name":  "VisitConfiguration",
-                      "interfaces":  [
-                                         "IEntityTypeConfiguration"
-                                     ],
-                      "namespace":  "SBRS.Infrastructure.Persistence.Configurations",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs"
-                  },
-                  {
                       "id":  "file:SBRS.Infrastructure/Persistence/Configurations/WorkingAddressConfiguration.cs",
                       "type":  "file",
                       "path":  "SBRS.Infrastructure/Persistence/Configurations/WorkingAddressConfiguration.cs",
@@ -35784,97 +35101,6 @@
 
                                      ],
                       "file":  "SBRS.Infrastructure/Persistence/Repositories/AddressTypeRepository.cs"
-                  },
-                  {
-                      "id":  "file:SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs",
-                      "label":  "BeneficiaryConsultationRepository.cs",
-                      "sourceFile":  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "WithDetails",
-                                          "returnType":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e",
-                                          "parameters":  "\n        IQueryable\u003cBeneficiaryConsultationEntity\u003e query",
-                                          "signature":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e WithDetails(\n        IQueryable\u003cBeneficiaryConsultationEntity\u003e query)"
-                                      },
-                                      {
-                                          "name":  "Scoped",
-                                          "returnType":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e",
-                                          "parameters":  "Guid facilityId",
-                                          "signature":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e Scoped(Guid facilityId)"
-                                      },
-                                      {
-                                          "name":  "GetByIdAsync",
-                                          "returnType":  "Task\u003cBeneficiaryConsultationEntity?\u003e",
-                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
-                                          "signature":  "Task\u003cBeneficiaryConsultationEntity?\u003e GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "GetByVisitIdAsync",
-                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e",
-                                          "parameters":  "Guid visitId,\n        Guid facilityId, CancellationToken ct",
-                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e GetByVisitIdAsync(Guid visitId,\n        Guid facilityId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "WithDetails",
-                                          "returnType":  "await",
-                                          "parameters":  "Scoped(facilityId",
-                                          "signature":  "await WithDetails(Scoped(facilityId)"
-                                      },
-                                      {
-                                          "name":  "GetActiveByVisitIdAsync",
-                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e",
-                                          "parameters":  "Guid visitId,\n        CancellationToken ct",
-                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e GetActiveByVisitIdAsync(Guid visitId,\n        CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "ExistsAsync",
-                                          "returnType":  "Task\u003cbool\u003e",
-                                          "parameters":  "Guid visitId, Guid clinicId, Guid doctorId, Guid? excludeId,\n        CancellationToken ct",
-                                          "signature":  "Task\u003cbool\u003e ExistsAsync(Guid visitId, Guid clinicId, Guid doctorId, Guid? excludeId,\n        CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "AddAsync",
-                                          "returnType":  "Task",
-                                          "parameters":  "BeneficiaryConsultationEntity consultation, CancellationToken ct",
-                                          "signature":  "Task AddAsync(BeneficiaryConsultationEntity consultation, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "GetDetailsByConsultationIdAsync",
-                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e",
-                                          "parameters":  "\n        Guid consultationId, CancellationToken ct",
-                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e GetDetailsByConsultationIdAsync(\n        Guid consultationId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "GetActiveDetailsByVisitIdAsync",
-                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e",
-                                          "parameters":  "\n        Guid visitId, CancellationToken ct",
-                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e GetActiveDetailsByVisitIdAsync(\n        Guid visitId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "AddDetailAsync",
-                                          "returnType":  "Task",
-                                          "parameters":  "BeneficiaryConsultationDetailEntity detail, CancellationToken ct",
-                                          "signature":  "Task AddDetailAsync(BeneficiaryConsultationDetailEntity detail, CancellationToken ct)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Infrastructure.Persistence.Repositories.BeneficiaryConsultationRepository",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs",
-                      "base":  "",
-                      "role":  "repository-impl",
-                      "name":  "BeneficiaryConsultationRepository",
-                      "interfaces":  [
-                                         "IBeneficiaryConsultationRepository"
-                                     ],
-                      "namespace":  "SBRS.Infrastructure.Persistence.Repositories",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs"
                   },
                   {
                       "id":  "file:SBRS.Infrastructure/Persistence/Repositories/BeneficiaryIdentityRepository.cs",
@@ -37704,49 +36930,6 @@
                       "file":  "SBRS.Infrastructure/Persistence/Repositories/StaffTypeRepository.cs"
                   },
                   {
-                      "id":  "file:SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs",
-                      "type":  "file",
-                      "path":  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs",
-                      "label":  "VisitRepository.cs",
-                      "sourceFile":  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs"
-                  },
-                  {
-                      "methods":  [
-                                      {
-                                          "name":  "GetByIdAsync",
-                                          "returnType":  "Task\u003cVisitEntity?\u003e",
-                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
-                                          "signature":  "Task\u003cVisitEntity?\u003e GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "ExistsActiveOnDateAsync",
-                                          "returnType":  "Task\u003cbool\u003e",
-                                          "parameters":  "Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\n        Guid? excludeId, CancellationToken ct",
-                                          "signature":  "Task\u003cbool\u003e ExistsActiveOnDateAsync(Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\n        Guid? excludeId, CancellationToken ct)"
-                                      },
-                                      {
-                                          "name":  "AddAsync",
-                                          "returnType":  "Task",
-                                          "parameters":  "VisitEntity visit, CancellationToken ct",
-                                          "signature":  "Task AddAsync(VisitEntity visit, CancellationToken ct)"
-                                      }
-                                  ],
-                      "id":  "type:class:SBRS.Infrastructure.Persistence.Repositories.VisitRepository",
-                      "type":  "class",
-                      "sourceFile":  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs",
-                      "base":  "",
-                      "role":  "repository-impl",
-                      "name":  "VisitRepository",
-                      "interfaces":  [
-                                         "IVisitRepository"
-                                     ],
-                      "namespace":  "SBRS.Infrastructure.Persistence.Repositories",
-                      "properties":  [
-
-                                     ],
-                      "file":  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs"
-                  },
-                  {
                       "id":  "file:SBRS.Infrastructure/Persistence/Repositories/WorkingAddressRepository.cs",
                       "type":  "file",
                       "path":  "SBRS.Infrastructure/Persistence/Repositories/WorkingAddressRepository.cs",
@@ -38136,8 +37319,8 @@
                                       {
                                           "name":  "new",
                                           "returnType":  "[",
-                                          "parameters":  "\"dbeade04-9647-4c6e-b8f9-23adb8c48684\", \"FAMILY_BOOK\", \"ط·آ·ط¢آ¯ط·آ¸ط¸آ¾ط·آ·ط¹آ¾ط·آ·ط¢آ± ط·آ·ط¢آ¹ط·آ·ط¢آ§ط·آ·ط¢آ¦ط·آ¸أ¢â‚¬â€چط·آ·ط¢آ©\", \"Family Book\",\n            @\"^[\\p{L}\\p{N}/-]{1,30}$\", 2",
-                                          "signature":  "[ new(\"dbeade04-9647-4c6e-b8f9-23adb8c48684\", \"FAMILY_BOOK\", \"ط·آ·ط¢آ¯ط·آ¸ط¸آ¾ط·آ·ط¹آ¾ط·آ·ط¢آ± ط·آ·ط¢آ¹ط·آ·ط¢آ§ط·آ·ط¢آ¦ط·آ¸أ¢â‚¬â€چط·آ·ط¢آ©\", \"Family Book\",\n            @\"^[\\p{L}\\p{N}/-]{1,30}$\", 2)"
+                                          "parameters":  "\"dbeade04-9647-4c6e-b8f9-23adb8c48684\", \"FAMILY_BOOK\", \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¹ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ± ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¹ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ©\", \"Family Book\",\n            @\"^[\\p{L}\\p{N}/-]{1,30}$\", 2",
+                                          "signature":  "[ new(\"dbeade04-9647-4c6e-b8f9-23adb8c48684\", \"FAMILY_BOOK\", \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¹ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ± ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¹ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ©\", \"Family Book\",\n            @\"^[\\p{L}\\p{N}/-]{1,30}$\", 2)"
                                       }
                                   ],
                       "id":  "type:class:SBRS.Infrastructure.Persistence.Seed.IdentityTypeSeed",
@@ -38207,8 +37390,8 @@
                                       {
                                           "name":  "new",
                                           "returnType":  "[",
-                                          "parameters":  "\"Afghan\", \"ط·آ·ط¢آ£ط·آ¸ط¸آ¾ط·آ·ط·â€؛ط·آ·ط¢آ§ط·آ¸أ¢â‚¬آ ط·آ¸ط¸آ¹\", 6",
-                                          "signature":  "[ new(\"Afghan\", \"ط·آ·ط¢آ£ط·آ¸ط¸آ¾ط·آ·ط·â€؛ط·آ·ط¢آ§ط·آ¸أ¢â‚¬آ ط·آ¸ط¸آ¹\", 6)"
+                                          "parameters":  "\"Afghan\", \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ£ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ·ط£آ¢أ¢â€ڑآ¬ط·â€؛ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¹\", 6",
+                                          "signature":  "[ new(\"Afghan\", \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ£ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ·ط£آ¢أ¢â€ڑآ¬ط·â€؛ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¹\", 6)"
                                       }
                                   ],
                       "id":  "type:class:SBRS.Infrastructure.Persistence.Seed.NationalitySeed",
@@ -39633,8 +38816,8 @@
                                       {
                                           "name":  "Beneficiary",
                                           "returnType":  "BeneficiaryEntity",
-                                          "parameters":  "MergeTestSeed seed, Guid registrationFacilityId,\r\n        BeneficiaryMatchReviewStatus status = BeneficiaryMatchReviewStatus.NoMatchFound,\r\n        int disambiguator = 0, DateOnly? enrollmentDate = null,\r\n        string firstName = \"ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ­ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ¯\", string fatherName = \"ط·آ·ط¢آ£ط·آ·ط¢آ­ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ¯\", string lastName = \"ط·آ·ط¢آ§ط·آ¸أ¢â‚¬â€چط·آ·ط¢آ¹ط·آ¸أ¢â‚¬â€چط·آ¸ط¸آ¹\",\r\n        string motherName = \"ط·آ¸ط¸آ¾ط·آ·ط¢آ§ط·آ·ط¢آ·ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ©\", DateOnly? birthDate = null",
-                                          "signature":  "BeneficiaryEntity Beneficiary(MergeTestSeed seed, Guid registrationFacilityId,\r\n        BeneficiaryMatchReviewStatus status = BeneficiaryMatchReviewStatus.NoMatchFound,\r\n        int disambiguator = 0, DateOnly? enrollmentDate = null,\r\n        string firstName = \"ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ­ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ¯\", string fatherName = \"ط·آ·ط¢آ£ط·آ·ط¢آ­ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ¯\", string lastName = \"ط·آ·ط¢آ§ط·آ¸أ¢â‚¬â€چط·آ·ط¢آ¹ط·آ¸أ¢â‚¬â€چط·آ¸ط¸آ¹\",\r\n        string motherName = \"ط·آ¸ط¸آ¾ط·آ·ط¢آ§ط·آ·ط¢آ·ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ©\", DateOnly? birthDate = null)"
+                                          "parameters":  "MergeTestSeed seed, Guid registrationFacilityId,\r\n        BeneficiaryMatchReviewStatus status = BeneficiaryMatchReviewStatus.NoMatchFound,\r\n        int disambiguator = 0, DateOnly? enrollmentDate = null,\r\n        string firstName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ­ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯\", string fatherName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ£ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ­ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯\", string lastName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¹ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¹\",\r\n        string motherName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ·ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ©\", DateOnly? birthDate = null",
+                                          "signature":  "BeneficiaryEntity Beneficiary(MergeTestSeed seed, Guid registrationFacilityId,\r\n        BeneficiaryMatchReviewStatus status = BeneficiaryMatchReviewStatus.NoMatchFound,\r\n        int disambiguator = 0, DateOnly? enrollmentDate = null,\r\n        string firstName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ­ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯\", string fatherName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ£ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ­ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯\", string lastName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¹ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¹\",\r\n        string motherName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ·ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ©\", DateOnly? birthDate = null)"
                                       },
                                       {
                                           "name":  "Profile",
@@ -41536,8 +40719,8 @@
                                       {
                                           "name":  "Create",
                                           "returnType":  "BeneficiaryEntity",
-                                          "parameters":  "\n        string firstName = \"ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ­ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ¯\",\n        string fatherName = \"ط·آ·ط¢آ£ط·آ·ط¢آ­ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ¯\",\n        string lastName = \"ط·آ·ط¢آ§ط·آ¸أ¢â‚¬â€چط·آ·ط¢آ¹ط·آ¸أ¢â‚¬â€چط·آ¸ط¸آ¹\",\n        string motherName = \"ط·آ¸ط¸آ¾ط·آ·ط¢آ§ط·آ·ط¢آ·ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ©\",\n        DateOnly? birthDate = null,\n        string? fullCode = null,\n        BeneficiaryMatchReviewStatus status = BeneficiaryMatchReviewStatus.NoMatchFound,\n        int disambiguator = 0",
-                                          "signature":  "BeneficiaryEntity Create(\n        string firstName = \"ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ­ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ¯\",\n        string fatherName = \"ط·آ·ط¢آ£ط·آ·ط¢آ­ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ¯\",\n        string lastName = \"ط·آ·ط¢آ§ط·آ¸أ¢â‚¬â€چط·آ·ط¢آ¹ط·آ¸أ¢â‚¬â€چط·آ¸ط¸آ¹\",\n        string motherName = \"ط·آ¸ط¸آ¾ط·آ·ط¢آ§ط·آ·ط¢آ·ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ©\",\n        DateOnly? birthDate = null,\n        string? fullCode = null,\n        BeneficiaryMatchReviewStatus status = BeneficiaryMatchReviewStatus.NoMatchFound,\n        int disambiguator = 0)"
+                                          "parameters":  "\n        string firstName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ­ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯\",\n        string fatherName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ£ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ­ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯\",\n        string lastName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¹ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¹\",\n        string motherName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ·ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ©\",\n        DateOnly? birthDate = null,\n        string? fullCode = null,\n        BeneficiaryMatchReviewStatus status = BeneficiaryMatchReviewStatus.NoMatchFound,\n        int disambiguator = 0",
+                                          "signature":  "BeneficiaryEntity Create(\n        string firstName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ­ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯\",\n        string fatherName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ£ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ­ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¯\",\n        string lastName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ¹ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط£آ¢أ¢â€ڑآ¬ط¹â€ ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¹\",\n        string motherName = \"ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¸ط·آ¢ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ§ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ·ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ£ط¢آ¢ط£آ¢أ¢â‚¬ع‘ط¢آ¬ط·آ¢ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¢ط·آ¢ط¢آ©\",\n        DateOnly? birthDate = null,\n        string? fullCode = null,\n        BeneficiaryMatchReviewStatus status = BeneficiaryMatchReviewStatus.NoMatchFound,\n        int disambiguator = 0)"
                                       }
                                   ],
                       "id":  "type:class:SBRS.Tests.Beneficiaries.TestBeneficiaries",
@@ -44620,6 +43803,875 @@
 
                                      ],
                       "file":  "SBRS.Infrastructure/Persistence/Configurations/AgeCategoryConfiguration.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
+                      "label":  "GetBeneficiaryConsultationByIdQuery.cs",
+                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs"
+                  },
+                  {
+                      "methods":  [
+
+                                  ],
+                      "id":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQuery",
+                      "type":  "record",
+                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
+                      "base":  "",
+                      "role":  "operation",
+                      "name":  "GetBeneficiaryConsultationByIdQuery",
+                      "interfaces":  [
+                                         "IRequest"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "GetBeneficiaryConsultationByIdQueryValidator",
+                                          "returnType":  "public",
+                                          "parameters":  "",
+                                          "signature":  "public GetBeneficiaryConsultationByIdQueryValidator()"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryValidator",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
+                      "base":  "AbstractValidator",
+                      "role":  "validator",
+                      "name":  "GetBeneficiaryConsultationByIdQueryValidator",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "Handle",
+                                          "returnType":  "Task\u003cBeneficiaryConsultationDto\u003e",
+                                          "parameters":  "\r\n        GetBeneficiaryConsultationByIdQuery q, CancellationToken ct",
+                                          "signature":  "Task\u003cBeneficiaryConsultationDto\u003e Handle(\r\n        GetBeneficiaryConsultationByIdQuery q, CancellationToken ct)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryHandler",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
+                      "base":  "",
+                      "role":  "handler",
+                      "name":  "GetBeneficiaryConsultationByIdQueryHandler",
+                      "interfaces":  [
+                                         "IRequestHandler"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "label":  "GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs"
+                  },
+                  {
+                      "methods":  [
+
+                                  ],
+                      "id":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQuery",
+                      "type":  "record",
+                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "base":  "",
+                      "role":  "operation",
+                      "name":  "GetBeneficiaryConsultationsByVisitIdQuery",
+                      "interfaces":  [
+                                         "IRequest",
+                                         "IReadOnlyList"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "GetBeneficiaryConsultationsByVisitIdQueryValidator",
+                                          "returnType":  "public",
+                                          "parameters":  "",
+                                          "signature":  "public GetBeneficiaryConsultationsByVisitIdQueryValidator()"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryValidator",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "base":  "AbstractValidator",
+                      "role":  "validator",
+                      "name":  "GetBeneficiaryConsultationsByVisitIdQueryValidator",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "Handle",
+                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDto\u003e\u003e",
+                                          "parameters":  "\r\n        GetBeneficiaryConsultationsByVisitIdQuery q, CancellationToken ct",
+                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDto\u003e\u003e Handle(\r\n        GetBeneficiaryConsultationsByVisitIdQuery q, CancellationToken ct)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryHandler",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "base":  "",
+                      "role":  "handler",
+                      "name":  "GetBeneficiaryConsultationsByVisitIdQueryHandler",
+                      "interfaces":  [
+                                         "IRequestHandler",
+                                         "IReadOnlyList"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.BeneficiaryConsultations.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
+                      "label":  "AddVisitCommand.cs",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
+                  },
+                  {
+                      "methods":  [
+
+                                  ],
+                      "id":  "type:record:SBRS.Application.Features.Visits.Commands.AddVisitCommand",
+                      "type":  "record",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
+                      "base":  "",
+                      "role":  "operation",
+                      "name":  "AddVisitCommand",
+                      "interfaces":  [
+                                         "IRequest"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Commands",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "AddVisitCommandValidator",
+                                          "returnType":  "public",
+                                          "parameters":  "",
+                                          "signature":  "public AddVisitCommandValidator()"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandValidator",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
+                      "base":  "AbstractValidator",
+                      "role":  "validator",
+                      "name":  "AddVisitCommandValidator",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Commands",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "Handle",
+                                          "returnType":  "Task\u003cVisitDto\u003e",
+                                          "parameters":  "AddVisitCommand c, CancellationToken ct",
+                                          "signature":  "Task\u003cVisitDto\u003e Handle(AddVisitCommand c, CancellationToken ct)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandHandler",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
+                      "base":  "",
+                      "role":  "handler",
+                      "name":  "AddVisitCommandHandler",
+                      "interfaces":  [
+                                         "IRequestHandler"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Commands",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
+                  },
+                  {
+                      "id":  "feature:Visits",
+                      "type":  "feature",
+                      "name":  "Visits",
+                      "path":  "SBRS.Application/Features/Visits",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
+                      "label":  "VisitDto.cs",
+                      "sourceFile":  "SBRS.Application/Features/Visits/DTOs/VisitDto.cs"
+                  },
+                  {
+                      "methods":  [
+
+                                  ],
+                      "id":  "type:record:SBRS.Application.Features.Visits.DTOs.VisitDto",
+                      "type":  "record",
+                      "sourceFile":  "SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
+                      "base":  "",
+                      "name":  "VisitDto",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.DTOs",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/DTOs/VisitDto.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
+                      "label":  "VisitMappings.cs",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Mappings/VisitMappings.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "ToDto",
+                                          "returnType":  "VisitDto",
+                                          "parameters":  "this VisitEntity v",
+                                          "signature":  "VisitDto ToDto(this VisitEntity v)"
+                                      },
+                                      {
+                                          "name":  "ToDto",
+                                          "returnType":  "VisitDto",
+                                          "parameters":  "this VisitEntity v, BeneficiaryEntity beneficiary",
+                                          "signature":  "VisitDto ToDto(this VisitEntity v, BeneficiaryEntity beneficiary)"
+                                      },
+                                      {
+                                          "name":  "ToDto",
+                                          "returnType":  "VisitDto",
+                                          "parameters":  "this VisitEntity v, BeneficiaryEntity beneficiary, FacilityEntity facility",
+                                          "signature":  "VisitDto ToDto(this VisitEntity v, BeneficiaryEntity beneficiary, FacilityEntity facility)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.Visits.Mappings.VisitMappings",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
+                      "base":  "",
+                      "name":  "VisitMappings",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Mappings",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Mappings/VisitMappings.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
+                      "label":  "GetVisitByIdQuery.cs",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs"
+                  },
+                  {
+                      "methods":  [
+
+                                  ],
+                      "id":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitByIdQuery",
+                      "type":  "record",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
+                      "base":  "",
+                      "role":  "operation",
+                      "name":  "GetVisitByIdQuery",
+                      "interfaces":  [
+                                         "IRequest"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "GetVisitByIdQueryValidator",
+                                          "returnType":  "public",
+                                          "parameters":  "",
+                                          "signature":  "public GetVisitByIdQueryValidator()"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryValidator",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
+                      "base":  "AbstractValidator",
+                      "role":  "validator",
+                      "name":  "GetVisitByIdQueryValidator",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "Handle",
+                                          "returnType":  "Task\u003cVisitDto\u003e",
+                                          "parameters":  "GetVisitByIdQuery q, CancellationToken ct",
+                                          "signature":  "Task\u003cVisitDto\u003e Handle(GetVisitByIdQuery q, CancellationToken ct)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryHandler",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
+                      "base":  "",
+                      "role":  "handler",
+                      "name":  "GetVisitByIdQueryHandler",
+                      "interfaces":  [
+                                         "IRequestHandler"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
+                      "label":  "GetVisitsQuery.cs",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs"
+                  },
+                  {
+                      "methods":  [
+
+                                  ],
+                      "id":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitsQuery",
+                      "type":  "record",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
+                      "base":  "",
+                      "role":  "operation",
+                      "name":  "GetVisitsQuery",
+                      "interfaces":  [
+                                         "IRequest"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "GetVisitsQueryValidator",
+                                          "returnType":  "public",
+                                          "parameters":  "",
+                                          "signature":  "public GetVisitsQueryValidator()"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryValidator",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
+                      "base":  "AbstractValidator",
+                      "role":  "validator",
+                      "name":  "GetVisitsQueryValidator",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "Handle",
+                                          "returnType":  "Task\u003cPagedResult\u003cVisitDto\u003e\u003e",
+                                          "parameters":  "GetVisitsQuery q, CancellationToken ct",
+                                          "signature":  "Task\u003cPagedResult\u003cVisitDto\u003e\u003e Handle(GetVisitsQuery q, CancellationToken ct)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryHandler",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
+                      "base":  "",
+                      "role":  "handler",
+                      "name":  "GetVisitsQueryHandler",
+                      "interfaces":  [
+                                         "IRequestHandler"
+                                     ],
+                      "namespace":  "SBRS.Application.Features.Visits.Queries",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Domain/Entities/VisitEntity.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Domain/Entities/VisitEntity.cs",
+                      "label":  "VisitEntity.cs",
+                      "sourceFile":  "SBRS.Domain/Entities/VisitEntity.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "VisitEntity",
+                                          "returnType":  "private",
+                                          "parameters":  "",
+                                          "signature":  "private VisitEntity()"
+                                      },
+                                      {
+                                          "name":  "VisitEntity",
+                                          "returnType":  "public",
+                                          "parameters":  "Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\r\n        decimal? weight, decimal? height, bool? isPregnant",
+                                          "signature":  "public VisitEntity(Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\r\n        decimal? weight, decimal? height, bool? isPregnant)"
+                                      },
+                                      {
+                                          "name":  "Update",
+                                          "returnType":  "void",
+                                          "parameters":  "DateOnly visitDate, decimal? weight, decimal? height, bool? isPregnant",
+                                          "signature":  "void Update(DateOnly visitDate, decimal? weight, decimal? height, bool? isPregnant)"
+                                      },
+                                      {
+                                          "name":  "Deactivate",
+                                          "returnType":  "void",
+                                          "parameters":  "",
+                                          "signature":  "void Deactivate()"
+                                      },
+                                      {
+                                          "name":  "SetValues",
+                                          "returnType":  "void",
+                                          "parameters":  "DateOnly visitDate, decimal? weight, decimal? height, bool? isPregnant",
+                                          "signature":  "void SetValues(DateOnly visitDate, decimal? weight, decimal? height, bool? isPregnant)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Domain.Entities.VisitEntity",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Domain/Entities/VisitEntity.cs",
+                      "base":  "BaseEntity",
+                      "role":  "entity",
+                      "name":  "VisitEntity",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Domain.Entities",
+                      "properties":  [
+                                         {
+                                             "name":  "FacilityId",
+                                             "type":  "Guid"
+                                         },
+                                         {
+                                             "name":  "BeneficiaryId",
+                                             "type":  "Guid"
+                                         },
+                                         {
+                                             "name":  "VisitDate",
+                                             "type":  "DateOnly"
+                                         },
+                                         {
+                                             "name":  "Weight",
+                                             "type":  "decimal?"
+                                         },
+                                         {
+                                             "name":  "Height",
+                                             "type":  "decimal?"
+                                         },
+                                         {
+                                             "name":  "IsPregnant",
+                                             "type":  "bool?"
+                                         },
+                                         {
+                                             "name":  "IsActive",
+                                             "type":  "bool"
+                                         },
+                                         {
+                                             "name":  "Beneficiary",
+                                             "type":  "BeneficiaryEntity"
+                                         },
+                                         {
+                                             "name":  "Facility",
+                                             "type":  "FacilityEntity"
+                                         }
+                                     ],
+                      "file":  "SBRS.Domain/Entities/VisitEntity.cs"
+                  },
+                  {
+                      "id":  "entity:VisitEntity",
+                      "type":  "entity",
+                      "name":  "VisitEntity",
+                      "typeRef":  "type:class:SBRS.Domain.Entities.VisitEntity",
+                      "fks":  [
+                                  "FacilityId",
+                                  "BeneficiaryId"
+                              ],
+                      "sourceFile":  "SBRS.Domain/Entities/VisitEntity.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs",
+                      "label":  "IBeneficiaryConsultationRepository.cs",
+                      "sourceFile":  "SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "GetByIdAsync",
+                                          "returnType":  "Task\u003cBeneficiaryConsultationEntity?\u003e",
+                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
+                                          "signature":  "Task\u003cBeneficiaryConsultationEntity?\u003e GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetByIdForReadAsync",
+                                          "returnType":  "Task\u003cBeneficiaryConsultationEntity?\u003e",
+                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
+                                          "signature":  "Task\u003cBeneficiaryConsultationEntity?\u003e GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetByVisitIdAsync",
+                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e",
+                                          "parameters":  "Guid visitId, Guid facilityId,\r\n        CancellationToken ct",
+                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e GetByVisitIdAsync(Guid visitId, Guid facilityId,\r\n        CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetActiveByVisitIdAsync",
+                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e",
+                                          "parameters":  "Guid visitId,\r\n        CancellationToken ct",
+                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e GetActiveByVisitIdAsync(Guid visitId,\r\n        CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "ExistsAsync",
+                                          "returnType":  "Task\u003cbool\u003e",
+                                          "parameters":  "Guid visitId, Guid clinicId, Guid doctorId, Guid? excludeId, CancellationToken ct",
+                                          "signature":  "Task\u003cbool\u003e ExistsAsync(Guid visitId, Guid clinicId, Guid doctorId, Guid? excludeId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "AddAsync",
+                                          "returnType":  "Task",
+                                          "parameters":  "BeneficiaryConsultationEntity consultation, CancellationToken ct",
+                                          "signature":  "Task AddAsync(BeneficiaryConsultationEntity consultation, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetDetailsByConsultationIdAsync",
+                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e",
+                                          "parameters":  "\r\n        Guid consultationId, CancellationToken ct",
+                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e GetDetailsByConsultationIdAsync(\r\n        Guid consultationId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetActiveDetailsByVisitIdAsync",
+                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e",
+                                          "parameters":  "\r\n        Guid visitId, CancellationToken ct",
+                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e GetActiveDetailsByVisitIdAsync(\r\n        Guid visitId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "AddDetailAsync",
+                                          "returnType":  "Task",
+                                          "parameters":  "BeneficiaryConsultationDetailEntity detail, CancellationToken ct",
+                                          "signature":  "Task AddDetailAsync(BeneficiaryConsultationDetailEntity detail, CancellationToken ct)"
+                                      }
+                                  ],
+                      "id":  "type:interface:SBRS.Domain.Interfaces.IBeneficiaryConsultationRepository",
+                      "type":  "interface",
+                      "sourceFile":  "SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs",
+                      "base":  "",
+                      "role":  "repository-interface",
+                      "name":  "IBeneficiaryConsultationRepository",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Domain.Interfaces",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Domain/Interfaces/IVisitRepository.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Domain/Interfaces/IVisitRepository.cs",
+                      "label":  "IVisitRepository.cs",
+                      "sourceFile":  "SBRS.Domain/Interfaces/IVisitRepository.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "GetByIdAsync",
+                                          "returnType":  "Task\u003cVisitEntity?\u003e",
+                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
+                                          "signature":  "Task\u003cVisitEntity?\u003e GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetByIdForReadAsync",
+                                          "returnType":  "Task\u003cVisitEntity?\u003e",
+                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
+                                          "signature":  "Task\u003cVisitEntity?\u003e GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "ExistsActiveOnDateAsync",
+                                          "returnType":  "Task\u003cbool\u003e",
+                                          "parameters":  "Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\r\n        Guid? excludeId, CancellationToken ct",
+                                          "signature":  "Task\u003cbool\u003e ExistsActiveOnDateAsync(Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\r\n        Guid? excludeId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "AddAsync",
+                                          "returnType":  "Task",
+                                          "parameters":  "VisitEntity visit, CancellationToken ct",
+                                          "signature":  "Task AddAsync(VisitEntity visit, CancellationToken ct)"
+                                      }
+                                  ],
+                      "id":  "type:interface:SBRS.Domain.Interfaces.IVisitRepository",
+                      "type":  "interface",
+                      "sourceFile":  "SBRS.Domain/Interfaces/IVisitRepository.cs",
+                      "base":  "",
+                      "role":  "repository-interface",
+                      "name":  "IVisitRepository",
+                      "interfaces":  [
+
+                                     ],
+                      "namespace":  "SBRS.Domain.Interfaces",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Domain/Interfaces/IVisitRepository.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs",
+                      "label":  "VisitConfiguration.cs",
+                      "sourceFile":  "SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "Configure",
+                                          "returnType":  "void",
+                                          "parameters":  "EntityTypeBuilder\u003cVisitEntity\u003e builder",
+                                          "signature":  "void Configure(EntityTypeBuilder\u003cVisitEntity\u003e builder)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Infrastructure.Persistence.Configurations.VisitConfiguration",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs",
+                      "base":  "",
+                      "name":  "VisitConfiguration",
+                      "interfaces":  [
+                                         "IEntityTypeConfiguration"
+                                     ],
+                      "namespace":  "SBRS.Infrastructure.Persistence.Configurations",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs",
+                      "label":  "BeneficiaryConsultationRepository.cs",
+                      "sourceFile":  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "WithDetails",
+                                          "returnType":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e",
+                                          "parameters":  "\r\n        IQueryable\u003cBeneficiaryConsultationEntity\u003e query",
+                                          "signature":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e WithDetails(\r\n        IQueryable\u003cBeneficiaryConsultationEntity\u003e query)"
+                                      },
+                                      {
+                                          "name":  "Scoped",
+                                          "returnType":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e",
+                                          "parameters":  "Guid facilityId",
+                                          "signature":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e Scoped(Guid facilityId)"
+                                      },
+                                      {
+                                          "name":  "ScopedByEnrollment",
+                                          "returnType":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e",
+                                          "parameters":  "Guid facilityId",
+                                          "signature":  "IQueryable\u003cBeneficiaryConsultationEntity\u003e ScopedByEnrollment(Guid facilityId)"
+                                      },
+                                      {
+                                          "name":  "GetByIdAsync",
+                                          "returnType":  "Task\u003cBeneficiaryConsultationEntity?\u003e",
+                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
+                                          "signature":  "Task\u003cBeneficiaryConsultationEntity?\u003e GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetByIdForReadAsync",
+                                          "returnType":  "Task\u003cBeneficiaryConsultationEntity?\u003e",
+                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
+                                          "signature":  "Task\u003cBeneficiaryConsultationEntity?\u003e GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetByVisitIdAsync",
+                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e",
+                                          "parameters":  "Guid visitId,\r\n        Guid facilityId, CancellationToken ct",
+                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e GetByVisitIdAsync(Guid visitId,\r\n        Guid facilityId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "WithDetails",
+                                          "returnType":  "await",
+                                          "parameters":  "ScopedByEnrollment(facilityId",
+                                          "signature":  "await WithDetails(ScopedByEnrollment(facilityId)"
+                                      },
+                                      {
+                                          "name":  "GetActiveByVisitIdAsync",
+                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e",
+                                          "parameters":  "Guid visitId,\r\n        CancellationToken ct",
+                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationEntity\u003e\u003e GetActiveByVisitIdAsync(Guid visitId,\r\n        CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "ExistsAsync",
+                                          "returnType":  "Task\u003cbool\u003e",
+                                          "parameters":  "Guid visitId, Guid clinicId, Guid doctorId, Guid? excludeId,\r\n        CancellationToken ct",
+                                          "signature":  "Task\u003cbool\u003e ExistsAsync(Guid visitId, Guid clinicId, Guid doctorId, Guid? excludeId,\r\n        CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "AddAsync",
+                                          "returnType":  "Task",
+                                          "parameters":  "BeneficiaryConsultationEntity consultation, CancellationToken ct",
+                                          "signature":  "Task AddAsync(BeneficiaryConsultationEntity consultation, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetDetailsByConsultationIdAsync",
+                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e",
+                                          "parameters":  "\r\n        Guid consultationId, CancellationToken ct",
+                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e GetDetailsByConsultationIdAsync(\r\n        Guid consultationId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetActiveDetailsByVisitIdAsync",
+                                          "returnType":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e",
+                                          "parameters":  "\r\n        Guid visitId, CancellationToken ct",
+                                          "signature":  "Task\u003cIReadOnlyList\u003cBeneficiaryConsultationDetailEntity\u003e\u003e GetActiveDetailsByVisitIdAsync(\r\n        Guid visitId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "AddDetailAsync",
+                                          "returnType":  "Task",
+                                          "parameters":  "BeneficiaryConsultationDetailEntity detail, CancellationToken ct",
+                                          "signature":  "Task AddDetailAsync(BeneficiaryConsultationDetailEntity detail, CancellationToken ct)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Infrastructure.Persistence.Repositories.BeneficiaryConsultationRepository",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs",
+                      "base":  "",
+                      "role":  "repository-impl",
+                      "name":  "BeneficiaryConsultationRepository",
+                      "interfaces":  [
+                                         "IBeneficiaryConsultationRepository"
+                                     ],
+                      "namespace":  "SBRS.Infrastructure.Persistence.Repositories",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs"
+                  },
+                  {
+                      "id":  "file:SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs",
+                      "type":  "file",
+                      "path":  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs",
+                      "label":  "VisitRepository.cs",
+                      "sourceFile":  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs"
+                  },
+                  {
+                      "methods":  [
+                                      {
+                                          "name":  "WithDetails",
+                                          "returnType":  "IQueryable\u003cVisitEntity\u003e",
+                                          "parameters":  "IQueryable\u003cVisitEntity\u003e query",
+                                          "signature":  "IQueryable\u003cVisitEntity\u003e WithDetails(IQueryable\u003cVisitEntity\u003e query)"
+                                      },
+                                      {
+                                          "name":  "EnrolledIn",
+                                          "returnType":  "IQueryable\u003cVisitEntity\u003e",
+                                          "parameters":  "Guid facilityId",
+                                          "signature":  "IQueryable\u003cVisitEntity\u003e EnrolledIn(Guid facilityId)"
+                                      },
+                                      {
+                                          "name":  "GetByIdAsync",
+                                          "returnType":  "Task\u003cVisitEntity?\u003e",
+                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
+                                          "signature":  "Task\u003cVisitEntity?\u003e GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "GetByIdForReadAsync",
+                                          "returnType":  "Task\u003cVisitEntity?\u003e",
+                                          "parameters":  "Guid id, Guid facilityId, CancellationToken ct",
+                                          "signature":  "Task\u003cVisitEntity?\u003e GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "ExistsActiveOnDateAsync",
+                                          "returnType":  "Task\u003cbool\u003e",
+                                          "parameters":  "Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\r\n        Guid? excludeId, CancellationToken ct",
+                                          "signature":  "Task\u003cbool\u003e ExistsActiveOnDateAsync(Guid facilityId, Guid beneficiaryId, DateOnly visitDate,\r\n        Guid? excludeId, CancellationToken ct)"
+                                      },
+                                      {
+                                          "name":  "AddAsync",
+                                          "returnType":  "Task",
+                                          "parameters":  "VisitEntity visit, CancellationToken ct",
+                                          "signature":  "Task AddAsync(VisitEntity visit, CancellationToken ct)"
+                                      }
+                                  ],
+                      "id":  "type:class:SBRS.Infrastructure.Persistence.Repositories.VisitRepository",
+                      "type":  "class",
+                      "sourceFile":  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs",
+                      "base":  "",
+                      "role":  "repository-impl",
+                      "name":  "VisitRepository",
+                      "interfaces":  [
+                                         "IVisitRepository"
+                                     ],
+                      "namespace":  "SBRS.Infrastructure.Persistence.Repositories",
+                      "properties":  [
+
+                                     ],
+                      "file":  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs"
                   }
               ],
     "edges":  [
@@ -45859,19 +45911,9 @@
                       "relation":  "exposes"
                   },
                   {
-                      "from":  "endpoint:BeneficiaryConsultationsController.GetById",
-                      "to":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQuery",
-                      "relation":  "invokes"
-                  },
-                  {
                       "from":  "type:class:.BeneficiaryConsultationsController",
                       "to":  "endpoint:BeneficiaryConsultationsController.GetByVisitId",
                       "relation":  "exposes"
-                  },
-                  {
-                      "from":  "endpoint:BeneficiaryConsultationsController.GetByVisitId",
-                      "to":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQuery",
-                      "relation":  "invokes"
                   },
                   {
                       "from":  "file:SBRS.API/Controllers/BeneficiaryStatusesController.cs",
@@ -47159,11 +47201,6 @@
                       "relation":  "exposes"
                   },
                   {
-                      "from":  "endpoint:VisitsController.Add",
-                      "to":  "type:record:SBRS.Application.Features.Visits.Commands.AddVisitCommand",
-                      "relation":  "invokes"
-                  },
-                  {
                       "from":  "type:class:.VisitsController",
                       "to":  "endpoint:VisitsController.Update",
                       "relation":  "exposes"
@@ -47189,19 +47226,9 @@
                       "relation":  "exposes"
                   },
                   {
-                      "from":  "endpoint:VisitsController.GetAll",
-                      "to":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitsQuery",
-                      "relation":  "invokes"
-                  },
-                  {
                       "from":  "type:class:.VisitsController",
                       "to":  "endpoint:VisitsController.GetById",
                       "relation":  "exposes"
-                  },
-                  {
-                      "from":  "endpoint:VisitsController.GetById",
-                      "to":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitByIdQuery",
-                      "relation":  "invokes"
                   },
                   {
                       "from":  "file:SBRS.API/Controllers/WorkingAddressesController.cs",
@@ -50421,86 +50448,6 @@
                   {
                       "from":  "feature:BeneficiaryConsultations",
                       "to":  "file:SBRS.Application/Features/BeneficiaryConsultations/Mappings/BeneficiaryConsultationMappings.cs",
-                      "relation":  "contains"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
-                      "to":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQuery",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQuery",
-                      "to":  "type:interface:.IRequest",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
-                      "to":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryValidator",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryValidator",
-                      "to":  "type:class:.AbstractValidator",
-                      "relation":  "extends"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
-                      "to":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryHandler",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryHandler",
-                      "to":  "type:interface:.IRequestHandler",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "feature:BeneficiaryConsultations",
-                      "to":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
-                      "relation":  "contains"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
-                      "to":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQuery",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQuery",
-                      "to":  "type:interface:.IRequest",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQuery",
-                      "to":  "type:interface:.IReadOnlyList",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
-                      "to":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryValidator",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryValidator",
-                      "to":  "type:class:.AbstractValidator",
-                      "relation":  "extends"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
-                      "to":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryHandler",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryHandler",
-                      "to":  "type:interface:.IRequestHandler",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryHandler",
-                      "to":  "type:interface:.IReadOnlyList",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "feature:BeneficiaryConsultations",
-                      "to":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
                       "relation":  "contains"
                   },
                   {
@@ -54799,41 +54746,6 @@
                       "relation":  "contains"
                   },
                   {
-                      "from":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
-                      "to":  "type:record:SBRS.Application.Features.Visits.Commands.AddVisitCommand",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:record:SBRS.Application.Features.Visits.Commands.AddVisitCommand",
-                      "to":  "type:interface:.IRequest",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
-                      "to":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandValidator",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandValidator",
-                      "to":  "type:class:.AbstractValidator",
-                      "relation":  "extends"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
-                      "to":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandHandler",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandHandler",
-                      "to":  "type:interface:.IRequestHandler",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "feature:Visits",
-                      "to":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
-                      "relation":  "contains"
-                  },
-                  {
                       "from":  "file:SBRS.Application/Features/Visits/Commands/DeleteVisitCommand.cs",
                       "to":  "type:record:SBRS.Application.Features.Visits.Commands.DeleteVisitCommand",
                       "relation":  "defines"
@@ -54862,11 +54774,6 @@
                       "from":  "type:class:SBRS.Application.Features.Visits.Commands.DeleteVisitCommandHandler",
                       "to":  "type:interface:.IRequestHandler",
                       "relation":  "implements"
-                  },
-                  {
-                      "from":  "feature:Visits",
-                      "to":  "file:SBRS.Application/Features/Visits/Commands/DeleteVisitCommand.cs",
-                      "relation":  "contains"
                   },
                   {
                       "from":  "file:SBRS.Application/Features/Visits/Commands/UpdateVisitCommand.cs",
@@ -54899,119 +54806,14 @@
                       "relation":  "implements"
                   },
                   {
-                      "from":  "feature:Visits",
-                      "to":  "file:SBRS.Application/Features/Visits/Commands/UpdateVisitCommand.cs",
-                      "relation":  "contains"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
-                      "to":  "type:record:SBRS.Application.Features.Visits.DTOs.VisitDto",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "feature:Visits",
-                      "to":  "file:SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
-                      "relation":  "contains"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
-                      "to":  "type:class:SBRS.Application.Features.Visits.Mappings.VisitMappings",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "feature:Visits",
-                      "to":  "file:SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
-                      "relation":  "contains"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
-                      "to":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitByIdQuery",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitByIdQuery",
-                      "to":  "type:interface:.IRequest",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
-                      "to":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryValidator",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryValidator",
-                      "to":  "type:class:.AbstractValidator",
-                      "relation":  "extends"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
-                      "to":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryHandler",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryHandler",
-                      "to":  "type:interface:.IRequestHandler",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "feature:Visits",
-                      "to":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
-                      "relation":  "contains"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
-                      "to":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitsQuery",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitsQuery",
-                      "to":  "type:interface:.IRequest",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
-                      "to":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryValidator",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryValidator",
-                      "to":  "type:class:.AbstractValidator",
-                      "relation":  "extends"
-                  },
-                  {
-                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
-                      "to":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryHandler",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryHandler",
-                      "to":  "type:interface:.IRequestHandler",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "feature:Visits",
-                      "to":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
-                      "relation":  "contains"
-                  },
-                  {
                       "from":  "file:SBRS.Application/Features/Visits/VisitRules.cs",
                       "to":  "type:class:SBRS.Application.Features.Visits.VisitRules",
                       "relation":  "defines"
                   },
                   {
-                      "from":  "feature:Visits",
-                      "to":  "file:SBRS.Application/Features/Visits/VisitRules.cs",
-                      "relation":  "contains"
-                  },
-                  {
                       "from":  "file:SBRS.Application/Features/Visits/VisitsDate.cs",
                       "to":  "type:class:SBRS.Application.Features.Visits.VisitsDate",
                       "relation":  "defines"
-                  },
-                  {
-                      "from":  "feature:Visits",
-                      "to":  "file:SBRS.Application/Features/Visits/VisitsDate.cs",
-                      "relation":  "contains"
                   },
                   {
                       "from":  "file:SBRS.Application/Features/WorkingAddresses/Commands/AddWorkingAddressCommand.cs",
@@ -56459,31 +56261,6 @@
                       "relation":  "isEntity"
                   },
                   {
-                      "from":  "file:SBRS.Domain/Entities/VisitEntity.cs",
-                      "to":  "type:class:SBRS.Domain.Entities.VisitEntity",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Domain.Entities.VisitEntity",
-                      "to":  "type:class:SBRS.Domain.Common.BaseEntity",
-                      "relation":  "extends"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Domain.Entities.VisitEntity",
-                      "to":  "entity:VisitEntity",
-                      "relation":  "isEntity"
-                  },
-                  {
-                      "from":  "entity:VisitEntity",
-                      "to":  "entity:Facility",
-                      "relation":  "fk"
-                  },
-                  {
-                      "from":  "entity:VisitEntity",
-                      "to":  "entity:Beneficiary",
-                      "relation":  "fk"
-                  },
-                  {
                       "from":  "file:SBRS.Domain/Entities/WorkingAddressEntity.cs",
                       "to":  "type:class:SBRS.Domain.Entities.WorkingAddressEntity",
                       "relation":  "defines"
@@ -56611,11 +56388,6 @@
                   {
                       "from":  "file:SBRS.Domain/Interfaces/IAddressTypeRepository.cs",
                       "to":  "type:interface:SBRS.Domain.Interfaces.IAddressTypeRepository",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "file:SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs",
-                      "to":  "type:interface:SBRS.Domain.Interfaces.IBeneficiaryConsultationRepository",
                       "relation":  "defines"
                   },
                   {
@@ -56786,11 +56558,6 @@
                   {
                       "from":  "file:SBRS.Domain/Interfaces/IUnitOfWork.cs",
                       "to":  "type:interface:SBRS.Domain.Interfaces.IUnitOfWork",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "file:SBRS.Domain/Interfaces/IVisitRepository.cs",
-                      "to":  "type:interface:SBRS.Domain.Interfaces.IVisitRepository",
                       "relation":  "defines"
                   },
                   {
@@ -57449,16 +57216,6 @@
                       "relation":  "implements"
                   },
                   {
-                      "from":  "file:SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs",
-                      "to":  "type:class:SBRS.Infrastructure.Persistence.Configurations.VisitConfiguration",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Infrastructure.Persistence.Configurations.VisitConfiguration",
-                      "to":  "type:interface:.IEntityTypeConfiguration",
-                      "relation":  "implements"
-                  },
-                  {
                       "from":  "file:SBRS.Infrastructure/Persistence/Configurations/WorkingAddressConfiguration.cs",
                       "to":  "type:class:SBRS.Infrastructure.Persistence.Configurations.WorkingAddressConfiguration",
                       "relation":  "defines"
@@ -57576,16 +57333,6 @@
                   {
                       "from":  "type:class:SBRS.Infrastructure.Persistence.Repositories.AddressTypeRepository",
                       "to":  "type:interface:SBRS.Domain.Interfaces.IAddressTypeRepository",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "file:SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs",
-                      "to":  "type:class:SBRS.Infrastructure.Persistence.Repositories.BeneficiaryConsultationRepository",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Infrastructure.Persistence.Repositories.BeneficiaryConsultationRepository",
-                      "to":  "type:interface:SBRS.Domain.Interfaces.IBeneficiaryConsultationRepository",
                       "relation":  "implements"
                   },
                   {
@@ -57911,16 +57658,6 @@
                   {
                       "from":  "type:class:SBRS.Infrastructure.Persistence.Repositories.StaffTypeRepository",
                       "to":  "type:interface:SBRS.Domain.Interfaces.IStaffTypeRepository",
-                      "relation":  "implements"
-                  },
-                  {
-                      "from":  "file:SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs",
-                      "to":  "type:class:SBRS.Infrastructure.Persistence.Repositories.VisitRepository",
-                      "relation":  "defines"
-                  },
-                  {
-                      "from":  "type:class:SBRS.Infrastructure.Persistence.Repositories.VisitRepository",
-                      "to":  "type:interface:SBRS.Domain.Interfaces.IVisitRepository",
                       "relation":  "implements"
                   },
                   {
@@ -59559,26 +59296,6 @@
                       "relation":  "registers-service"
                   },
                   {
-                      "from":  "di:IVisitRepository",
-                      "to":  "type:class:SBRS.Infrastructure.Persistence.Repositories.VisitRepository",
-                      "relation":  "registers"
-                  },
-                  {
-                      "from":  "di:IVisitRepository",
-                      "to":  "type:interface:SBRS.Domain.Interfaces.IVisitRepository",
-                      "relation":  "registers-service"
-                  },
-                  {
-                      "from":  "di:IBeneficiaryConsultationRepository",
-                      "to":  "type:class:SBRS.Infrastructure.Persistence.Repositories.BeneficiaryConsultationRepository",
-                      "relation":  "registers"
-                  },
-                  {
-                      "from":  "di:IBeneficiaryConsultationRepository",
-                      "to":  "type:interface:SBRS.Domain.Interfaces.IBeneficiaryConsultationRepository",
-                      "relation":  "registers-service"
-                  },
-                  {
                       "from":  "di:IDiseaseCategoryRepository",
                       "to":  "type:class:SBRS.Infrastructure.Persistence.Repositories.DiseaseCategoryRepository",
                       "relation":  "registers"
@@ -59761,6 +59478,276 @@
                   {
                       "from":  "type:class:SBRS.Infrastructure.Persistence.Configurations.AgeCategoryConfiguration",
                       "to":  "type:interface:.IEntityTypeConfiguration",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
+                      "to":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQuery",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQuery",
+                      "to":  "type:interface:.IRequest",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
+                      "to":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryValidator",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryValidator",
+                      "to":  "type:class:.AbstractValidator",
+                      "relation":  "extends"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
+                      "to":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryHandler",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationByIdQueryHandler",
+                      "to":  "type:interface:.IRequestHandler",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "feature:BeneficiaryConsultations",
+                      "to":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationByIdQuery.cs",
+                      "relation":  "contains"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "to":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQuery",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQuery",
+                      "to":  "type:interface:.IRequest",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "type:record:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQuery",
+                      "to":  "type:interface:.IReadOnlyList",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "to":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryValidator",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryValidator",
+                      "to":  "type:class:.AbstractValidator",
+                      "relation":  "extends"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "to":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryHandler",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryHandler",
+                      "to":  "type:interface:.IRequestHandler",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.BeneficiaryConsultations.Queries.GetBeneficiaryConsultationsByVisitIdQueryHandler",
+                      "to":  "type:interface:.IReadOnlyList",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "feature:BeneficiaryConsultations",
+                      "to":  "file:SBRS.Application/Features/BeneficiaryConsultations/Queries/GetBeneficiaryConsultationsByVisitIdQuery.cs",
+                      "relation":  "contains"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
+                      "to":  "type:record:SBRS.Application.Features.Visits.Commands.AddVisitCommand",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:record:SBRS.Application.Features.Visits.Commands.AddVisitCommand",
+                      "to":  "type:interface:.IRequest",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
+                      "to":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandValidator",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandValidator",
+                      "to":  "type:class:.AbstractValidator",
+                      "relation":  "extends"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
+                      "to":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandHandler",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.Visits.Commands.AddVisitCommandHandler",
+                      "to":  "type:interface:.IRequestHandler",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "feature:Visits",
+                      "to":  "file:SBRS.Application/Features/Visits/Commands/AddVisitCommand.cs",
+                      "relation":  "contains"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
+                      "to":  "type:record:SBRS.Application.Features.Visits.DTOs.VisitDto",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "feature:Visits",
+                      "to":  "file:SBRS.Application/Features/Visits/DTOs/VisitDto.cs",
+                      "relation":  "contains"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
+                      "to":  "type:class:SBRS.Application.Features.Visits.Mappings.VisitMappings",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "feature:Visits",
+                      "to":  "file:SBRS.Application/Features/Visits/Mappings/VisitMappings.cs",
+                      "relation":  "contains"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
+                      "to":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitByIdQuery",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitByIdQuery",
+                      "to":  "type:interface:.IRequest",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
+                      "to":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryValidator",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryValidator",
+                      "to":  "type:class:.AbstractValidator",
+                      "relation":  "extends"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
+                      "to":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryHandler",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitByIdQueryHandler",
+                      "to":  "type:interface:.IRequestHandler",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "feature:Visits",
+                      "to":  "file:SBRS.Application/Features/Visits/Queries/GetVisitByIdQuery.cs",
+                      "relation":  "contains"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
+                      "to":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitsQuery",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:record:SBRS.Application.Features.Visits.Queries.GetVisitsQuery",
+                      "to":  "type:interface:.IRequest",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
+                      "to":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryValidator",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryValidator",
+                      "to":  "type:class:.AbstractValidator",
+                      "relation":  "extends"
+                  },
+                  {
+                      "from":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
+                      "to":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryHandler",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Application.Features.Visits.Queries.GetVisitsQueryHandler",
+                      "to":  "type:interface:.IRequestHandler",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "feature:Visits",
+                      "to":  "file:SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs",
+                      "relation":  "contains"
+                  },
+                  {
+                      "from":  "file:SBRS.Domain/Entities/VisitEntity.cs",
+                      "to":  "type:class:SBRS.Domain.Entities.VisitEntity",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Domain.Entities.VisitEntity",
+                      "to":  "type:class:SBRS.Domain.Common.BaseEntity",
+                      "relation":  "extends"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Domain.Entities.VisitEntity",
+                      "to":  "entity:VisitEntity",
+                      "relation":  "isEntity"
+                  },
+                  {
+                      "from":  "entity:VisitEntity",
+                      "to":  "entity:Facility",
+                      "relation":  "fk"
+                  },
+                  {
+                      "from":  "entity:VisitEntity",
+                      "to":  "entity:Beneficiary",
+                      "relation":  "fk"
+                  },
+                  {
+                      "from":  "file:SBRS.Domain/Interfaces/IBeneficiaryConsultationRepository.cs",
+                      "to":  "type:interface:SBRS.Domain.Interfaces.IBeneficiaryConsultationRepository",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "file:SBRS.Domain/Interfaces/IVisitRepository.cs",
+                      "to":  "type:interface:SBRS.Domain.Interfaces.IVisitRepository",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "file:SBRS.Infrastructure/Persistence/Configurations/VisitConfiguration.cs",
+                      "to":  "type:class:SBRS.Infrastructure.Persistence.Configurations.VisitConfiguration",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Infrastructure.Persistence.Configurations.VisitConfiguration",
+                      "to":  "type:interface:.IEntityTypeConfiguration",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "file:SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs",
+                      "to":  "type:class:SBRS.Infrastructure.Persistence.Repositories.BeneficiaryConsultationRepository",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Infrastructure.Persistence.Repositories.BeneficiaryConsultationRepository",
+                      "to":  "type:interface:SBRS.Domain.Interfaces.IBeneficiaryConsultationRepository",
+                      "relation":  "implements"
+                  },
+                  {
+                      "from":  "file:SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs",
+                      "to":  "type:class:SBRS.Infrastructure.Persistence.Repositories.VisitRepository",
+                      "relation":  "defines"
+                  },
+                  {
+                      "from":  "type:class:SBRS.Infrastructure.Persistence.Repositories.VisitRepository",
+                      "to":  "type:interface:SBRS.Domain.Interfaces.IVisitRepository",
                       "relation":  "implements"
                   }
               ]

@@ -18,7 +18,7 @@ public class VisitConfiguration : IEntityTypeConfiguration<VisitEntity>
         builder.Property(x => x.IsActive).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
 
-        builder.HasOne<FacilityEntity>().WithMany()
+        builder.HasOne(x => x.Facility).WithMany()
             .HasForeignKey(x => x.FacilityId)
             .OnDelete(DeleteBehavior.Restrict);
 

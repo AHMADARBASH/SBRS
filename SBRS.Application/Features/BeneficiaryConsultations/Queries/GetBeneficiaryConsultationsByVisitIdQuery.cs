@@ -28,7 +28,7 @@ public sealed class GetBeneficiaryConsultationsByVisitIdQueryHandler(
     public async Task<IReadOnlyList<BeneficiaryConsultationDto>> Handle(
         GetBeneficiaryConsultationsByVisitIdQuery q, CancellationToken ct)
     {
-        _ = await visits.GetByIdAsync(q.VisitId, q.FacilityId, ct)
+        _ = await visits.GetByIdForReadAsync(q.VisitId, q.FacilityId, ct)
             ?? throw new NotFoundException(nameof(VisitEntity), q.VisitId);
 
         var items = await consultations.GetByVisitIdAsync(q.VisitId, q.FacilityId, ct);

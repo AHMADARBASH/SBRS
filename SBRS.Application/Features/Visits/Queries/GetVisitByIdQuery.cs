@@ -24,7 +24,7 @@ public sealed class GetVisitByIdQueryHandler(IVisitRepository visits)
 {
     public async Task<VisitDto> Handle(GetVisitByIdQuery q, CancellationToken ct)
     {
-        var visit = await visits.GetByIdAsync(q.Id, q.FacilityId, ct)
+        var visit = await visits.GetByIdForReadAsync(q.Id, q.FacilityId, ct)
                     ?? throw new NotFoundException(nameof(VisitEntity), q.Id);
 
         return visit.ToDto();

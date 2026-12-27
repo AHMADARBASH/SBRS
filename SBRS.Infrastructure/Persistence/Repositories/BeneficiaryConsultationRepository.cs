@@ -17,15 +17,28 @@ public class BeneficiaryConsultationRepository(AppDbContext db) : IBeneficiaryCo
         db.BeneficiaryConsultations.Where(c =>
             db.Visits.Any(v => v.Id == c.VisitId && v.FacilityId == facilityId));
 
+    // Read scope follows the visit beneficiary's active enrollment at the user's facility,
+    // not the facility where the visit happened.
+    private IQueryable<BeneficiaryConsultationEntity> ScopedByEnrollment(Guid facilityId) =>
+        db.BeneficiaryConsultations.Where(c =>
+            db.Visits.Any(v => v.Id == c.VisitId && v.IsActive &&
+                db.FacilityBeneficiaries.Any(e =>
+                    e.BeneficiaryId == v.BeneficiaryId && e.FacilityId == facilityId && e.IsActive)));
+
     public Task<BeneficiaryConsultationEntity?> GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct) =>
         WithDetails(Scoped(facilityId))
+            .FirstOrDefaultAsync(c => c.Id == id && c.IsActive, ct);
+
+    public Task<BeneficiaryConsultationEntity?> GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct) =>
+        WithDetails(ScopedByEnrollment(facilityId).AsNoTracking())
             .FirstOrDefaultAsync(c => c.Id == id && c.IsActive, ct);
 
     public async Task<(IReadOnlyList<BeneficiaryConsultationEntity> Items, int TotalCount)> GetPagedAsync(
         Guid facilityId, Guid? visitId, Guid? clinicId, Guid? doctorId,
         int page, int pageSize, CancellationToken ct)
     {
-        var query = WithDetails(Scoped(facilityId).AsNoTracking())
+        var query = WithDetails((visitId is null ? Scoped(facilityId) : ScopedByEnrollment(facilityId))
+                .AsNoTracking())
             .Where(c => c.IsActive)
             .Where(c => visitId == null || c.VisitId == visitId)
             .Where(c => clinicId == null || c.ClinicId == clinicId)
@@ -45,7 +58,7 @@ public class BeneficiaryConsultationRepository(AppDbContext db) : IBeneficiaryCo
 
     public async Task<IReadOnlyList<BeneficiaryConsultationEntity>> GetByVisitIdAsync(Guid visitId,
         Guid facilityId, CancellationToken ct) =>
-        await WithDetails(Scoped(facilityId).AsNoTracking())
+        await WithDetails(ScopedByEnrollment(facilityId).AsNoTracking())
             .Where(c => c.VisitId == visitId && c.IsActive)
             .OrderBy(c => c.ConsultationDate)
             .ToListAsync(ct);

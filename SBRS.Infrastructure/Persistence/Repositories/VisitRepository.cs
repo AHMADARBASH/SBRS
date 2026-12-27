@@ -6,18 +6,36 @@ namespace SBRS.Infrastructure.Persistence.Repositories;
 
 public class VisitRepository(AppDbContext db) : IVisitRepository
 {
+    private static IQueryable<VisitEntity> WithDetails(IQueryable<VisitEntity> query) =>
+        query.Include(v => v.Beneficiary)
+             .Include(v => v.Facility).ThenInclude(f => f.Branch)
+             .Include(v => v.Facility).ThenInclude(f => f.Area)
+             .Include(v => v.Facility).ThenInclude(f => f.FacilityType)
+             .Include(v => v.Facility).ThenInclude(f => f.FacilityCategory).ThenInclude(c => c.Sector)
+             .Include(v => v.Facility).ThenInclude(f => f.FacilityCategory)
+                 .ThenInclude(c => c.Capabilities.Where(l => l.IsActive))
+                     .ThenInclude(l => l.FacilityCapability);
+
+    // Read scope follows the beneficiary's active enrollment at the user's facility,
+    // not the facility where the visit took place.
+    private IQueryable<VisitEntity> EnrolledIn(Guid facilityId) =>
+        db.Visits.Where(v => v.IsActive && db.FacilityBeneficiaries.Any(e =>
+            e.BeneficiaryId == v.BeneficiaryId && e.FacilityId == facilityId && e.IsActive));
+
     public Task<VisitEntity?> GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct) =>
-        db.Visits
-            .Include(v => v.Beneficiary)
+        WithDetails(db.Visits)
             .FirstOrDefaultAsync(v => v.Id == id && v.FacilityId == facilityId && v.IsActive, ct);
+
+    public Task<VisitEntity?> GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct) =>
+        WithDetails(EnrolledIn(facilityId).AsNoTracking())
+            .FirstOrDefaultAsync(v => v.Id == id, ct);
 
     public async Task<(IReadOnlyList<VisitEntity> Items, int TotalCount)> GetPagedAsync(Guid facilityId,
         Guid? beneficiaryId, int page, int pageSize, CancellationToken ct)
     {
-        var query = db.Visits.AsNoTracking()
-            .Include(v => v.Beneficiary)
-            .Where(v => v.FacilityId == facilityId && v.IsActive)
-            .Where(v => beneficiaryId == null || v.BeneficiaryId == beneficiaryId);
+        var query = WithDetails(beneficiaryId is null
+                ? db.Visits.AsNoTracking().Where(v => v.FacilityId == facilityId && v.IsActive)
+                : EnrolledIn(facilityId).AsNoTracking().Where(v => v.BeneficiaryId == beneficiaryId));
 
         var totalCount = await query.CountAsync(ct);
 

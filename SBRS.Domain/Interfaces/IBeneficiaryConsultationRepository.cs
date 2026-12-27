@@ -4,12 +4,23 @@ namespace SBRS.Domain.Interfaces;
 
 public interface IBeneficiaryConsultationRepository
 {
-    /// <summary>Active consultation of the user's facility; anything else looks missing (404).</summary>
+    /// <summary>Active consultation of the user's facility; anything else looks missing (404). Used by writes.</summary>
     Task<BeneficiaryConsultationEntity?> GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct);
 
+    /// <summary>
+    /// Active consultation readable through the visit beneficiary's active enrollment at the user's
+    /// facility, regardless of where the visit happened; anything else looks missing (404).
+    /// </summary>
+    Task<BeneficiaryConsultationEntity?> GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct);
+
+    /// <summary>
+    /// When visitId is set: consultations of that visit when its beneficiary is actively enrolled at
+    /// facilityId. Otherwise: consultations of the user's own facility only.
+    /// </summary>
     Task<(IReadOnlyList<BeneficiaryConsultationEntity> Items, int TotalCount)> GetPagedAsync(Guid facilityId,
         Guid? visitId, Guid? clinicId, Guid? doctorId, int page, int pageSize, CancellationToken ct);
 
+    /// <summary>Active consultations of a visit readable through the beneficiary's enrollment.</summary>
     Task<IReadOnlyList<BeneficiaryConsultationEntity>> GetByVisitIdAsync(Guid visitId, Guid facilityId,
         CancellationToken ct);
 

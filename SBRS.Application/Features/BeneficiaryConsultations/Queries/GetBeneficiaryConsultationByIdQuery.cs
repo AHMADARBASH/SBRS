@@ -28,7 +28,7 @@ public sealed class GetBeneficiaryConsultationByIdQueryHandler(
     public async Task<BeneficiaryConsultationDto> Handle(
         GetBeneficiaryConsultationByIdQuery q, CancellationToken ct)
     {
-        var consultation = await consultations.GetByIdAsync(q.Id, q.FacilityId, ct)
+        var consultation = await consultations.GetByIdForReadAsync(q.Id, q.FacilityId, ct)
                            ?? throw new NotFoundException(nameof(BeneficiaryConsultationEntity), q.Id);
 
         return consultation.ToDto();

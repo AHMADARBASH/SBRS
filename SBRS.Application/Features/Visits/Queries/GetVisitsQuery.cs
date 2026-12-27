@@ -1,8 +1,10 @@
 using FluentValidation;
 using MediatR;
+using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Common.Models;
 using SBRS.Application.Features.Visits.DTOs;
 using SBRS.Application.Features.Visits.Mappings;
+using SBRS.Domain.Entities;
 using SBRS.Domain.Interfaces;
 
 namespace SBRS.Application.Features.Visits.Queries;
@@ -19,13 +21,20 @@ public sealed class GetVisitsQueryValidator : AbstractValidator<GetVisitsQuery>
     }
 }
 
-public sealed class GetVisitsQueryHandler(IVisitRepository visits)
+public sealed class GetVisitsQueryHandler(
+    IVisitRepository visits, IFacilityBeneficiaryRepository enrollments)
     : IRequestHandler<GetVisitsQuery, PagedResult<VisitDto>>
 {
     private const int PageSize = 30;
 
     public async Task<PagedResult<VisitDto>> Handle(GetVisitsQuery q, CancellationToken ct)
     {
+        // History is scoped by enrollment: an enrolled facility sees all of the beneficiary's
+        // visits, while an unenrolled one gets the same 404 as any other out-of-scope beneficiary.
+        if (q.BeneficiaryId is { } beneficiaryId &&
+            !await enrollments.IsEnrolledAsync(beneficiaryId, q.FacilityId, ct))
+            throw new NotFoundException(nameof(BeneficiaryEntity), beneficiaryId);
+
         var (items, totalCount) = await visits.GetPagedAsync(
             q.FacilityId, q.BeneficiaryId, q.Page, PageSize, ct);
 
