@@ -1,5 +1,5 @@
 {
-    "generated":  "2026-12-27T10:45:56",
+    "generated":  "2026-12-27T12:46:32",
     "mode":  "refresh",
     "files":  {
                   "SBRS.Application/Features/FacilityCapabilities/Commands/AddFacilityCapabilityCommand.cs":  "639319787840534065:1940",
@@ -10,7 +10,7 @@
                   "SBRS.Application/Features/ActivityLogStaff/ActivityLogStaffRules.cs":  "639334314107431917:1368",
                   "SBRS.API/Contracts/FacilityCategories/AddFacilityCategoryRequest.cs":  "639317979317473068:201",
                   "SBRS.Application/Features/Doctors/Commands/AssignClinicCommand.cs":  "639324971206067414:2444",
-                  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs":  "639339543261071488:1744",
+                  "SBRS.Application/Features/Visits/Queries/GetVisitsQuery.cs":  "639339614814914495:2465",
                   "SBRS.Infrastructure/Persistence/Repositories/ActivityLogStaffRepository.cs":  "639320663167079840:5258",
                   "SBRS.Infrastructure/Persistence/Repositories/NationalityRepository.cs":  "639315461447825679:1164",
                   "SBRS.Application/Features/Geography/Queries/GetRegionsByCityQuery.cs":  "639273967224342804:657",
@@ -124,7 +124,7 @@
                   "SBRS.Application/Features/StaffTypes/Commands/DeleteStaffTypeCommand.cs":  "639318097479096090:1146",
                   "SBRS.Application/Features/AddressTypes/Mappings/AddressTypeMappings.cs":  "639313234273396153:291",
                   "SBRS.Application/Features/AccommodationTypes/Queries/GetAccommodationTypesQuery.cs":  "639281657300869450:726",
-                  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs":  "639339543261083721:2369",
+                  "SBRS.Infrastructure/Persistence/Repositories/VisitRepository.cs":  "639339614814924585:2606",
                   "SBRS.Infrastructure/Persistence/Repositories/MaritalStatusRepository.cs":  "639298171934509095:765",
                   "SBRS.Application/Features/Diseases/Queries/GetDiseasesQuery.cs":  "639312943074269478:642",
                   "SBRS.Application/Features/ActivityLogs/Commands/UpdateActivityLogCommand.cs":  "639322280763217386:2642",
@@ -328,7 +328,7 @@
                   "SBRS.Domain/Enums/BeneficiaryMatchReviewStatus.cs":  "639285090671147119:181",
                   "SBRS.Application/Features/AccommodationTypes/Commands/UpdateAccommodationTypeCommand.cs":  "639281657300869450:1645",
                   "SBRS.Application/Features/FacilityCapabilities/Mappings/FacilityCapabilityMappings.cs":  "639319787764351454:336",
-                  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs":  "639339517019306670:4906",
+                  "SBRS.Infrastructure/Persistence/Repositories/BeneficiaryConsultationRepository.cs":  "639339614814924585:5079",
                   "SBRS.Application/Features/Geography/Queries/GetAreasByDistrictQuery.cs":  "639273970375044272:726",
                   "SBRS.Application/Features/Doctors/Queries/GetDoctorsQuery.cs":  "639312894771983281:888",
                   "SBRS.Infrastructure/Persistence/Configurations/ChronicDiseaseConfiguration.cs":  "639298171243728656:676",

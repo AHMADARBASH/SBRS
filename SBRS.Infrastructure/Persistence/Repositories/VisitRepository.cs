@@ -10,7 +10,11 @@ public class VisitRepository(AppDbContext db) : IVisitRepository
     // not the facility where the visit took place.
     private IQueryable<VisitEntity> EnrolledIn(Guid facilityId) =>
         db.Visits.Where(v => v.IsActive && db.FacilityBeneficiaries.Any(e =>
-            e.BeneficiaryId == v.BeneficiaryId && e.FacilityId == facilityId && e.IsActive));
+            e.FacilityId == facilityId && e.IsActive &&
+            (e.BeneficiaryId == v.BeneficiaryId ||
+             // visits still attached to a duplicate merged into the enrolled survivor
+             db.Beneficiaries.Any(b => b.Id == v.BeneficiaryId &&
+                 b.MergedIntoBeneficiaryId == e.BeneficiaryId))));
 
     public Task<VisitEntity?> GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct) =>
         db.Visits

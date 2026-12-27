@@ -23,7 +23,10 @@ public class BeneficiaryConsultationRepository(AppDbContext db) : IBeneficiaryCo
         db.BeneficiaryConsultations.Where(c =>
             db.Visits.Any(v => v.Id == c.VisitId && v.IsActive &&
                 db.FacilityBeneficiaries.Any(e =>
-                    e.BeneficiaryId == v.BeneficiaryId && e.FacilityId == facilityId && e.IsActive)));
+                    e.FacilityId == facilityId && e.IsActive &&
+                    (e.BeneficiaryId == v.BeneficiaryId ||
+                     db.Beneficiaries.Any(b => b.Id == v.BeneficiaryId &&
+                         b.MergedIntoBeneficiaryId == e.BeneficiaryId)))));
 
     public Task<BeneficiaryConsultationEntity?> GetByIdAsync(Guid id, Guid facilityId, CancellationToken ct) =>
         WithDetails(Scoped(facilityId))
