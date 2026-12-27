@@ -14,8 +14,8 @@ public interface IVisitRepository
     Task<VisitEntity?> GetByIdForReadAsync(Guid id, Guid facilityId, CancellationToken ct);
 
     /// <summary>
-    /// When beneficiaryId is set: all active visits of that beneficiary, newest first, provided the
-    /// beneficiary is actively enrolled at facilityId. Otherwise: active visits of facilityId only.
+    /// Active visits, newest first, of beneficiaries actively enrolled at facilityId — from every
+    /// facility. When beneficiaryId is set, limited to that beneficiary.
     /// </summary>
     Task<(IReadOnlyList<VisitEntity> Items, int TotalCount)> GetPagedAsync(Guid facilityId,
         Guid? beneficiaryId, int page, int pageSize, CancellationToken ct);

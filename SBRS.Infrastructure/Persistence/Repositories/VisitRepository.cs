@@ -25,9 +25,8 @@ public class VisitRepository(AppDbContext db) : IVisitRepository
     public async Task<(IReadOnlyList<VisitEntity> Items, int TotalCount)> GetPagedAsync(Guid facilityId,
         Guid? beneficiaryId, int page, int pageSize, CancellationToken ct)
     {
-        var query = (beneficiaryId is null
-                ? db.Visits.AsNoTracking().Where(v => v.FacilityId == facilityId && v.IsActive)
-                : EnrolledIn(facilityId).AsNoTracking().Where(v => v.BeneficiaryId == beneficiaryId))
+        var query = EnrolledIn(facilityId).AsNoTracking()
+            .Where(v => beneficiaryId == null || v.BeneficiaryId == beneficiaryId)
             .Include(v => v.Beneficiary);
 
         var totalCount = await query.CountAsync(ct);

@@ -29,8 +29,8 @@ public sealed class GetVisitsQueryHandler(
 
     public async Task<PagedResult<VisitDto>> Handle(GetVisitsQuery q, CancellationToken ct)
     {
-        // History is scoped by enrollment: an enrolled facility sees all of the beneficiary's
-        // visits, while an unenrolled one gets the same 404 as any other out-of-scope beneficiary.
+        // An explicit beneficiaryId is a single-beneficiary read: an unenrolled beneficiary
+        // looks missing (404), while an enrolled one exposes all of their visits from every facility.
         if (q.BeneficiaryId is { } beneficiaryId &&
             !await enrollments.IsEnrolledAsync(beneficiaryId, q.FacilityId, ct))
             throw new NotFoundException(nameof(BeneficiaryEntity), beneficiaryId);
