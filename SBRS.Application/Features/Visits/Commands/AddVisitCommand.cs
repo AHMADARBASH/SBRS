@@ -38,14 +38,10 @@ public sealed class AddVisitCommandHandler(
     IVisitRepository visits,
     IBeneficiaryRepository beneficiaries,
     IFacilityBeneficiaryRepository enrollments,
-    IFacilityRepository facilities,
     IUnitOfWork unitOfWork) : IRequestHandler<AddVisitCommand, VisitDto>
 {
     public async Task<VisitDto> Handle(AddVisitCommand c, CancellationToken ct)
     {
-        var facility = await facilities.GetByIdWithDetailsAsync(c.FacilityId, ct)
-                       ?? throw new NotFoundException(nameof(FacilityEntity), c.FacilityId);
-
         var visitDate = c.VisitDate ?? VisitsDate.Today;
         var beneficiary = await VisitRules.GetEligibleBeneficiaryAsync(
             c.BeneficiaryId, c.FacilityId, beneficiaries, enrollments, ct);
@@ -61,6 +57,6 @@ public sealed class AddVisitCommandHandler(
         await visits.AddAsync(visit, ct);
         await unitOfWork.SaveChangesAsync(ct);
 
-        return visit.ToDto(beneficiary, facility);
+        return visit.ToDto(beneficiary);
     }
 }

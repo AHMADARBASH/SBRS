@@ -1,11 +1,9 @@
-using SBRS.Application.Features.Facilities.DTOs;
-
 namespace SBRS.Application.Features.Visits.DTOs;
 
 public sealed record VisitDto(
     Guid Id,
+    Guid FacilityId,
     Guid BeneficiaryId,
-    FacilityDto Facility,
     string BeneficiaryFullCode,
     string BeneficiaryFirstName,
     string BeneficiaryLastName,
