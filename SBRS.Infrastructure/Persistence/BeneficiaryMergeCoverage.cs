@@ -16,7 +16,8 @@ public static class BeneficiaryMergeCoverage
         "beneficiary_profiles",
         "beneficiary_disabilities",
         "beneficiary_chronic_diseases",
-        "activity_log_subscribers"
+        "activity_log_subscribers",
+        "beneficiary_groups"
     };
 
     public static IReadOnlyList<BeneficiaryForeignKey> FindUncoveredForeignKeys(IModel model)

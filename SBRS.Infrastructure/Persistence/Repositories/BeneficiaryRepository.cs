@@ -205,4 +205,18 @@ public class BeneficiaryRepository(AppDbContext db) : IBeneficiaryRepository, IE
 
         return (items, totalCount);
     }
+
+    public async Task<IReadOnlySet<Guid>> GetActiveUnmergedBeneficiaryIdsAsync(
+        IReadOnlyCollection<Guid> beneficiaryIds, CancellationToken ct)
+    {
+        if (beneficiaryIds.Count == 0) return new HashSet<Guid>();
+
+        var ids = beneficiaryIds.Distinct().ToList();
+        var found = await db.Beneficiaries.AsNoTracking()
+            .Where(b => ids.Contains(b.Id) && b.IsActive && b.MergedIntoBeneficiaryId == null)
+            .Select(b => b.Id)
+            .ToListAsync(ct);
+
+        return found.ToHashSet();
+    }
 }

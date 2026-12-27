@@ -66,5 +66,9 @@ public interface IBeneficiaryRepository
     Task<(IReadOnlyList<BeneficiaryEntity> Items, int TotalCount)> GetPagedByFacilityAsync(
         Guid facilityId, int page, int pageSize, CancellationToken cancellationToken);
 
+    /// <summary>Active, non-merged beneficiary ids among the given ids (one query, no N+1).</summary>
+    Task<IReadOnlySet<Guid>> GetActiveUnmergedBeneficiaryIdsAsync(
+        IReadOnlyCollection<Guid> beneficiaryIds, CancellationToken ct);
+
     Task AddAsync(BeneficiaryEntity beneficiary, CancellationToken cancellationToken);
 }

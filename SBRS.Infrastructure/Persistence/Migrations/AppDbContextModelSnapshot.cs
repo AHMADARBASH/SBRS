@@ -1575,6 +1575,57 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("beneficiaries", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryGroupEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BeneficiaryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("beneficiary_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<Guid>("FacilityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("facility_id");
+
+                    b.Property<Guid>("GroupId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("group_id");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_beneficiary_groups");
+
+                    b.HasIndex("FacilityId")
+                        .HasDatabaseName("ix_beneficiary_groups_facility_id");
+
+                    b.HasIndex("GroupId")
+                        .HasDatabaseName("ix_beneficiary_groups_group_id");
+
+                    b.HasIndex("BeneficiaryId", "FacilityId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_beneficiary_groups_beneficiary_id_facility_id");
+
+                    b.ToTable("beneficiary_groups", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryIdentityEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3017,6 +3068,59 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("facility_types", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.GroupEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("en_name");
+
+                    b.Property<Guid>("FacilityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("facility_id");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_groups");
+
+                    b.HasIndex("FacilityId", "ArName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_groups_facility_id_ar_name");
+
+                    b.HasIndex("FacilityId", "EnName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_groups_facility_id_en_name");
+
+                    b.ToTable("groups", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.IdentityTypeEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4170,6 +4274,34 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_beneficiaries_facilities_registration_facility_id");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryGroupEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.BeneficiaryEntity", "Beneficiary")
+                        .WithMany()
+                        .HasForeignKey("BeneficiaryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_beneficiary_groups_beneficiaries_beneficiary_id");
+
+                    b.HasOne("SBRS.Domain.Entities.FacilityEntity", null)
+                        .WithMany()
+                        .HasForeignKey("FacilityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_beneficiary_groups_facilities_facility_id");
+
+                    b.HasOne("SBRS.Domain.Entities.GroupEntity", "Group")
+                        .WithMany()
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_beneficiary_groups_groups_group_id");
+
+                    b.Navigation("Beneficiary");
+
+                    b.Navigation("Group");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryIdentityEntity", b =>
                 {
                     b.HasOne("SBRS.Domain.Entities.BeneficiaryEntity", null)
@@ -4425,6 +4557,18 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("Partner");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.GroupEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.FacilityEntity", "Facility")
+                        .WithMany()
+                        .HasForeignKey("FacilityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_groups_facilities_facility_id");
+
+                    b.Navigation("Facility");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.StaffEntity", b =>
                 {
                     b.HasOne("SBRS.Domain.Entities.FacilityEntity", "Facility")
@@ -4455,7 +4599,7 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_visits_beneficiaries_beneficiary_id");
 
-                    b.HasOne("SBRS.Domain.Entities.FacilityEntity", null)
+                    b.HasOne("SBRS.Domain.Entities.FacilityEntity", "Facility")
                         .WithMany()
                         .HasForeignKey("FacilityId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -4463,6 +4607,8 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_visits_facilities_facility_id");
 
                     b.Navigation("Beneficiary");
+
+                    b.Navigation("Facility");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.WorkingAddressEntity", b =>

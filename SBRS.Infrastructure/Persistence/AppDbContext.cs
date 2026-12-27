@@ -74,6 +74,8 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<ErrorLogEntity> Errors => Set<ErrorLogEntity>();
         public DbSet<AgeCategoryGroupEntity> AgeCategoryGroups => Set<AgeCategoryGroupEntity>();
         public DbSet<AgeCategoryEntity> AgeCategories => Set<AgeCategoryEntity>();
+        public DbSet<GroupEntity> Groups => Set<GroupEntity>();
+        public DbSet<BeneficiaryGroupEntity> BeneficiaryGroups => Set<BeneficiaryGroupEntity>();
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

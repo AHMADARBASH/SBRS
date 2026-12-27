@@ -50,6 +50,7 @@ public sealed class BeneficiaryMergeService(
             await SetEarlierEnrollmentDateAsync(survivorId, duplicate.EnrollmentDate, reviewedBy, now, ct);
             await MoveVisitsAsync(duplicateId, survivorId, reviewedBy, now, ct);
             await MoveEnrollmentsAsync(duplicateId, survivorId, reviewedBy, now, ct);
+            await MoveGroupMembershipsAsync(duplicateId, survivorId, reviewedBy, now, ct);
             await MoveIdentitiesAsync(duplicateId, survivorId, reviewedBy, now, ct);
             await MoveDisabilitiesAsync(duplicateId, survivorId, reviewedBy, now, ct);
             await MoveChronicDiseasesAsync(duplicateId, survivorId, reviewedBy, now, ct);
@@ -166,6 +167,29 @@ public sealed class BeneficiaryMergeService(
                 .SetProperty(e => e.IsActive, true)
                 .SetProperty(e => e.UpdatedAt, now)
                 .SetProperty(e => e.UpdatedBy, reviewedBy), ct);
+    }
+
+    private async Task MoveGroupMembershipsAsync(Guid duplicateId, Guid survivorId,
+        Guid reviewedBy, DateTime now, CancellationToken ct)
+    {
+        var duplicateMemberships = db.BeneficiaryGroups.IgnoreQueryFilters()
+            .Where(m => m.BeneficiaryId == duplicateId);
+        var survivorMemberships = db.BeneficiaryGroups.IgnoreQueryFilters()
+            .Where(m => m.BeneficiaryId == survivorId);
+
+        // One group per facility: where the survivor already has a membership in that facility,
+        // keep the survivor's and hard delete the duplicate's membership.
+        await duplicateMemberships
+            .Where(m => survivorMemberships.Any(s => s.FacilityId == m.FacilityId))
+            .ExecuteDeleteAsync(ct);
+
+        // All remaining memberships are in facilities where the survivor has no group:
+        // move them to the survivor, leaving GroupId and FacilityId untouched.
+        await duplicateMemberships
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(m => m.BeneficiaryId, survivorId)
+                .SetProperty(m => m.UpdatedAt, now)
+                .SetProperty(m => m.UpdatedBy, reviewedBy), ct);
     }
 
     private Task MoveIdentitiesAsync(Guid duplicateId, Guid survivorId, Guid reviewedBy,

@@ -118,6 +118,8 @@ services.AddScoped<IFacilityCategoryRepository, FacilityCategoryRepository>();
         services.AddScoped<NationalitySeeder>();
         services.AddScoped<IAgeCategoryGroupRepository, AgeCategoryGroupRepository>();
         services.AddScoped<IAgeCategoryRepository, AgeCategoryRepository>();
+        services.AddScoped<IGroupRepository, GroupRepository>();
+        services.AddScoped<IBeneficiaryGroupRepository, BeneficiaryGroupRepository>();
 
         return services;
     }
