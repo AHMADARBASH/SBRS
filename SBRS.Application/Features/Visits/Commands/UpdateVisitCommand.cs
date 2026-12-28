@@ -45,6 +45,10 @@ public sealed class UpdateVisitCommandHandler(
         var visit = await visits.GetByIdAsync(c.Id, c.FacilityId, ct)
                     ?? throw new NotFoundException(nameof(VisitEntity), c.Id);
 
+        // Visits of another facility stay readable but are never editable (hidden as 404).
+        if (visit.FacilityId != c.FacilityId)
+            throw new NotFoundException(nameof(VisitEntity), c.Id);
+
         var beneficiary = await VisitRules.GetEligibleBeneficiaryAsync(
             visit.BeneficiaryId, c.FacilityId, beneficiaries, enrollments, ct);
 

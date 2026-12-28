@@ -60,6 +60,9 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<DiseaseCategoryEntity> DiseaseCategories => Set<DiseaseCategoryEntity>();
         public DbSet<DiseaseEntity> Diseases => Set<DiseaseEntity>();
         public DbSet<BeneficiaryConsultationDetailEntity> BeneficiaryConsultationDetails => Set<BeneficiaryConsultationDetailEntity>();
+        public DbSet<MedicalServiceCategoryEntity> MedicalServiceCategories => Set<MedicalServiceCategoryEntity>();
+        public DbSet<MedicalServiceEntity> MedicalServices => Set<MedicalServiceEntity>();
+        public DbSet<BeneficiaryMedicalServiceEntity> BeneficiaryMedicalServices => Set<BeneficiaryMedicalServiceEntity>();
         public DbSet<AddressTypeEntity> AddressTypes => Set<AddressTypeEntity>();
         public DbSet<WorkingAddressEntity> WorkingAddresses => Set<WorkingAddressEntity>();
         public DbSet<SectorEntity> Sectors => Set<SectorEntity>();

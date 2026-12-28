@@ -1676,6 +1676,54 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("beneficiary_identities", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryMedicalServiceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BeneficiaryConsultationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("beneficiary_consultation_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<Guid>("MedicalServiceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("medical_service_id");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_beneficiary_medical_services");
+
+                    b.HasIndex("MedicalServiceId")
+                        .HasDatabaseName("ix_beneficiary_medical_services_medical_service_id");
+
+                    b.HasIndex("BeneficiaryConsultationId", "MedicalServiceId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_beneficiary_medical_services_beneficiary_consultation_id_me");
+
+                    b.ToTable("beneficiary_medical_services", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryProfileEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3241,6 +3289,119 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("marital_statuses", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.MedicalServiceCategoryEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("en_name");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_medical_service_categories");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_medical_service_categories_code");
+
+                    b.ToTable("medical_service_categories", (string)null);
+                });
+
+            modelBuilder.Entity("SBRS.Domain.Entities.MedicalServiceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<Guid>("CategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("category_id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("en_name");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_medical_services");
+
+                    b.HasIndex("CategoryId")
+                        .HasDatabaseName("ix_medical_services_category_id");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_medical_services_code");
+
+                    b.ToTable("medical_services", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.NationalityEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4321,6 +4482,27 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("IdentityType");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryMedicalServiceEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.BeneficiaryConsultationEntity", "BeneficiaryConsultation")
+                        .WithMany("MedicalServices")
+                        .HasForeignKey("BeneficiaryConsultationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_beneficiary_medical_services_beneficiary_consultations_bene");
+
+                    b.HasOne("SBRS.Domain.Entities.MedicalServiceEntity", "MedicalService")
+                        .WithMany()
+                        .HasForeignKey("MedicalServiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_beneficiary_medical_services_medical_services_medical_servi");
+
+                    b.Navigation("BeneficiaryConsultation");
+
+                    b.Navigation("MedicalService");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryProfileEntity", b =>
                 {
                     b.HasOne("SBRS.Domain.Entities.AccommodationTypeEntity", null)
@@ -4569,6 +4751,18 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("Facility");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.MedicalServiceEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.MedicalServiceCategoryEntity", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_medical_services_medical_service_categories_category_id");
+
+                    b.Navigation("Category");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.StaffEntity", b =>
                 {
                     b.HasOne("SBRS.Domain.Entities.FacilityEntity", "Facility")
@@ -4678,6 +4872,8 @@ namespace SBRS.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryConsultationEntity", b =>
                 {
                     b.Navigation("ConsultationDetails");
+
+                    b.Navigation("MedicalServices");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.DoctorEntity", b =>

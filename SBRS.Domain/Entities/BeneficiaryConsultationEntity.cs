@@ -32,6 +32,10 @@ public class BeneficiaryConsultationEntity : BaseEntity
     public ICollection<BeneficiaryConsultationDetailEntity> ConsultationDetails { get; private set; }
         = new List<BeneficiaryConsultationDetailEntity>();
 
+    // Loaded with Include only where a query needs the medical services of the consultation.
+    public ICollection<BeneficiaryMedicalServiceEntity> MedicalServices { get; private set; }
+        = new List<BeneficiaryMedicalServiceEntity>();
+
     public void Update(DateTime consultationDate, Guid clinicId, Guid doctorId) =>
         SetValues(consultationDate, clinicId, doctorId);
 

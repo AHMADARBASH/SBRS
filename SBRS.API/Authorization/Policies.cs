@@ -35,6 +35,8 @@ public static class Policies
     public const string ViewConsultations = "ViewConsultations";       // DataEntry only
     public const string ManageDiseaseCategories = "ManageDiseaseCategories"; // SystemAdmin
     public const string ManageDiseases = "ManageDiseases";             // SystemAdmin
+    public const string ManageMedicalServiceCategories = "ManageMedicalServiceCategories"; // SystemAdmin
+    public const string ManageMedicalServices = "ManageMedicalServices"; // SystemAdmin
     public const string ManageAddressTypes = "ManageAddressTypes";     // SystemAdmin
     public const string RecordWorkingAddresses = "RecordWorkingAddresses"; // DataEntry only
     public const string UpdateWorkingAddresses = "UpdateWorkingAddresses"; // DataEntry only
@@ -127,6 +129,10 @@ public static class Policies
         options.AddPolicy(ManageDiseaseCategories, p => p.RequireRole(Roles.SystemAdmin));
 
         options.AddPolicy(ManageDiseases, p => p.RequireRole(Roles.SystemAdmin));
+
+        options.AddPolicy(ManageMedicalServiceCategories, p => p.RequireRole(Roles.SystemAdmin));
+
+        options.AddPolicy(ManageMedicalServices, p => p.RequireRole(Roles.SystemAdmin));
 
         options.AddPolicy(ManageAddressTypes, p => p.RequireRole(Roles.SystemAdmin));
 

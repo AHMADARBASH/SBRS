@@ -70,6 +70,8 @@ using (var scope = app.Services.CreateScope())
     await scope.ServiceProvider.GetRequiredService<AddressTypeSeeder>().SeedAsync();
     await scope.ServiceProvider.GetRequiredService<NationalitySeeder>().SeedAsync();
     await scope.ServiceProvider.GetRequiredService<BranchSeeder>().SeedAsync();
+    await MedicalServiceCategorySeeder.SeedAsync(
+        scope.ServiceProvider.GetRequiredService<AppDbContext>());
 }
 
 // Configure the HTTP request pipeline.

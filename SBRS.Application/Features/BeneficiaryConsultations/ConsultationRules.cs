@@ -45,4 +45,26 @@ public static class ConsultationRules
 
         return found.OrderBy(d => d.Code).ToList();
     }
+
+    public static async Task<IReadOnlyList<MedicalServiceEntity>> GetMedicalServicesAsync(
+        IReadOnlyCollection<Guid> ids, IMedicalServiceRepository medicalServices,
+        IReadOnlySet<Guid>? existingActiveIds, CancellationToken ct)
+    {
+        var distinct = ids.Distinct().ToList();
+        if (distinct.Count == 0) return [];
+
+        var found = await medicalServices.GetByIdsAsync(distinct, ct);
+        var byId = found.ToDictionary(s => s.Id);
+
+        foreach (var id in distinct)
+        {
+            if (!byId.TryGetValue(id, out var service))
+                throw new NotFoundException(nameof(MedicalServiceEntity), id);
+
+            if (!service.IsActive && (existingActiveIds is null || !existingActiveIds.Contains(id)))
+                throw new DomainException("An inactive medical service cannot be added to a consultation.");
+        }
+
+        return found.OrderBy(s => s.Code).ToList();
+    }
 }

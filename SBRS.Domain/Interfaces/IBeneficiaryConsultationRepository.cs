@@ -41,4 +41,14 @@ public interface IBeneficiaryConsultationRepository
         Guid visitId, CancellationToken ct);
 
     Task AddDetailAsync(BeneficiaryConsultationDetailEntity detail, CancellationToken ct);
+
+    /// <summary>Tracked links (active and inactive) of one consultation.</summary>
+    Task<IReadOnlyList<BeneficiaryMedicalServiceEntity>> GetMedicalServicesByConsultationIdAsync(
+        Guid consultationId, CancellationToken ct);
+
+    /// <summary>Tracked active medical service links of all consultations of a visit (used by visit soft delete).</summary>
+    Task<IReadOnlyList<BeneficiaryMedicalServiceEntity>> GetActiveMedicalServicesByVisitIdAsync(
+        Guid visitId, CancellationToken ct);
+
+    Task AddMedicalServiceAsync(BeneficiaryMedicalServiceEntity medicalService, CancellationToken ct);
 }

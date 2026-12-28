@@ -1,4 +1,5 @@
 using SBRS.Application.Features.Diseases.DTOs;
+using SBRS.Application.Features.MedicalServices.DTOs;
 
 namespace SBRS.Application.Features.BeneficiaryConsultations.DTOs;
 
@@ -13,4 +14,5 @@ public sealed record BeneficiaryConsultationDto(
     Guid DoctorId,
     string DoctorFirstName,
     string DoctorLastName,
-    IReadOnlyList<DiseaseDto> Diseases);
+    IReadOnlyList<DiseaseDto> Diseases,
+    IReadOnlyList<MedicalServiceDto> MedicalServices);

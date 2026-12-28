@@ -4,6 +4,7 @@ using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Features.BeneficiaryConsultations.DTOs;
 using SBRS.Application.Features.BeneficiaryConsultations.Mappings;
 using SBRS.Application.Features.Diseases.Mappings;
+using SBRS.Application.Features.MedicalServices.Mappings;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Interfaces;
 
@@ -15,7 +16,8 @@ public sealed record UpdateBeneficiaryConsultationCommand(
     DateTime ConsultationDate,
     Guid ClinicId,
     Guid DoctorId,
-    IReadOnlyList<Guid>? DiseaseIds) : IRequest<BeneficiaryConsultationDto>;
+    IReadOnlyList<Guid>? DiseaseIds,
+    IReadOnlyList<Guid>? MedicalServiceIds) : IRequest<BeneficiaryConsultationDto>;
 
 public sealed class UpdateBeneficiaryConsultationCommandValidator
     : AbstractValidator<UpdateBeneficiaryConsultationCommand>
@@ -33,6 +35,12 @@ public sealed class UpdateBeneficiaryConsultationCommandValidator
         RuleForEach(x => x.DiseaseIds)
             .Must(id => id != Guid.Empty)
             .WithMessage("Disease id cannot be empty.");
+        RuleFor(x => x.MedicalServiceIds)
+            .Must(ids => ids is null || ids.Distinct().Count() == ids.Count)
+            .WithMessage("The same medical service cannot be listed twice.");
+        RuleForEach(x => x.MedicalServiceIds)
+            .Must(id => id != Guid.Empty)
+            .WithMessage("Medical service id cannot be empty.");
     }
 }
 
@@ -42,6 +50,7 @@ public sealed class UpdateBeneficiaryConsultationCommandHandler(
     IDoctorRepository doctors,
     IClinicDoctorRepository links,
     IDiseaseRepository diseaseRepository,
+    IMedicalServiceRepository medicalServiceRepository,
     IBeneficiaryConsultationRepository consultations,
     IUnitOfWork unitOfWork)
     : IRequestHandler<UpdateBeneficiaryConsultationCommand, BeneficiaryConsultationDto>
@@ -87,11 +96,53 @@ public sealed class UpdateBeneficiaryConsultationCommandHandler(
             }
         }
 
+        IReadOnlyList<MedicalServiceEntity> medicalServices = [];
+        if (c.MedicalServiceIds is not null)
+        {
+            var current = await consultations.GetMedicalServicesByConsultationIdAsync(consultation.Id, ct);
+            var existingActiveIds = current.Where(l => l.IsActive).Select(l => l.MedicalServiceId).ToHashSet();
+
+            medicalServices = await ConsultationRules.GetMedicalServicesAsync(
+                c.MedicalServiceIds, medicalServiceRepository, existingActiveIds, ct);
+
+            var byService = current.ToDictionary(l => l.MedicalServiceId);
+            var requested = c.MedicalServiceIds.Distinct().ToHashSet();
+
+            foreach (var link in current.Where(l => l.IsActive && !requested.Contains(l.MedicalServiceId)))
+                link.Deactivate();
+
+            foreach (var id in requested)
+            {
+                if (byService.TryGetValue(id, out var link))
+                {
+                    if (!link.IsActive)
+                        link.Activate();
+                }
+                else
+                {
+                    await consultations.AddMedicalServiceAsync(
+                        new BeneficiaryMedicalServiceEntity(consultation.Id, id), ct);
+                }
+            }
+        }
+
         consultation.Update(c.ConsultationDate, clinic.Id, doctor.Id);
         await unitOfWork.SaveChangesAsync(ct);
 
-        return c.DiseaseIds is null
-            ? consultation.ToDto(clinic, doctor)
-            : consultation.ToDto(clinic, doctor, diseases.Select(d => d.ToDto()).ToList());
+        var diseaseDtos = c.DiseaseIds is not null
+            ? diseases.Select(d => d.ToDto()).ToList()
+            : consultation.ConsultationDetails.Where(d => d.IsActive)
+                .Select(d => d.Disease.ToDto())
+                .OrderBy(d => d.Code)
+                .ToList();
+
+        var medicalServiceDtos = c.MedicalServiceIds is not null
+            ? medicalServices.Select(s => s.ToDto()).ToList()
+            : consultation.MedicalServices.Where(m => m.IsActive)
+                .Select(m => m.MedicalService.ToDto())
+                .OrderBy(s => s.Code)
+                .ToList();
+
+        return consultation.ToDto(clinic, doctor, diseaseDtos, medicalServiceDtos);
     }
 }

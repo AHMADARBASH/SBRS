@@ -110,6 +110,8 @@ services.AddScoped<IFacilityCategoryRepository, FacilityCategoryRepository>();
         services.AddScoped<IBeneficiaryConsultationRepository, BeneficiaryConsultationRepository>();
         services.AddScoped<IDiseaseCategoryRepository, DiseaseCategoryRepository>();
         services.AddScoped<IDiseaseRepository, DiseaseRepository>();
+        services.AddScoped<IMedicalServiceCategoryRepository, MedicalServiceCategoryRepository>();
+        services.AddScoped<IMedicalServiceRepository, MedicalServiceRepository>();
         services.AddScoped<DiseaseSeeder>();
         services.AddScoped<AddressTypeSeeder>();
         services.AddScoped<IAddressTypeRepository, AddressTypeRepository>();
