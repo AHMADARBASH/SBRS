@@ -67,4 +67,22 @@ public static class ConsultationRules
 
         return found.OrderBy(s => s.Code).ToList();
     }
+
+    public static async Task<IReadOnlyList<EwarsEntity>> GetEwarsAsync(
+        IReadOnlyCollection<Guid> ids, IEwarsRepository ewars, CancellationToken ct)
+    {
+        var distinct = ids.Distinct().ToList();
+        if (distinct.Count == 0) return [];
+
+        var found = await ewars.GetByIdsAsync(distinct, ct);
+        var byId = found.ToDictionary(e => e.Id);
+
+        foreach (var id in distinct)
+        {
+            if (!byId.ContainsKey(id))
+                throw new NotFoundException(nameof(EwarsEntity), id);
+        }
+
+        return found.OrderBy(e => e.Code).ToList();
+    }
 }

@@ -35,6 +35,8 @@ public sealed class DeleteVisitCommandHandler(
             detail.Deactivate();
         foreach (var service in await consultations.GetActiveMedicalServicesByVisitIdAsync(c.Id, ct))
             service.Deactivate();
+        foreach (var ewars in await consultations.GetActiveEwarsByVisitIdAsync(c.Id, ct))
+            ewars.Deactivate();
 
         await unitOfWork.SaveChangesAsync(ct);
     }

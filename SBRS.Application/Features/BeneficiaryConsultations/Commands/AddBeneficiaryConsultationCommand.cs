@@ -4,6 +4,7 @@ using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Features.BeneficiaryConsultations.DTOs;
 using SBRS.Application.Features.BeneficiaryConsultations.Mappings;
 using SBRS.Application.Features.Diseases.Mappings;
+using SBRS.Application.Features.Ewars.Mappings;
 using SBRS.Application.Features.MedicalServices.Mappings;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Interfaces;
@@ -17,7 +18,8 @@ public sealed record AddBeneficiaryConsultationCommand(
     Guid ClinicId,
     Guid DoctorId,
     IReadOnlyList<Guid>? DiseaseIds,
-    IReadOnlyList<Guid>? MedicalServiceIds) : IRequest<BeneficiaryConsultationDto>;
+    IReadOnlyList<Guid>? MedicalServiceIds,
+    IReadOnlyList<Guid>? EwarsIds) : IRequest<BeneficiaryConsultationDto>;
 
 public sealed class AddBeneficiaryConsultationCommandValidator
     : AbstractValidator<AddBeneficiaryConsultationCommand>
@@ -41,6 +43,12 @@ public sealed class AddBeneficiaryConsultationCommandValidator
         RuleForEach(x => x.MedicalServiceIds)
             .Must(id => id != Guid.Empty)
             .WithMessage("Medical service id cannot be empty.");
+        RuleFor(x => x.EwarsIds)
+            .Must(ids => ids is null || ids.Distinct().Count() == ids.Count)
+            .WithMessage("The same EWARS cannot be listed twice.");
+        RuleForEach(x => x.EwarsIds)
+            .Must(id => id != Guid.Empty)
+            .WithMessage("EWARS id cannot be empty.");
     }
 }
 
@@ -51,6 +59,7 @@ public sealed class AddBeneficiaryConsultationCommandHandler(
     IClinicDoctorRepository links,
     IDiseaseRepository diseaseRepository,
     IMedicalServiceRepository medicalServiceRepository,
+    IEwarsRepository ewarsRepository,
     IBeneficiaryConsultationRepository consultations,
     IUnitOfWork unitOfWork) : IRequestHandler<AddBeneficiaryConsultationCommand, BeneficiaryConsultationDto>
 {
@@ -68,6 +77,7 @@ public sealed class AddBeneficiaryConsultationCommandHandler(
         var diseases = await ConsultationRules.GetDiseasesAsync(c.DiseaseIds ?? [], diseaseRepository, ct);
         var medicalServices = await ConsultationRules.GetMedicalServicesAsync(
             c.MedicalServiceIds ?? [], medicalServiceRepository, null, ct);
+        var ewarsItems = await ConsultationRules.GetEwarsAsync(c.EwarsIds ?? [], ewarsRepository, ct);
 
         var consultation = new BeneficiaryConsultationEntity(
             c.ConsultationDate, visit.Id, clinic.Id, doctor.Id);
@@ -81,10 +91,15 @@ public sealed class AddBeneficiaryConsultationCommandHandler(
             await consultations.AddMedicalServiceAsync(
                 new BeneficiaryMedicalServiceEntity(consultation.Id, service.Id), ct);
 
+        foreach (var ewars in ewarsItems)
+            await consultations.AddEwarsAsync(
+                new BeneficiaryEwarsEntity(consultation.Id, ewars.Id), ct);
+
         await unitOfWork.SaveChangesAsync(ct);
 
         return consultation.ToDto(clinic, doctor,
             diseases.Select(d => d.ToDto()).ToList(),
-            medicalServices.Select(s => s.ToDto()).ToList());
+            medicalServices.Select(s => s.ToDto()).ToList(),
+            ewarsItems.Select(e => e.ToDto()).ToList());
     }
 }

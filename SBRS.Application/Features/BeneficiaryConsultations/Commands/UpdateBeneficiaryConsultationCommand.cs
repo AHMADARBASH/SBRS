@@ -4,6 +4,7 @@ using SBRS.Application.Common.Exceptions;
 using SBRS.Application.Features.BeneficiaryConsultations.DTOs;
 using SBRS.Application.Features.BeneficiaryConsultations.Mappings;
 using SBRS.Application.Features.Diseases.Mappings;
+using SBRS.Application.Features.Ewars.Mappings;
 using SBRS.Application.Features.MedicalServices.Mappings;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Interfaces;
@@ -17,7 +18,8 @@ public sealed record UpdateBeneficiaryConsultationCommand(
     Guid ClinicId,
     Guid DoctorId,
     IReadOnlyList<Guid>? DiseaseIds,
-    IReadOnlyList<Guid>? MedicalServiceIds) : IRequest<BeneficiaryConsultationDto>;
+    IReadOnlyList<Guid>? MedicalServiceIds,
+    IReadOnlyList<Guid>? EwarsIds) : IRequest<BeneficiaryConsultationDto>;
 
 public sealed class UpdateBeneficiaryConsultationCommandValidator
     : AbstractValidator<UpdateBeneficiaryConsultationCommand>
@@ -41,6 +43,12 @@ public sealed class UpdateBeneficiaryConsultationCommandValidator
         RuleForEach(x => x.MedicalServiceIds)
             .Must(id => id != Guid.Empty)
             .WithMessage("Medical service id cannot be empty.");
+        RuleFor(x => x.EwarsIds)
+            .Must(ids => ids is null || ids.Distinct().Count() == ids.Count)
+            .WithMessage("The same EWARS cannot be listed twice.");
+        RuleForEach(x => x.EwarsIds)
+            .Must(id => id != Guid.Empty)
+            .WithMessage("EWARS id cannot be empty.");
     }
 }
 
@@ -51,6 +59,7 @@ public sealed class UpdateBeneficiaryConsultationCommandHandler(
     IClinicDoctorRepository links,
     IDiseaseRepository diseaseRepository,
     IMedicalServiceRepository medicalServiceRepository,
+    IEwarsRepository ewarsRepository,
     IBeneficiaryConsultationRepository consultations,
     IUnitOfWork unitOfWork)
     : IRequestHandler<UpdateBeneficiaryConsultationCommand, BeneficiaryConsultationDto>
@@ -126,6 +135,33 @@ public sealed class UpdateBeneficiaryConsultationCommandHandler(
             }
         }
 
+        IReadOnlyList<EwarsEntity> ewarsItems = [];
+        if (c.EwarsIds is not null)
+        {
+            ewarsItems = await ConsultationRules.GetEwarsAsync(c.EwarsIds, ewarsRepository, ct);
+
+            var current = await consultations.GetEwarsByConsultationIdAsync(consultation.Id, ct);
+            var byEwars = current.ToDictionary(l => l.EwarsId);
+            var requested = c.EwarsIds.Distinct().ToHashSet();
+
+            foreach (var link in current.Where(l => l.IsActive && !requested.Contains(l.EwarsId)))
+                link.Deactivate();
+
+            foreach (var id in requested)
+            {
+                if (byEwars.TryGetValue(id, out var link))
+                {
+                    if (!link.IsActive)
+                        link.Activate();
+                }
+                else
+                {
+                    await consultations.AddEwarsAsync(
+                        new BeneficiaryEwarsEntity(consultation.Id, id), ct);
+                }
+            }
+        }
+
         consultation.Update(c.ConsultationDate, clinic.Id, doctor.Id);
         await unitOfWork.SaveChangesAsync(ct);
 
@@ -143,6 +179,13 @@ public sealed class UpdateBeneficiaryConsultationCommandHandler(
                 .OrderBy(s => s.Code)
                 .ToList();
 
-        return consultation.ToDto(clinic, doctor, diseaseDtos, medicalServiceDtos);
+        var ewarsDtos = c.EwarsIds is not null
+            ? ewarsItems.Select(e => e.ToDto()).ToList()
+            : consultation.Ewars.Where(l => l.IsActive)
+                .Select(l => l.Ewars.ToDto())
+                .OrderBy(e => e.Code)
+                .ToList();
+
+        return consultation.ToDto(clinic, doctor, diseaseDtos, medicalServiceDtos, ewarsDtos);
     }
 }

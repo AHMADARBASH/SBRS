@@ -6,4 +6,5 @@ public sealed record UpdateBeneficiaryConsultationRequest(
     Guid ClinicId,
     Guid DoctorId,
     IReadOnlyList<Guid>? DiseaseIds,
-    IReadOnlyList<Guid>? MedicalServiceIds);
+    IReadOnlyList<Guid>? MedicalServiceIds,
+    IReadOnlyList<Guid>? EwarsIds);

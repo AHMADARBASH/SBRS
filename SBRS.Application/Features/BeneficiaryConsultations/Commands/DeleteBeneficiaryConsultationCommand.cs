@@ -38,6 +38,11 @@ public sealed class DeleteBeneficiaryConsultationCommandHandler(
             if (service.IsActive)
                 service.Deactivate();
         }
+        foreach (var ewars in await consultations.GetEwarsByConsultationIdAsync(c.Id, ct))
+        {
+            if (ewars.IsActive)
+                ewars.Deactivate();
+        }
 
         await unitOfWork.SaveChangesAsync(ct);
     }

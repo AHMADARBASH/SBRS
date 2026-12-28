@@ -36,6 +36,10 @@ public class BeneficiaryConsultationEntity : BaseEntity
     public ICollection<BeneficiaryMedicalServiceEntity> MedicalServices { get; private set; }
         = new List<BeneficiaryMedicalServiceEntity>();
 
+    // Loaded with Include only where a query needs the EWARS links of the consultation.
+    public ICollection<BeneficiaryEwarsEntity> Ewars { get; private set; }
+        = new List<BeneficiaryEwarsEntity>();
+
     public void Update(DateTime consultationDate, Guid clinicId, Guid doctorId) =>
         SetValues(consultationDate, clinicId, doctorId);
 

@@ -72,6 +72,8 @@ using (var scope = app.Services.CreateScope())
     await scope.ServiceProvider.GetRequiredService<BranchSeeder>().SeedAsync();
     await MedicalServiceCategorySeeder.SeedAsync(
         scope.ServiceProvider.GetRequiredService<AppDbContext>());
+    await EwarsSeeder.SeedAsync(
+        scope.ServiceProvider.GetRequiredService<AppDbContext>());
 }
 
 // Configure the HTTP request pipeline.
