@@ -1,5 +1,5 @@
 {
-    "generated":  "2026-12-27T15:14:47",
+    "generated":  "2026-12-28T09:25:37",
     "mode":  "refresh",
     "files":  {
                   "SBRS.Application/Features/FacilityCapabilities/Commands/AddFacilityCapabilityCommand.cs":  "639319787840534065:1940",
@@ -441,7 +441,7 @@
                   "SBRS.Application/Common/Exceptions/ForbiddenException.cs":  "639275594525040662:181",
                   "SBRS.Application/Features/FacilityCategories/Queries/GetFacilityCategoriesQuery.cs":  "639317948589921267:1106",
                   "SBRS.Domain/Interfaces/IErrorLogRepository.cs":  "639319783172568322:595",
-                  "SBRS.API/Controllers/GroupsController.cs":  "639339702017875961:3885",
+                  "SBRS.API/Controllers/GroupsController.cs":  "639340359053597914:3804",
                   "SBRS.Domain/Constants/IdentityTypeCodes.cs":  "639286007741236942:749",
                   "SBRS.Application/Features/Nationalities/Queries/GetNationalitiesQuery.cs":  "639281649096639093:657",
                   "SBRS.Application/Features/Nationalities/Commands/AddNationalityCommand.cs":  "639281649096626757:1354",

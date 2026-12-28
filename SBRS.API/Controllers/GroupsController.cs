@@ -23,7 +23,6 @@ public class GroupsController(ISender sender, ICurrentUser currentUser) : Contro
 
     [Authorize(Policy = Policies.ManageGroups)]
     [HttpPost("Add")]
-    [HttpPost]
     public async Task<ActionResult<GroupDto>> Add(AddGroupRequest body, CancellationToken ct)
     {
         var dto = await sender.Send(new AddGroupCommand(FacilityId, body.ArName, body.EnName), ct);
@@ -32,14 +31,12 @@ public class GroupsController(ISender sender, ICurrentUser currentUser) : Contro
 
     [Authorize(Policy = Policies.ManageGroups)]
     [HttpPut("Update/{id:guid}")]
-    [HttpPut("{id:guid}")]
     public async Task<ActionResult<GroupDto>> Update(
         Guid id, UpdateGroupRequest body, CancellationToken ct) =>
         Ok(await sender.Send(new UpdateGroupCommand(id, FacilityId, body.ArName, body.EnName), ct));
 
     [Authorize(Policy = Policies.ManageGroups)]
     [HttpDelete("Delete/{id:guid}")]
-    [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
     {
         await sender.Send(new DeleteGroupCommand(id, FacilityId), ct);
@@ -48,15 +45,19 @@ public class GroupsController(ISender sender, ICurrentUser currentUser) : Contro
 
     [Authorize(Policy = Policies.ViewGroups)]
     [HttpGet("GetAll")]
-    [HttpGet]
     public async Task<ActionResult<PagedResult<GroupDto>>> GetAll(
         [FromQuery] int page = 1, CancellationToken ct = default) =>
         Ok(await sender.Send(new GetGroupsQuery(FacilityId, page), ct));
 
     [Authorize(Policy = Policies.ViewGroups)]
-    [HttpGet("{id:guid}")]
+    [HttpGet("GetById/{id:guid}")]
     public async Task<ActionResult<GroupDto>> GetById(Guid id, CancellationToken ct) =>
         Ok(await sender.Send(new GetGroupByIdQuery(id, FacilityId), ct));
+
+    [Authorize(Policy = Policies.ViewGroups)]
+    [HttpGet("GetByBeneficiary/{beneficiaryId:guid}")]
+    public async Task<ActionResult<GroupDto>> GetByBeneficiary(Guid beneficiaryId, CancellationToken ct) =>
+        Ok(await sender.Send(new GetGroupByBeneficiaryQuery(beneficiaryId, FacilityId), ct));
 
     [Authorize(Policy = Policies.ManageGroups)]
     [HttpPost("{groupId:guid}/beneficiaries")]
@@ -82,9 +83,4 @@ public class GroupsController(ISender sender, ICurrentUser currentUser) : Contro
     public async Task<ActionResult<PagedResult<BeneficiaryListItemDto>>> GetGroupBeneficiaries(
         Guid groupId, [FromQuery] int page = 1, CancellationToken ct = default) =>
         Ok(await sender.Send(new GetGroupBeneficiariesQuery(groupId, FacilityId, page), ct));
-
-    [Authorize(Policy = Policies.ViewGroups)]
-    [HttpGet("beneficiaries/{beneficiaryId:guid}/group")]
-    public async Task<ActionResult<GroupDto>> GetByBeneficiary(Guid beneficiaryId, CancellationToken ct) =>
-        Ok(await sender.Send(new GetGroupByBeneficiaryQuery(beneficiaryId, FacilityId), ct));
 }
