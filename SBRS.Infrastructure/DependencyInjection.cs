@@ -113,6 +113,7 @@ services.AddScoped<IFacilityCategoryRepository, FacilityCategoryRepository>();
         services.AddScoped<IMedicalServiceCategoryRepository, MedicalServiceCategoryRepository>();
         services.AddScoped<IMedicalServiceRepository, MedicalServiceRepository>();
         services.AddScoped<IEwarsRepository, EwarsRepository>();
+        services.AddScoped<ILabTestRepository, LabTestRepository>();
         services.AddScoped<DiseaseSeeder>();
         services.AddScoped<AddressTypeSeeder>();
         services.AddScoped<IAddressTypeRepository, AddressTypeRepository>();

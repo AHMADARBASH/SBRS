@@ -26,7 +26,7 @@ public class BeneficiaryConsultationsController(ISender sender, ICurrentUser cur
     {
         var dto = await sender.Send(new AddBeneficiaryConsultationCommand(
             FacilityId, body.ConsultationDate, body.VisitId, body.ClinicId, body.DoctorId,
-            body.DiseaseIds, body.MedicalServiceIds, body.EwarsIds), ct);
+            body.DiseaseIds, body.MedicalServiceIds, body.EwarsIds, body.LabTestIds), ct);
         return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
     }
 
@@ -36,7 +36,7 @@ public class BeneficiaryConsultationsController(ISender sender, ICurrentUser cur
         CancellationToken ct) =>
         Ok(await sender.Send(new UpdateBeneficiaryConsultationCommand(
             body.Id, FacilityId, body.ConsultationDate, body.ClinicId, body.DoctorId,
-            body.DiseaseIds, body.MedicalServiceIds, body.EwarsIds), ct));
+            body.DiseaseIds, body.MedicalServiceIds, body.EwarsIds, body.LabTestIds), ct));
 
     [Authorize(Policy = Policies.DeleteConsultations)]
     [HttpDelete("Delete/{id:guid}")]

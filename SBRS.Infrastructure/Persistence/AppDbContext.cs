@@ -65,6 +65,8 @@ namespace SBRS.Infrastructure.Persistence
         public DbSet<BeneficiaryMedicalServiceEntity> BeneficiaryMedicalServices => Set<BeneficiaryMedicalServiceEntity>();
         public DbSet<EwarsEntity> Ewars => Set<EwarsEntity>();
         public DbSet<BeneficiaryEwarsEntity> BeneficiaryEwars => Set<BeneficiaryEwarsEntity>();
+        public DbSet<LabTestEntity> LabTests => Set<LabTestEntity>();
+        public DbSet<BeneficiaryLabTestEntity> BeneficiaryLabTests => Set<BeneficiaryLabTestEntity>();
         public DbSet<AddressTypeEntity> AddressTypes => Set<AddressTypeEntity>();
         public DbSet<WorkingAddressEntity> WorkingAddresses => Set<WorkingAddressEntity>();
         public DbSet<SectorEntity> Sectors => Set<SectorEntity>();

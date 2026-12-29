@@ -61,4 +61,14 @@ public interface IBeneficiaryConsultationRepository
         Guid visitId, CancellationToken ct);
 
     Task AddEwarsAsync(BeneficiaryEwarsEntity ewars, CancellationToken ct);
+
+    /// <summary>Tracked links (active and inactive) of one consultation.</summary>
+    Task<IReadOnlyList<BeneficiaryLabTestEntity>> GetLabTestsByConsultationIdAsync(
+        Guid consultationId, CancellationToken ct);
+
+    /// <summary>Tracked active lab test links of all consultations of a visit (used by visit soft delete).</summary>
+    Task<IReadOnlyList<BeneficiaryLabTestEntity>> GetActiveLabTestsByVisitIdAsync(
+        Guid visitId, CancellationToken ct);
+
+    Task AddLabTestAsync(BeneficiaryLabTestEntity labTest, CancellationToken ct);
 }

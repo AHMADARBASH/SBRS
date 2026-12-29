@@ -43,6 +43,11 @@ public sealed class DeleteBeneficiaryConsultationCommandHandler(
             if (ewars.IsActive)
                 ewars.Deactivate();
         }
+        foreach (var labTest in await consultations.GetLabTestsByConsultationIdAsync(c.Id, ct))
+        {
+            if (labTest.IsActive)
+                labTest.Deactivate();
+        }
 
         await unitOfWork.SaveChangesAsync(ct);
     }

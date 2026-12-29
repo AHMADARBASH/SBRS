@@ -5,6 +5,7 @@ using SBRS.Application.Features.BeneficiaryConsultations.DTOs;
 using SBRS.Application.Features.BeneficiaryConsultations.Mappings;
 using SBRS.Application.Features.Diseases.Mappings;
 using SBRS.Application.Features.Ewars.Mappings;
+using SBRS.Application.Features.LabTests.Mappings;
 using SBRS.Application.Features.MedicalServices.Mappings;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Interfaces;
@@ -19,7 +20,8 @@ public sealed record AddBeneficiaryConsultationCommand(
     Guid DoctorId,
     IReadOnlyList<Guid>? DiseaseIds,
     IReadOnlyList<Guid>? MedicalServiceIds,
-    IReadOnlyList<Guid>? EwarsIds) : IRequest<BeneficiaryConsultationDto>;
+    IReadOnlyList<Guid>? EwarsIds,
+    IReadOnlyList<Guid>? LabTestIds) : IRequest<BeneficiaryConsultationDto>;
 
 public sealed class AddBeneficiaryConsultationCommandValidator
     : AbstractValidator<AddBeneficiaryConsultationCommand>
@@ -49,6 +51,12 @@ public sealed class AddBeneficiaryConsultationCommandValidator
         RuleForEach(x => x.EwarsIds)
             .Must(id => id != Guid.Empty)
             .WithMessage("EWARS id cannot be empty.");
+        RuleFor(x => x.LabTestIds)
+            .Must(ids => ids is null || ids.Distinct().Count() == ids.Count)
+            .WithMessage("The same lab test cannot be listed twice.");
+        RuleForEach(x => x.LabTestIds)
+            .Must(id => id != Guid.Empty)
+            .WithMessage("Lab test id cannot be empty.");
     }
 }
 
@@ -60,6 +68,7 @@ public sealed class AddBeneficiaryConsultationCommandHandler(
     IDiseaseRepository diseaseRepository,
     IMedicalServiceRepository medicalServiceRepository,
     IEwarsRepository ewarsRepository,
+    ILabTestRepository labTestRepository,
     IBeneficiaryConsultationRepository consultations,
     IUnitOfWork unitOfWork) : IRequestHandler<AddBeneficiaryConsultationCommand, BeneficiaryConsultationDto>
 {
@@ -78,6 +87,7 @@ public sealed class AddBeneficiaryConsultationCommandHandler(
         var medicalServices = await ConsultationRules.GetMedicalServicesAsync(
             c.MedicalServiceIds ?? [], medicalServiceRepository, null, ct);
         var ewarsItems = await ConsultationRules.GetEwarsAsync(c.EwarsIds ?? [], ewarsRepository, ct);
+        var labTests = await ConsultationRules.GetLabTestsAsync(c.LabTestIds ?? [], labTestRepository, ct);
 
         var consultation = new BeneficiaryConsultationEntity(
             c.ConsultationDate, visit.Id, clinic.Id, doctor.Id);
@@ -95,11 +105,16 @@ public sealed class AddBeneficiaryConsultationCommandHandler(
             await consultations.AddEwarsAsync(
                 new BeneficiaryEwarsEntity(consultation.Id, ewars.Id), ct);
 
+        foreach (var labTest in labTests)
+            await consultations.AddLabTestAsync(
+                new BeneficiaryLabTestEntity(consultation.Id, labTest.Id), ct);
+
         await unitOfWork.SaveChangesAsync(ct);
 
         return consultation.ToDto(clinic, doctor,
             diseases.Select(d => d.ToDto()).ToList(),
             medicalServices.Select(s => s.ToDto()).ToList(),
-            ewarsItems.Select(e => e.ToDto()).ToList());
+            ewarsItems.Select(e => e.ToDto()).ToList(),
+            labTests.Select(l => l.ToDto()).ToList());
     }
 }

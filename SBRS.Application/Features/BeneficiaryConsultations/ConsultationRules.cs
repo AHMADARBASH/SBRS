@@ -85,4 +85,22 @@ public static class ConsultationRules
 
         return found.OrderBy(e => e.Code).ToList();
     }
+
+    public static async Task<IReadOnlyList<LabTestEntity>> GetLabTestsAsync(
+        IReadOnlyCollection<Guid> ids, ILabTestRepository labTests, CancellationToken ct)
+    {
+        var distinct = ids.Distinct().ToList();
+        if (distinct.Count == 0) return [];
+
+        var found = await labTests.GetByIdsAsync(distinct, ct);
+        var byId = found.ToDictionary(l => l.Id);
+
+        foreach (var id in distinct)
+        {
+            if (!byId.ContainsKey(id))
+                throw new NotFoundException(nameof(LabTestEntity), id);
+        }
+
+        return found.OrderBy(l => l.Code).ToList();
+    }
 }

@@ -15,7 +15,9 @@ public class BeneficiaryConsultationRepository(AppDbContext db) : IBeneficiaryCo
              .Include(c => c.MedicalServices.Where(m => m.IsActive))
                 .ThenInclude(m => m.MedicalService).ThenInclude(s => s.Category)
              .Include(c => c.Ewars.Where(e => e.IsActive))
-                .ThenInclude(e => e.Ewars);
+                .ThenInclude(e => e.Ewars)
+             .Include(c => c.LabTests.Where(l => l.IsActive))
+                .ThenInclude(l => l.LabTest);
 
     private IQueryable<BeneficiaryConsultationEntity> Scoped(Guid facilityId) =>
         db.BeneficiaryConsultations.Where(c =>
@@ -132,4 +134,20 @@ public class BeneficiaryConsultationRepository(AppDbContext db) : IBeneficiaryCo
 
     public async Task AddEwarsAsync(BeneficiaryEwarsEntity ewars, CancellationToken ct) =>
         await db.BeneficiaryEwars.AddAsync(ewars, ct);
+
+    public async Task<IReadOnlyList<BeneficiaryLabTestEntity>> GetLabTestsByConsultationIdAsync(
+        Guid consultationId, CancellationToken ct) =>
+        await db.BeneficiaryLabTests
+            .Where(l => l.BeneficiaryConsultationId == consultationId)
+            .ToListAsync(ct);
+
+    public async Task<IReadOnlyList<BeneficiaryLabTestEntity>> GetActiveLabTestsByVisitIdAsync(
+        Guid visitId, CancellationToken ct) =>
+        await db.BeneficiaryLabTests
+            .Where(l => l.IsActive && db.BeneficiaryConsultations.Any(
+                c => c.Id == l.BeneficiaryConsultationId && c.VisitId == visitId))
+            .ToListAsync(ct);
+
+    public async Task AddLabTestAsync(BeneficiaryLabTestEntity labTest, CancellationToken ct) =>
+        await db.BeneficiaryLabTests.AddAsync(labTest, ct);
 }

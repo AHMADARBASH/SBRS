@@ -1724,6 +1724,54 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("beneficiary_identities", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryLabTestEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BeneficiaryConsultationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("beneficiary_consultation_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<Guid>("LabTestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lab_test_id");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_beneficiary_lab_tests");
+
+                    b.HasIndex("LabTestId")
+                        .HasDatabaseName("ix_beneficiary_lab_tests_lab_test_id");
+
+                    b.HasIndex("BeneficiaryConsultationId", "LabTestId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_beneficiary_lab_tests_beneficiary_consultation_id_lab_test_");
+
+                    b.ToTable("beneficiary_lab_tests", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryMedicalServiceEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3333,6 +3381,57 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("identity_types", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.LabTestEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("en_name");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_lab_tests");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_lab_tests_code");
+
+                    b.ToTable("lab_tests", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.MaritalStatusEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4602,6 +4701,27 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("IdentityType");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryLabTestEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.BeneficiaryConsultationEntity", "BeneficiaryConsultation")
+                        .WithMany("LabTests")
+                        .HasForeignKey("BeneficiaryConsultationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_beneficiary_lab_tests_beneficiary_consultations_beneficiary");
+
+                    b.HasOne("SBRS.Domain.Entities.LabTestEntity", "LabTest")
+                        .WithMany()
+                        .HasForeignKey("LabTestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_beneficiary_lab_tests_lab_tests_lab_test_id");
+
+                    b.Navigation("BeneficiaryConsultation");
+
+                    b.Navigation("LabTest");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryMedicalServiceEntity", b =>
                 {
                     b.HasOne("SBRS.Domain.Entities.BeneficiaryConsultationEntity", "BeneficiaryConsultation")
@@ -4994,6 +5114,8 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("ConsultationDetails");
 
                     b.Navigation("Ewars");
+
+                    b.Navigation("LabTests");
 
                     b.Navigation("MedicalServices");
                 });

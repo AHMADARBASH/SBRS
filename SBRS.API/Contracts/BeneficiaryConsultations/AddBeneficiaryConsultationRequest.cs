@@ -7,4 +7,5 @@ public sealed record AddBeneficiaryConsultationRequest(
     Guid DoctorId,
     IReadOnlyList<Guid>? DiseaseIds,
     IReadOnlyList<Guid>? MedicalServiceIds,
-    IReadOnlyList<Guid>? EwarsIds);
+    IReadOnlyList<Guid>? EwarsIds,
+    IReadOnlyList<Guid>? LabTestIds);
