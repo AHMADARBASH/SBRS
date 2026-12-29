@@ -2001,6 +2001,54 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("beneficiary_statuses", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryXRayEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BeneficiaryConsultationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("beneficiary_consultation_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.Property<Guid>("XRayId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("x_ray_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_beneficiary_x_rays");
+
+                    b.HasIndex("XRayId")
+                        .HasDatabaseName("ix_beneficiary_x_rays_x_ray_id");
+
+                    b.HasIndex("BeneficiaryConsultationId", "XRayId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_beneficiary_x_rays_beneficiary_consultation_id_x_ray_id");
+
+                    b.ToTable("beneficiary_x_rays", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BranchEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4058,6 +4106,57 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.ToTable("working_addresses", (string)null);
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.XRayEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ArName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ar_name");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("EnName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("en_name");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.HasKey("Id")
+                        .HasName("pk_x_rays");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_x_rays_code");
+
+                    b.ToTable("x_rays", (string)null);
+                });
+
             modelBuilder.Entity("SBRS.Infrastructure.Identity.ApplicationUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4790,6 +4889,27 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_beneficiary_profiles_areas_old_area_id");
                 });
 
+            modelBuilder.Entity("SBRS.Domain.Entities.BeneficiaryXRayEntity", b =>
+                {
+                    b.HasOne("SBRS.Domain.Entities.BeneficiaryConsultationEntity", "BeneficiaryConsultation")
+                        .WithMany("XRays")
+                        .HasForeignKey("BeneficiaryConsultationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_beneficiary_x_rays_beneficiary_consultations_beneficiary_co");
+
+                    b.HasOne("SBRS.Domain.Entities.XRayEntity", "XRay")
+                        .WithMany()
+                        .HasForeignKey("XRayId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_beneficiary_x_rays_x_rays_x_ray_id");
+
+                    b.Navigation("BeneficiaryConsultation");
+
+                    b.Navigation("XRay");
+                });
+
             modelBuilder.Entity("SBRS.Domain.Entities.BranchEntity", b =>
                 {
                     b.HasOne("SBRS.Domain.Entities.OrganizationEntity", null)
@@ -5118,6 +5238,8 @@ namespace SBRS.Infrastructure.Persistence.Migrations
                     b.Navigation("LabTests");
 
                     b.Navigation("MedicalServices");
+
+                    b.Navigation("XRays");
                 });
 
             modelBuilder.Entity("SBRS.Domain.Entities.DoctorEntity", b =>

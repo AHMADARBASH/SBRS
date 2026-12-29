@@ -7,6 +7,7 @@ using SBRS.Application.Features.Diseases.Mappings;
 using SBRS.Application.Features.Ewars.Mappings;
 using SBRS.Application.Features.LabTests.Mappings;
 using SBRS.Application.Features.MedicalServices.Mappings;
+using SBRS.Application.Features.XRays.Mappings;
 using SBRS.Domain.Entities;
 using SBRS.Domain.Interfaces;
 
@@ -21,7 +22,8 @@ public sealed record UpdateBeneficiaryConsultationCommand(
     IReadOnlyList<Guid>? DiseaseIds,
     IReadOnlyList<Guid>? MedicalServiceIds,
     IReadOnlyList<Guid>? EwarsIds,
-    IReadOnlyList<Guid>? LabTestIds) : IRequest<BeneficiaryConsultationDto>;
+    IReadOnlyList<Guid>? LabTestIds,
+    IReadOnlyList<Guid>? XRayIds) : IRequest<BeneficiaryConsultationDto>;
 
 public sealed class UpdateBeneficiaryConsultationCommandValidator
     : AbstractValidator<UpdateBeneficiaryConsultationCommand>
@@ -57,6 +59,12 @@ public sealed class UpdateBeneficiaryConsultationCommandValidator
         RuleForEach(x => x.LabTestIds)
             .Must(id => id != Guid.Empty)
             .WithMessage("Lab test id cannot be empty.");
+        RuleFor(x => x.XRayIds)
+            .Must(ids => ids is null || ids.Distinct().Count() == ids.Count)
+            .WithMessage("The same x-ray cannot be listed twice.");
+        RuleForEach(x => x.XRayIds)
+            .Must(id => id != Guid.Empty)
+            .WithMessage("X-ray id cannot be empty.");
     }
 }
 
@@ -69,6 +77,7 @@ public sealed class UpdateBeneficiaryConsultationCommandHandler(
     IMedicalServiceRepository medicalServiceRepository,
     IEwarsRepository ewarsRepository,
     ILabTestRepository labTestRepository,
+    IXRayRepository xRayRepository,
     IBeneficiaryConsultationRepository consultations,
     IUnitOfWork unitOfWork)
     : IRequestHandler<UpdateBeneficiaryConsultationCommand, BeneficiaryConsultationDto>
@@ -198,6 +207,33 @@ public sealed class UpdateBeneficiaryConsultationCommandHandler(
             }
         }
 
+        IReadOnlyList<XRayEntity> xRays = [];
+        if (c.XRayIds is not null)
+        {
+            xRays = await ConsultationRules.GetXRaysAsync(c.XRayIds, xRayRepository, ct);
+
+            var current = await consultations.GetXRaysByConsultationIdAsync(consultation.Id, ct);
+            var byXRay = current.ToDictionary(l => l.XRayId);
+            var requested = c.XRayIds.Distinct().ToHashSet();
+
+            foreach (var link in current.Where(l => l.IsActive && !requested.Contains(l.XRayId)))
+                link.Deactivate();
+
+            foreach (var id in requested)
+            {
+                if (byXRay.TryGetValue(id, out var link))
+                {
+                    if (!link.IsActive)
+                        link.Activate();
+                }
+                else
+                {
+                    await consultations.AddXRayAsync(
+                        new BeneficiaryXRayEntity(consultation.Id, id), ct);
+                }
+            }
+        }
+
         consultation.Update(c.ConsultationDate, clinic.Id, doctor.Id);
         await unitOfWork.SaveChangesAsync(ct);
 
@@ -229,6 +265,14 @@ public sealed class UpdateBeneficiaryConsultationCommandHandler(
                 .OrderBy(l => l.Code)
                 .ToList();
 
-        return consultation.ToDto(clinic, doctor, diseaseDtos, medicalServiceDtos, ewarsDtos, labTestDtos);
+        var xRayDtos = c.XRayIds is not null
+            ? xRays.Select(x => x.ToDto()).ToList()
+            : consultation.XRays.Where(l => l.IsActive)
+                .Select(l => l.XRay.ToDto())
+                .OrderBy(x => x.Code)
+                .ToList();
+
+        return consultation.ToDto(clinic, doctor, diseaseDtos, medicalServiceDtos, ewarsDtos,
+            labTestDtos, xRayDtos);
     }
 }

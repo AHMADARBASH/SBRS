@@ -44,6 +44,10 @@ public class BeneficiaryConsultationEntity : BaseEntity
     public ICollection<BeneficiaryLabTestEntity> LabTests { get; private set; }
         = new List<BeneficiaryLabTestEntity>();
 
+    // Loaded with Include only where a query needs the x-ray links of the consultation.
+    public ICollection<BeneficiaryXRayEntity> XRays { get; private set; }
+        = new List<BeneficiaryXRayEntity>();
+
     public void Update(DateTime consultationDate, Guid clinicId, Guid doctorId) =>
         SetValues(consultationDate, clinicId, doctorId);
 

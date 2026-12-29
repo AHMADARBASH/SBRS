@@ -48,6 +48,11 @@ public sealed class DeleteBeneficiaryConsultationCommandHandler(
             if (labTest.IsActive)
                 labTest.Deactivate();
         }
+        foreach (var xRay in await consultations.GetXRaysByConsultationIdAsync(c.Id, ct))
+        {
+            if (xRay.IsActive)
+                xRay.Deactivate();
+        }
 
         await unitOfWork.SaveChangesAsync(ct);
     }

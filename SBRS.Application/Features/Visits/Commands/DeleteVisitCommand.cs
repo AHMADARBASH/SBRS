@@ -39,6 +39,8 @@ public sealed class DeleteVisitCommandHandler(
             ewars.Deactivate();
         foreach (var labTest in await consultations.GetActiveLabTestsByVisitIdAsync(c.Id, ct))
             labTest.Deactivate();
+        foreach (var xRay in await consultations.GetActiveXRaysByVisitIdAsync(c.Id, ct))
+            xRay.Deactivate();
 
         await unitOfWork.SaveChangesAsync(ct);
     }

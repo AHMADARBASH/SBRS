@@ -103,4 +103,22 @@ public static class ConsultationRules
 
         return found.OrderBy(l => l.Code).ToList();
     }
+
+    public static async Task<IReadOnlyList<XRayEntity>> GetXRaysAsync(
+        IReadOnlyCollection<Guid> ids, IXRayRepository xRays, CancellationToken ct)
+    {
+        var distinct = ids.Distinct().ToList();
+        if (distinct.Count == 0) return [];
+
+        var found = await xRays.GetByIdsAsync(distinct, ct);
+        var byId = found.ToDictionary(x => x.Id);
+
+        foreach (var id in distinct)
+        {
+            if (!byId.ContainsKey(id))
+                throw new NotFoundException(nameof(XRayEntity), id);
+        }
+
+        return found.OrderBy(x => x.Code).ToList();
+    }
 }

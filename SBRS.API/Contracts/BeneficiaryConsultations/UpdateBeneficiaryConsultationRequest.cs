@@ -8,4 +8,5 @@ public sealed record UpdateBeneficiaryConsultationRequest(
     IReadOnlyList<Guid>? DiseaseIds,
     IReadOnlyList<Guid>? MedicalServiceIds,
     IReadOnlyList<Guid>? EwarsIds,
-    IReadOnlyList<Guid>? LabTestIds);
+    IReadOnlyList<Guid>? LabTestIds,
+    IReadOnlyList<Guid>? XRayIds);

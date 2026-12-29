@@ -2,6 +2,7 @@ using SBRS.Application.Features.Diseases.DTOs;
 using SBRS.Application.Features.Ewars.DTOs;
 using SBRS.Application.Features.LabTests.DTOs;
 using SBRS.Application.Features.MedicalServices.DTOs;
+using SBRS.Application.Features.XRays.DTOs;
 
 namespace SBRS.Application.Features.BeneficiaryConsultations.DTOs;
 
@@ -19,4 +20,5 @@ public sealed record BeneficiaryConsultationDto(
     IReadOnlyList<DiseaseDto> Diseases,
     IReadOnlyList<MedicalServiceDto> MedicalServices,
     IReadOnlyList<EwarsDto> Ewars,
-    IReadOnlyList<LabTestDto> LabTests);
+    IReadOnlyList<LabTestDto> LabTests,
+    IReadOnlyList<XRayDto> XRays);
